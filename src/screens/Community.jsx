@@ -37,6 +37,8 @@ export default function Community() {
   const chipRow = useRef();
   const chipEls = useRef({});
   const swipe = useRef(null);
+  const drag = useRef(null);      // 장소 칩 슬라이드 (마우스로 끌기)
+  const dragged = useRef(false);
   const swiped = useRef(false);
 
   const setFilter = (next) => {
@@ -110,7 +112,27 @@ export default function Community() {
         </button>
       </div>
 
-      <div ref={chipRow} className="chips" style={{ padding: '0 20px 12px', flexShrink: 0 }}>
+      {/* 장소 칩 슬라이드: 휴대폰은 손가락으로, PC는 마우스로 끌거나 휠로 넘겨요 */}
+      <div style={{ position: 'relative', flexShrink: 0 }}>
+      <div ref={chipRow} className="chips chip-slider" style={{ padding: '0 20px 12px' }}
+        onPointerDown={(e) => {
+          if (e.pointerType !== 'mouse') return; // 터치는 브라우저 기본 스크롤
+          const el = chipRow.current;
+          const scale = el.getBoundingClientRect().width / el.offsetWidth || 1;
+          drag.current = { x: e.clientX, left: el.scrollLeft, scale };
+          dragged.current = false;
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          if (!d) return;
+          const dx = (e.clientX - d.x) / d.scale;
+          if (Math.abs(dx) > 4) dragged.current = true;
+          if (dragged.current) chipRow.current.scrollLeft = d.left - dx;
+        }}
+        onPointerUp={() => { drag.current = null; }}
+        onPointerLeave={() => { drag.current = null; }}
+        onClickCapture={(e) => { if (dragged.current) { e.preventDefault(); e.stopPropagation(); dragged.current = false; } }}
+        onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) chipRow.current.scrollLeft += e.deltaY; }}>
         {C_PLACES.map((p) => {
           const on = p.id === place;
           return (
@@ -121,6 +143,10 @@ export default function Community() {
             </button>
           );
         })}
+      </div>
+        {/* 양 끝이 흐려져서 옆에 더 있다는 걸 알려줘요 */}
+        <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, bottom: 12, width: 20, background: 'linear-gradient(90deg, #F7EFE0, rgba(247,239,224,0))', pointerEvents: 'none' }} />
+        <span aria-hidden="true" style={{ position: 'absolute', right: 0, top: 0, bottom: 12, width: 28, background: 'linear-gradient(270deg, #F7EFE0, rgba(247,239,224,0))', pointerEvents: 'none' }} />
       </div>
 
       <div style={{ display: 'flex', borderBottom: `1px solid ${LINE}`, flexShrink: 0 }}>

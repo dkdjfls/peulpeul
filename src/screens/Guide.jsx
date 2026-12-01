@@ -76,8 +76,8 @@ function Guide({ place }) {
                         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">{on && <path className="draw" d="M5 12l5 5 9-10" />}</svg>
                       </span>
                       <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                        <span style={{ fontSize: 15, fontWeight: 700, color: on ? '#1E7A4F' : '#1B1E23' }}>{it.label}</span>
-                        {it.note && <span style={{ fontSize: 13, lineHeight: 1.5, color: '#6B7079' }}>{it.note}</span>}
+                        <span style={{ fontSize: 15, fontWeight: 700, color: on ? '#B5A58E' : '#1B1E23', textDecoration: on ? 'line-through' : 'none', textDecorationColor: '#B5A58E', transition: 'color .2s ease-out' }}>{it.label}</span>
+                        {it.note && <span style={{ fontSize: 13, lineHeight: 1.5, color: on ? '#B5A58E' : '#6B7079', textDecoration: on ? 'line-through' : 'none', textDecorationColor: '#B5A58E' }}>{it.note}</span>}
                       </span>
                     </button>
                   );
