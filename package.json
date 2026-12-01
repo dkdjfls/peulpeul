@@ -1,0 +1,32 @@
+{
+  "name": "cheotgeoleum-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:artifact": "vite build --mode artifact --outDir dist-artifact && node scripts/inline-artifact.mjs",
+    "preview": "vite preview",
+    "build:server": "vite build --mode server",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "db:seed:make": "node scripts/make-seed.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply cheotgeoleum-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply cheotgeoleum-db --remote",
+    "db:seed:local": "npm run db:seed:make && wrangler d1 execute cheotgeoleum-db --local --file db/seed.sql",
+    "db:seed:remote": "npm run db:seed:make && wrangler d1 execute cheotgeoleum-db --remote --file db/seed.sql",
+    "cf:dev": "npm run build:server && wrangler dev",
+    "deploy": "npm run build:server && wrangler deploy"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0",
+    "wrangler": "^4.169.1"
+  }
+}
