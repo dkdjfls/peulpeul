@@ -46,6 +46,8 @@ function planSurprises(pool, mode, stories) {
   for (const s of [...fresh, ...old]) if (picked.length < count) picked.push(s);
   return shuffle(picked).slice(0, count);
 }
+// 합격 기준 (장소별 총점). 이 점수 미만이면 결과에 "불합격"
+const PASS_SCORE = { license: 40 };
 const calmColor = (c) => (c > 60 ? '#7FD6A4' : c > 30 ? '#F2B84B' : '#FF7A66');
 
 const MAP_W = 390;
@@ -177,7 +179,11 @@ function Play({ place, P, T, stories, pool }) {
     speak(st.gate ? '아직 순서가 아닌 것 같아요.' : `${n.l}`);
   }, [st.dialog, st.gate]);
   useEffect(() => () => stopSpeaking(), []);
-  useEffect(() => { if (st.finished) sfx('done'); }, [st.finished]);
+  useEffect(() => {
+    if (!st.finished) return;
+    const pass = PASS_SCORE[place];
+    sfx(pass != null && st.score < pass ? 'bad' : 'done');
+  }, [st.finished]);
 
   const showToast = (t) => {
     clearTimeout(toastT.current);
@@ -249,7 +255,9 @@ function Play({ place, P, T, stories, pool }) {
   if (d && st.gate) bubbleText = '(어리둥절한 표정을 짓는다) 아직 순서가 아닌 것 같아요.';
   if (d && isDone && chosen) bubbleText = chosen.p > 0 ? '(고개를 끄덕인다)' : '(당황한 표정을 짓는다)';
   const ratio = st.score / maxScore;
-  const grade = ratio >= 0.9 ? '준비 완료! 자신 있게 가세요' : ratio >= 0.5 ? '조금만 더 연습해요' : '다시 한 번 도전해요';
+  const passScore = PASS_SCORE[place];
+  const failed = passScore != null && st.score < passScore;
+  const grade = failed ? `${passScore}점 이상이어야 합격이에요` : ratio >= 0.9 ? '준비 완료! 자신 있게 가세요' : ratio >= 0.5 ? '조금만 더 연습해요' : '다시 한 번 도전해요';
   const good = chosen && chosen.p > 0;
   const pts = chosen ? (chosen.p > 0 ? '+' + chosen.p : '' + chosen.p) : '';
   const btnY = { minHeight: 48, borderRadius: 12, border: 0, background: '#F2B84B', color: '#2B2118', fontSize: 15, fontWeight: 800 };
@@ -456,9 +464,15 @@ function Play({ place, P, T, stories, pool }) {
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(43,33,24,0.92)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
           <div style={{ width: '100%', maxHeight: '100%', overflowY: 'auto', padding: '28px 22px', borderRadius: 24, background: '#F7EFE0', textAlign: 'center' }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#7A6650' }}>{P.name} · {MODES[st.mode]?.name} 테스트 완료</div>
-            <div style={{ marginTop: 8, fontSize: 54, fontWeight: 800, color: '#2F6BFF' }}><CountUp to={st.score} /><span style={{ fontSize: 20, color: '#7A6650' }}> / {maxScore}</span></div>
-            <div className="grade-in" style={{ marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 999, background: ratio >= 0.9 ? '#2B2118' : ratio >= 0.5 ? '#FAF0E1' : '#FBEAE7', color: ratio >= 0.9 ? '#F2B84B' : ratio >= 0.5 ? '#9A5A12' : '#B23A2E', fontSize: 17, fontWeight: 800 }}>
-              {ratio >= 0.9 ? '🏅' : ratio >= 0.5 ? '💪' : '🔁'} {grade}
+            {passScore != null && (
+              <div className="grade-in" style={{ margin: '12px auto 0', width: 120, height: 120, borderRadius: '50%', border: `5px solid ${failed ? '#B23A2E' : '#1E7A4F'}`, color: failed ? '#B23A2E' : '#1E7A4F', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: 'rotate(-8deg)', animationDelay: '.9s' }}>
+                <span style={{ fontSize: 30, fontWeight: 900, letterSpacing: '0.04em' }}>{failed ? '불합격' : '합격'}</span>
+                <span style={{ fontSize: 11, fontWeight: 700 }}>기준 {passScore}점</span>
+              </div>
+            )}
+            <div style={{ marginTop: 8, fontSize: 54, fontWeight: 800, color: failed ? '#B23A2E' : '#2F6BFF' }}><CountUp to={st.score} /><span style={{ fontSize: 20, color: '#7A6650' }}> / {maxScore}</span></div>
+            <div className="grade-in" style={{ marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 999, background: failed ? '#FBEAE7' : ratio >= 0.9 ? '#2B2118' : ratio >= 0.5 ? '#FAF0E1' : '#FBEAE7', color: failed ? '#B23A2E' : ratio >= 0.9 ? '#F2B84B' : ratio >= 0.5 ? '#9A5A12' : '#B23A2E', fontSize: 17, fontWeight: 800 }}>
+              {failed ? '❌' : ratio >= 0.9 ? '🏅' : ratio >= 0.5 ? '💪' : '🔁'} {grade}
             </div>
             <div style={{ marginTop: 12, display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', fontSize: 12, fontWeight: 800 }}>
               <span style={{ padding: '5px 10px', borderRadius: 999, background: '#FFFFFF' }}>😌 침착함 {st.calm}</span>
