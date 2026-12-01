@@ -1,8 +1,8 @@
 node_modules
-dist
-.env
-dist-artifact
-data
+/dist
+/.env
+/dist-artifact
+/data
 .wrangler
 # 이 앱과 별개인 폴더 (Spring 백엔드 · 빈 폴더)
 place.b

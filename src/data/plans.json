@@ -1,0 +1,1932 @@
+{
+ "funeral": {
+  "name": "장례식장",
+  "tag": {
+   "bg": "#EFEAFA",
+   "color": "#6B4BB8",
+   "text": "경조사"
+  },
+  "sub": "기본 평면도 · 숫자는 이용 순서",
+  "map": {
+   "w": 620,
+   "h": 472
+  },
+  "items": [
+   {
+    "k": "r",
+    "style": {
+     "left": 12,
+     "top": 12,
+     "width": 220,
+     "height": 250,
+     "background": "#EFE4CF"
+    },
+    "html": "접객실 (식당)"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 36,
+     "top": 56,
+     "width": 70,
+     "height": 32,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 136,
+     "top": 56,
+     "width": 70,
+     "height": 32,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 36,
+     "top": 116,
+     "width": 70,
+     "height": 32,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 136,
+     "top": 116,
+     "width": 70,
+     "height": 32,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 36,
+     "top": 176,
+     "width": 70,
+     "height": 32,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 136,
+     "top": 176,
+     "width": 70,
+     "height": 32,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 244,
+     "top": 12,
+     "width": 364,
+     "height": 250,
+     "background": "#E2E5EA"
+    },
+    "html": "빈소"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 330,
+     "top": 28,
+     "width": 190,
+     "height": 44,
+     "background": "#2B2F36"
+    },
+    "html": "제단 · 영정"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 548,
+     "top": 96,
+     "width": 48,
+     "height": 120,
+     "background": "#9AA2AE"
+    },
+    "html": "상주<br>자리"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 12,
+     "top": 274,
+     "width": 100,
+     "height": 74,
+     "background": "#E3EEF3"
+    },
+    "html": "화장실"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 120,
+     "top": 274,
+     "width": 488,
+     "height": 74,
+     "borderStyle": "dashed",
+     "color": "#7A6650"
+    },
+    "html": "복도"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 360,
+     "top": 290,
+     "width": 120,
+     "height": 36
+    },
+    "html": "접수대 · 부의함"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 12,
+     "top": 360,
+     "width": 596,
+     "height": 100,
+     "background": "#DCCDB0"
+    },
+    "html": "로비"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 392,
+     "width": 70,
+     "height": 52,
+     "background": "#6B7A8C"
+    },
+    "html": "엘리베이터"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 420,
+     "top": 384,
+     "width": 140,
+     "height": 36
+    },
+    "html": "안내 데스크 · 모니터"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 250,
+     "top": 446,
+     "width": 120,
+     "height": 14,
+     "background": "#6B8E5A"
+    },
+    "html": "출입구"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 566,
+     "top": 388
+    },
+    "html": "1"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 488,
+     "top": 294
+    },
+    "html": "2"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 380,
+     "top": 84
+    },
+    "html": "3"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 430,
+     "top": 84
+    },
+    "html": "4"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 512,
+     "top": 142
+    },
+    "html": "5"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 108,
+     "top": 222
+    },
+    "html": "6"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 296,
+     "top": 410
+    },
+    "html": "7"
+   }
+  ],
+  "sections": [
+   {
+    "title": "이용 순서",
+    "color": "#2F6BFF",
+    "steps": [
+     "안내 데스크에서 빈소 호실 확인",
+     "접수대에서 조객록 서명, 부의금",
+     "제단 앞에서 분향 또는 헌화",
+     "영정에 두 번 절 (또는 묵념)",
+     "상주와 맞절, 짧은 위로 인사",
+     "접객실에서 조용히 식사",
+     "상주에게 목례 후 퇴장"
+    ]
+   }
+  ],
+  "note": "일반적인 구조를 단순화한 평면도로 실제 시설과 다를 수 있어요."
+ },
+ "er": {
+  "name": "응급실",
+  "tag": {
+   "bg": "#FBEAE7",
+   "color": "#B23A2E",
+   "text": "위급 상황"
+  },
+  "sub": "기본 평면도 · 숫자는 이용 순서",
+  "map": {
+   "w": 620,
+   "h": 472
+  },
+  "items": [
+   {
+    "k": "r",
+    "style": {
+     "left": 12,
+     "top": 12,
+     "width": 412,
+     "height": 256,
+     "background": "#E2E5EA"
+    },
+    "html": "진료 구역"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 40,
+     "top": 44,
+     "width": 36,
+     "height": 60,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "베드"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 90,
+     "top": 44,
+     "width": 36,
+     "height": 60,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "베드"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 140,
+     "top": 44,
+     "width": 36,
+     "height": 60,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "베드"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 190,
+     "top": 44,
+     "width": 36,
+     "height": 60,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "베드"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 240,
+     "top": 44,
+     "width": 36,
+     "height": 60,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "베드"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 290,
+     "top": 44,
+     "width": 36,
+     "height": 60,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "베드"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 140,
+     "top": 128,
+     "width": 160,
+     "height": 36,
+     "background": "#6B7A8C"
+    },
+    "html": "간호사 스테이션"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 40,
+     "top": 190,
+     "width": 36,
+     "height": 60,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "베드"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 90,
+     "top": 190,
+     "width": 36,
+     "height": 60,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "베드"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 140,
+     "top": 190,
+     "width": 36,
+     "height": 60,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "베드"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 290,
+     "top": 190,
+     "width": 120,
+     "height": 60,
+     "background": "#B23A2E"
+    },
+    "html": "소생실<br>(중증 환자)"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 436,
+     "top": 12,
+     "width": 172,
+     "height": 140,
+     "background": "#E3EEF3"
+    },
+    "html": "영상 검사실<br><span style=\"font-weight: 500\">X-ray · CT</span>"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 436,
+     "top": 164,
+     "width": 172,
+     "height": 104,
+     "background": "#E3EEF3"
+    },
+    "html": "처치실"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 264,
+     "top": 280,
+     "width": 160,
+     "height": 88,
+     "background": "#FBEAE7"
+    },
+    "html": "중증도 분류소"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 12,
+     "top": 280,
+     "width": 240,
+     "height": 180,
+     "background": "#DCCDB0"
+    },
+    "html": "대기실"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 30,
+     "top": 316,
+     "width": 200,
+     "height": 14,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 30,
+     "top": 344,
+     "width": 200,
+     "height": 14,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 30,
+     "top": 372,
+     "width": 200,
+     "height": 14,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 264,
+     "top": 380,
+     "width": 160,
+     "height": 80,
+     "background": "#EFE4CF"
+    },
+    "html": "접수 · 수납"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 280,
+     "top": 410,
+     "width": 128,
+     "height": 22
+    },
+    "html": "창구"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 436,
+     "top": 280,
+     "width": 172,
+     "height": 180,
+     "background": "#DCCDB0"
+    },
+    "html": "보호자 대기"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 60,
+     "top": 446,
+     "width": 120,
+     "height": 14,
+     "background": "#6B8E5A"
+    },
+    "html": "도보 입구"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 594,
+     "top": 60,
+     "width": 14,
+     "height": 90,
+     "background": "#B23A2E",
+     "fontSize": 9
+    },
+    "html": "구급차"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 106,
+     "top": 408
+    },
+    "html": "1"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 290,
+     "top": 434
+    },
+    "html": "2"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 330,
+     "top": 316
+    },
+    "html": "3"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 196,
+     "top": 296
+    },
+    "html": "4"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 236,
+     "top": 112
+    },
+    "html": "5"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 508,
+     "top": 92
+    },
+    "html": "6"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 380,
+     "top": 434
+    },
+    "html": "7"
+   }
+  ],
+  "sections": [
+   {
+    "title": "이용 순서",
+    "color": "#2F6BFF",
+    "steps": [
+     "도보 입구로 들어가기",
+     "접수 창구에서 신분증 내고 접수",
+     "중증도 분류소에서 증상과 상태 확인",
+     "대기실에서 순서 기다리기 (위급한 환자가 먼저)",
+     "진료 구역 베드에서 진료",
+     "필요하면 영상 검사",
+     "결과 듣고 수납 후 귀가 또는 입원"
+    ]
+   }
+  ],
+  "note": "일반적인 구조를 단순화한 평면도로 실제 시설과 다를 수 있어요."
+ },
+ "court": {
+  "name": "법원",
+  "tag": {
+   "bg": "#E6EEF6",
+   "color": "#2D5B8A",
+   "text": "법적 절차"
+  },
+  "sub": "기본 평면도 · 숫자는 이용 순서",
+  "map": {
+   "w": 620,
+   "h": 472
+  },
+  "items": [
+   {
+    "k": "r",
+    "style": {
+     "left": 12,
+     "top": 12,
+     "width": 240,
+     "height": 448,
+     "background": "#DCCDB0"
+    },
+    "html": "1층 로비"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 24,
+     "top": 40,
+     "width": 216,
+     "height": 120,
+     "background": "#EFE4CF"
+    },
+    "html": "종합민원실"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 170,
+     "top": 196,
+     "width": 70,
+     "height": 60,
+     "background": "#6B7A8C"
+    },
+    "html": "엘리베이터"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 40,
+     "top": 300,
+     "width": 180,
+     "height": 32,
+     "background": "#2B2F36"
+    },
+    "html": "사건 안내 모니터"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 40,
+     "top": 400,
+     "width": 180,
+     "height": 36
+    },
+    "html": "정문 보안검색대"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 70,
+     "top": 446,
+     "width": 120,
+     "height": 14,
+     "background": "#6B8E5A"
+    },
+    "html": "정문"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 264,
+     "top": 12,
+     "width": 344,
+     "height": 60,
+     "borderStyle": "dashed",
+     "color": "#7A6650"
+    },
+    "html": "3층 복도"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 440,
+     "top": 24,
+     "width": 150,
+     "height": 34
+    },
+    "html": "법정 앞 사건 목록"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 264,
+     "top": 84,
+     "width": 344,
+     "height": 376,
+     "background": "#E2E5EA"
+    },
+    "html": "제301호 법정"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 334,
+     "top": 108,
+     "width": 204,
+     "height": 40,
+     "background": "#5A4636"
+    },
+    "html": "판사석 (법대)"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 408,
+     "top": 164,
+     "width": 56,
+     "height": 40,
+     "background": "#9AA2AE"
+    },
+    "html": "증인석"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 290,
+     "top": 224,
+     "width": 90,
+     "height": 40,
+     "background": "#6B7A8C"
+    },
+    "html": "원고석"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 500,
+     "top": 224,
+     "width": 90,
+     "height": 40,
+     "background": "#6B7A8C"
+    },
+    "html": "피고석"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 280,
+     "top": 296,
+     "width": 312,
+     "height": 4,
+     "background": "#5A4636"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 290,
+     "top": 318,
+     "width": 290,
+     "height": 22,
+     "background": "#C9B48E"
+    },
+    "html": "방청석"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 290,
+     "top": 352,
+     "width": 290,
+     "height": 22,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 290,
+     "top": 386,
+     "width": 290,
+     "height": 22,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 116,
+     "top": 368
+    },
+    "html": "1"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 116,
+     "top": 266
+    },
+    "html": "2"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 136,
+     "top": 212
+    },
+    "html": "3"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 404,
+     "top": 28
+    },
+    "html": "4"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 420,
+     "top": 420
+    },
+    "html": "5"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 384,
+     "top": 230
+    },
+    "html": "6"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 30,
+     "top": 368
+    },
+    "html": "7"
+   }
+  ],
+  "sections": [
+   {
+    "title": "이용 순서",
+    "color": "#2F6BFF",
+    "steps": [
+     "정문 보안검색대 통과",
+     "안내 모니터에서 사건번호로 법정 확인",
+     "엘리베이터로 법정 층 이동",
+     "법정 앞 사건 목록에서 순서 확인",
+     "방청석에 앉아 대기 (휴대폰 무음)",
+     "이름이 불리면 난간 안쪽 지정석으로",
+     "재판이 끝나면 조용히 퇴장"
+    ]
+   }
+  ],
+  "note": "일반적인 구조를 단순화한 평면도로 실제 시설과 다를 수 있어요."
+ },
+ "vote": {
+  "name": "투표소",
+  "tag": {
+   "bg": "#E4F3EB",
+   "color": "#1E7A4F",
+   "text": "시민 의무"
+  },
+  "sub": "기본 평면도 (선거일 투표소 기준) · 숫자는 이용 순서",
+  "map": {
+   "w": 620,
+   "h": 472
+  },
+  "items": [
+   {
+    "k": "r",
+    "style": {
+     "left": 12,
+     "top": 12,
+     "width": 596,
+     "height": 448,
+     "background": "#EFE4CF"
+    },
+    "html": "투표소 (예: 학교 교실 · 주민센터)"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 400,
+     "width": 90,
+     "height": 44,
+     "background": "#6B8E5A"
+    },
+    "html": "입구"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 140,
+     "top": 380,
+     "width": 140,
+     "height": 44
+    },
+    "html": "신분증 확인"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 300,
+     "top": 380,
+     "width": 140,
+     "height": 44
+    },
+    "html": "선거인명부 서명"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 460,
+     "top": 380,
+     "width": 124,
+     "height": 44
+    },
+    "html": "투표용지 받기"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 300,
+     "top": 44,
+     "width": 50,
+     "height": 70,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "기표소"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 358,
+     "top": 44,
+     "width": 50,
+     "height": 70,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "기표소"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 416,
+     "top": 44,
+     "width": 50,
+     "height": 70,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "기표소"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 474,
+     "top": 44,
+     "width": 50,
+     "height": 70,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "기표소"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 532,
+     "top": 44,
+     "width": 50,
+     "height": 70,
+     "background": "#FFFFFF",
+     "color": "#4A3B2F",
+     "border": "2px solid #9AA2AE"
+    },
+    "html": "기표소"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 150,
+     "top": 60,
+     "width": 90,
+     "height": 60,
+     "background": "#2B2F36"
+    },
+    "html": "투표함"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 44,
+     "width": 90,
+     "height": 44,
+     "background": "#6B8E5A"
+    },
+    "html": "출구"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 150,
+     "top": 210,
+     "width": 180,
+     "height": 34,
+     "background": "#C9B48E",
+     "color": "#4A3B2F"
+    },
+    "html": "참관인석"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 54,
+     "top": 364
+    },
+    "html": "1"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 196,
+     "top": 344
+    },
+    "html": "2"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 356,
+     "top": 344
+    },
+    "html": "3"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 508,
+     "top": 344
+    },
+    "html": "4"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 428,
+     "top": 124
+    },
+    "html": "5"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 182,
+     "top": 128
+    },
+    "html": "6"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 55,
+     "top": 96
+    },
+    "html": "7"
+   }
+  ],
+  "sections": [
+   {
+    "title": "이용 순서",
+    "color": "#2F6BFF",
+    "steps": [
+     "입구로 들어가기",
+     "신분증 보여주고 본인 확인",
+     "선거인명부에 서명",
+     "투표용지 받기",
+     "기표소에서 기표 (사진 촬영 금지)",
+     "투표용지를 접어 투표함에 넣기",
+     "출구로 나가기"
+    ]
+   }
+  ],
+  "note": "사전투표소는 본인확인기와 투표용지 발급기를 쓰는 등 절차가 조금 달라요. 단순화한 평면도로 실제 시설과 다를 수 있어요."
+ },
+ "license": {
+  "name": "운전면허시험장",
+  "tag": {
+   "bg": "#FAF0E1",
+   "color": "#9A5A12",
+   "text": "시험"
+  },
+  "sub": "기본 배치도 · 숫자는 이용 순서",
+  "map": {
+   "w": 620,
+   "h": 472
+  },
+  "items": [
+   {
+    "k": "r",
+    "style": {
+     "left": 12,
+     "top": 12,
+     "width": 300,
+     "height": 280,
+     "background": "#EFE4CF"
+    },
+    "html": "본관"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 24,
+     "top": 44,
+     "width": 130,
+     "height": 90,
+     "background": "#E3EEF3"
+    },
+    "html": "적성검사실<br><span style=\"font-weight: 500\">시력 등 신체검사</span>"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 166,
+     "top": 44,
+     "width": 134,
+     "height": 130,
+     "background": "#E2E5EA"
+    },
+    "html": "학과시험실"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 180,
+     "top": 80,
+     "width": 48,
+     "height": 18,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 238,
+     "top": 80,
+     "width": 48,
+     "height": 18,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 180,
+     "top": 112,
+     "width": 48,
+     "height": 18,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 238,
+     "top": 112,
+     "width": 48,
+     "height": 18,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 180,
+     "top": 144,
+     "width": 48,
+     "height": 18,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 238,
+     "top": 144,
+     "width": 48,
+     "height": 18,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 220,
+     "width": 130,
+     "height": 36
+    },
+    "html": "접수 창구"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 166,
+     "top": 186,
+     "width": 134,
+     "height": 30,
+     "background": "#C9B48E",
+     "color": "#4A3B2F"
+    },
+    "html": "대기석"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 166,
+     "top": 240,
+     "width": 104,
+     "height": 36,
+     "background": "#6B8E5A"
+    },
+    "html": "면허 발급 창구"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 100,
+     "top": 278,
+     "width": 120,
+     "height": 14,
+     "background": "#6B8E5A"
+    },
+    "html": "본관 출입구"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 12,
+     "top": 304,
+     "width": 300,
+     "height": 156,
+     "background": "#DCCDB0"
+    },
+    "html": "정문 · 주차장"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 324,
+     "top": 12,
+     "width": 284,
+     "height": 280,
+     "background": "#D8E2D0"
+    },
+    "html": "기능시험 코스"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 400,
+     "top": 98,
+     "width": 72,
+     "height": 30,
+     "background": "#6B7A8C"
+    },
+    "html": "경사로"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 486,
+     "top": 98,
+     "width": 60,
+     "height": 30,
+     "background": "#6B7A8C"
+    },
+    "html": "교차로"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 400,
+     "top": 178,
+     "width": 146,
+     "height": 36,
+     "background": "#6B7A8C"
+    },
+    "html": "직각 주차 · 가속 구간"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 324,
+     "top": 304,
+     "width": 284,
+     "height": 156,
+     "background": "#E3E5E8"
+    },
+    "html": "도로주행 시험 출발장"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 344,
+     "top": 360,
+     "width": 56,
+     "height": 30,
+     "background": "#F2B84B",
+     "color": "#2B2118"
+    },
+    "html": "시험차"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 412,
+     "top": 360,
+     "width": 56,
+     "height": 30,
+     "background": "#F2B84B",
+     "color": "#2B2118"
+    },
+    "html": "시험차"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 480,
+     "top": 360,
+     "width": 56,
+     "height": 30,
+     "background": "#F2B84B",
+     "color": "#2B2118"
+    },
+    "html": "시험차"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 548,
+     "top": 404,
+     "width": 60,
+     "height": 14,
+     "background": "#6B8E5A"
+    },
+    "html": "도로로"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 120,
+     "top": 184
+    },
+    "html": "1"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 76,
+     "top": 100
+    },
+    "html": "2"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 270,
+     "top": 54
+    },
+    "html": "3"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 450,
+     "top": 140
+    },
+    "html": "4"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 440,
+     "top": 404
+    },
+    "html": "5"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 276,
+     "top": 244
+    },
+    "html": "6"
+   }
+  ],
+  "sections": [
+   {
+    "title": "이용 순서",
+    "color": "#2F6BFF",
+    "steps": [
+     "접수 창구에서 신분증·사진 내고 접수",
+     "적성검사실에서 시력 등 신체검사",
+     "학과시험실에서 필기시험",
+     "기능시험 코스 주행",
+     "출발장에서 도로주행 시험",
+     "합격하면 발급 창구에서 면허증 받기"
+    ]
+   }
+  ],
+  "note": "시험 전 교통안전교육을 먼저 받아야 해요. 시험장마다 배치가 달라 단순화한 배치도예요."
+ },
+ "airport": {
+  "name": "공항",
+  "tag": {
+   "bg": "#E6EEF6",
+   "color": "#2D5B8A",
+   "text": "여행 · 출입국"
+  },
+  "sub": "기본 평면도 · 위는 3층 출국, 아래는 1층 입국",
+  "map": {
+   "w": 620,
+   "h": 512
+  },
+  "items": [
+   {
+    "k": "r",
+    "style": {
+     "left": 8,
+     "top": 8,
+     "width": 180,
+     "height": 242,
+     "background": "#DCCDB0"
+    },
+    "html": "3층 출국장"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 60,
+     "width": 140,
+     "height": 24
+    },
+    "html": "항공사 체크인 카운터"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 84,
+     "width": 140,
+     "height": 8,
+     "background": "#5A4636"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 130,
+     "width": 60,
+     "height": 30,
+     "background": "#6B7A8C"
+    },
+    "html": "키오스크"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 96,
+     "top": 130,
+     "width": 60,
+     "height": 30,
+     "background": "#6B7A8C"
+    },
+    "html": "키오스크"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 196,
+     "top": 8,
+     "width": 110,
+     "height": 242,
+     "background": "#E3E5E8"
+    },
+    "html": "보안검색"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 212,
+     "top": 70,
+     "width": 78,
+     "height": 24,
+     "background": "#6B7A8C"
+    },
+    "html": "X-ray"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 212,
+     "top": 160,
+     "width": 78,
+     "height": 24,
+     "background": "#6B7A8C"
+    },
+    "html": "X-ray"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 314,
+     "top": 8,
+     "width": 110,
+     "height": 242,
+     "background": "#E2E5EA"
+    },
+    "html": "출국심사"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 330,
+     "top": 60,
+     "width": 78,
+     "height": 30,
+     "background": "#1F2A44"
+    },
+    "html": "출국심사대"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 330,
+     "top": 150,
+     "width": 78,
+     "height": 30,
+     "background": "#2F6BFF"
+    },
+    "html": "자동출입국"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 432,
+     "top": 8,
+     "width": 180,
+     "height": 242,
+     "background": "#EFE4CF"
+    },
+    "html": "면세 · 탑승 구역"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 448,
+     "top": 34,
+     "width": 150,
+     "height": 34,
+     "background": "#9A5A12"
+    },
+    "html": "면세점"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 448,
+     "top": 120,
+     "width": 150,
+     "height": 14,
+     "background": "#C9B48E"
+    },
+    "html": ""
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 448,
+     "top": 196,
+     "width": 150,
+     "height": 36,
+     "background": "#2D5B8A"
+    },
+    "html": "탑승구"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 432,
+     "top": 262,
+     "width": 180,
+     "height": 242,
+     "background": "#EFE4CF"
+    },
+    "html": "1층 도착 통로 · 검역"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 448,
+     "top": 330,
+     "width": 150,
+     "height": 30,
+     "background": "#6B7A8C"
+    },
+    "html": "검역대 (열화상 카메라)"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 314,
+     "top": 262,
+     "width": 110,
+     "height": 242,
+     "background": "#E2E5EA"
+    },
+    "html": "입국심사"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 330,
+     "top": 320,
+     "width": 78,
+     "height": 30,
+     "background": "#1F2A44"
+    },
+    "html": "입국심사대"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 330,
+     "top": 410,
+     "width": 78,
+     "height": 30,
+     "background": "#2F6BFF"
+    },
+    "html": "자동출입국"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 196,
+     "top": 262,
+     "width": 110,
+     "height": 242,
+     "background": "#E3E5E8"
+    },
+    "html": "수하물 찾기"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 212,
+     "top": 310,
+     "width": 78,
+     "height": 110,
+     "background": "#5A4636"
+    },
+    "html": "수하물<br>수취대"
+   },
+   {
+    "k": "r",
+    "style": {
+     "left": 8,
+     "top": 262,
+     "width": 180,
+     "height": 242,
+     "background": "#DCCDB0"
+    },
+    "html": "세관 · 입국장"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 300,
+     "width": 140,
+     "height": 30,
+     "background": "#8E7357"
+    },
+    "html": "세관 검사대"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 344,
+     "width": 66,
+     "height": 28,
+     "background": "#1E7A4F"
+    },
+    "html": "신고 없음"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 98,
+     "top": 344,
+     "width": 66,
+     "height": 28,
+     "background": "#B23A2E"
+    },
+    "html": "자진 신고"
+   },
+   {
+    "k": "f",
+    "style": {
+     "left": 24,
+     "top": 462,
+     "width": 140,
+     "height": 30,
+     "background": "#6B8E5A"
+    },
+    "html": "입국장 · 교통편"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 150,
+     "top": 196
+    },
+    "html": "1"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 80,
+     "top": 96
+    },
+    "html": "2"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 238,
+     "top": 112
+    },
+    "html": "3"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 356,
+     "top": 104
+    },
+    "html": "4"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 510,
+     "top": 78
+    },
+    "html": "5"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 460,
+     "top": 152
+    },
+    "html": "6"
+   },
+   {
+    "k": "n",
+    "style": {
+     "left": 560,
+     "top": 152
+    },
+    "html": "7"
+   },
+   {
+    "k": "o",
+    "style": {
+     "left": 566,
+     "top": 290
+    },
+    "html": "1"
+   },
+   {
+    "k": "o",
+    "style": {
+     "left": 510,
+     "top": 368
+    },
+    "html": "2"
+   },
+   {
+    "k": "o",
+    "style": {
+     "left": 356,
+     "top": 362
+    },
+    "html": "3"
+   },
+   {
+    "k": "o",
+    "style": {
+     "left": 238,
+     "top": 440
+    },
+    "html": "4"
+   },
+   {
+    "k": "o",
+    "style": {
+     "left": 80,
+     "top": 384
+    },
+    "html": "5"
+   },
+   {
+    "k": "o",
+    "style": {
+     "left": 80,
+     "top": 424
+    },
+    "html": "6"
+   }
+  ],
+  "sections": [
+   {
+    "title": "출국 순서 (3층)",
+    "color": "#2F6BFF",
+    "steps": [
+     "출국장 도착, 전광판에서 카운터 확인",
+     "체크인하고 짐 부치기 (셀프 체크인 가능)",
+     "보안검색 (액체류, 보조배터리 확인)",
+     "출국심사 (자동출입국심사대)",
+     "면세 구역 이용",
+     "탑승권에 적힌 탑승구로 이동",
+     "여권과 탑승권 확인 후 탑승"
+    ]
+   },
+   {
+    "title": "입국 순서 (1층)",
+    "color": "#E0702A",
+    "steps": [
+     "비행기에서 내려 도착 안내 따라 이동",
+     "검역 (증상이 있으면 신고)",
+     "입국심사",
+     "수하물 수취대에서 짐 찾기",
+     "세관 (신고할 물품이 있으면 자진 신고)",
+     "입국장으로 나가 교통편 이용"
+    ]
+   }
+  ],
+  "note": "일반적인 국제공항 구조를 단순화했어요. 층 배치는 공항마다 달라요."
+ }
+}
