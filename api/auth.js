@@ -85,7 +85,7 @@ export async function identify(req, db) {
   const token = cookieOf(req, COOKIE);
   if (token) {
     const row = await db.prepare(
-      `SELECT u.id, u.nickname, u.provider FROM sessions s JOIN users u ON u.id = s.user_id
+      `SELECT u.id, u.nickname, u.provider, u.is_admin FROM sessions s JOIN users u ON u.id = s.user_id
         WHERE s.token_hash = ? AND s.expires_at > ?`).bind(await sha256(token), new Date().toISOString()).first();
     if (row) return { id: `u:${row.id}`, account: row };
   }
@@ -136,7 +136,7 @@ export async function handleAuth(req, db, env, parts, json) {
 
   if (action === 'me') {
     const who = await identify(req, db);
-    return json({ user: who.account ? { id: who.account.id, nickname: who.account.nickname, provider: who.account.provider } : null });
+    return json({ user: who.account ? { id: who.account.id, nickname: who.account.nickname, provider: who.account.provider, isAdmin: !!who.account.is_admin } : null });
   }
 
   if (action === 'logout' && req.method === 'POST') {
@@ -167,7 +167,7 @@ export async function handleAuth(req, db, env, parts, json) {
       db.prepare('UPDATE posts SET nickname = ? WHERE user_id = ?').bind(nick, owner),
       db.prepare('UPDATE comments SET nickname = ? WHERE user_id = ?').bind(nick, owner),
     ]);
-    return json({ user: { id: who.account.id, nickname: nick, provider: who.account.provider } });
+    return json({ user: { id: who.account.id, nickname: nick, provider: who.account.provider, isAdmin: !!who.account.is_admin } });
   }
 
   const P = PROVIDERS[action];

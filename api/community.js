@@ -27,7 +27,7 @@ const pollOf = (raw, votes = [], myVote = null) => {
 const LIST_SQL = `SELECT p.id, p.place, p.category, p.title, p.body, p.nickname, p.badge, p.helpful, p.solved, p.created_at AS createdAt,
   p.user_id = ?5 AS mine, (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id) AS comments
   FROM posts p
- WHERE p.reports < ${HIDE}
+ WHERE p.reports < ${HIDE} AND p.hidden = 0
    AND (?1 IS NULL OR p.place = ?1)
    AND (?2 IS NULL OR p.category = ?2)
    AND (?3 IS NULL OR p.title LIKE ?3 OR p.body LIKE ?3)
@@ -71,7 +71,7 @@ export async function handleCommunity(req, db, parts, user, json, account = null
 
   if (res === 'posts' && id) {
     const post = await db.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first();
-    if (!post || post.reports >= HIDE) return json({ error: '없는 글이에요.' }, 404);
+    if (!post || post.reports >= HIDE || post.hidden) return json({ error: '없는 글이에요.' }, 404);
 
     if (req.method === 'GET' && !action) {
       const [comments, votes, my] = await db.batch([

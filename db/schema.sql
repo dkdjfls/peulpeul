@@ -209,3 +209,5 @@ CREATE TABLE IF NOT EXISTS notices (
   pinned     INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL
 );
+
+-- 관리자 열은 db/migrations/0008_admin.sql (ALTER) 로 추가돼요 (로컬 Express 는 server/sqlite.js 가 처리)

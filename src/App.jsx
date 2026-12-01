@@ -17,6 +17,7 @@ import MyFaq from './screens/MyFaq.jsx';
 import MyInquiry from './screens/MyInquiry.jsx';
 import MyDex from './screens/MyDex.jsx';
 import MyNotice from './screens/MyNotice.jsx';
+import MyAdmin from './screens/MyAdmin.jsx';
 import Main from './screens/Main.jsx';
 import Guide from './screens/Guide.jsx';
 
@@ -74,6 +75,7 @@ export default function App() {
         <Route path="my/inquiry" element={<MyInquiry />} />
         <Route path="my/dex" element={<MyDex />} />
         <Route path="my/notice" element={<MyNotice />} />
+        <Route path="my/admin" element={<MyAdmin />} />
         <Route path="notes" element={<Navigate to="/app/my?tab=notes" replace />} />
         <Route path="records" element={<Navigate to="/app/my" replace />} />
       </Route>

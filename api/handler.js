@@ -15,6 +15,7 @@
 import { handleCommunity } from './community.js';
 import { handleAuth, identify } from './auth.js';
 import { handleGame } from './game.js';
+import { handleAdmin } from './admin.js';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
@@ -38,6 +39,9 @@ export async function handleApi(req, db, env = {}) {
 
     const who = await identify(req, db);
     const userOf = () => who.id;
+
+    // 관리자 (api/admin.js)
+    if (res === 'admin') return await handleAdmin(req, db, parts, who.account, json);
 
     // 1:1 문의 · 정보 수정 요청
     if (res === 'inquiries') {

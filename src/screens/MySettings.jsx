@@ -64,6 +64,15 @@ export default function MySettings() {
           </div>
         </Card>
 
+        {/* 관리자 계정에만 보여요 */}
+        {user?.isAdmin && (
+          <section style={box}>
+            <Link to="/app/my/admin" style={{ ...rowLink, fontWeight: 800 }}>
+              <span>🛠 관리자 <span style={{ ...rowValue, marginLeft: 6 }}>문의 답변 · 공지 · 신고 글</span></span><ChevronRight />
+            </Link>
+          </section>
+        )}
+
         {/* 자주 묻는 질문 · 1:1 문의하기 · 공지사항 */}
         <section style={box}>
           {[['/app/my/faq', '자주 묻는 질문'], ['/app/my/inquiry', '1:1 문의하기'], ['/app/my/notice', '공지사항']].map(([to, name], k) => (

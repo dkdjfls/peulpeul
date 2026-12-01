@@ -97,3 +97,9 @@ git push                                # GitHub 연결된 Pages가 자동 빌�
 - Express: `.env`에 `KAKAO_CLIENT_ID`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (예시: `.env.example`) → `npm start`
 - Cloudflare Pages: `npx wrangler pages secret put KAKAO_CLIENT_ID --project-name peulpeul` 처럼 넣고 다시 배포 (+ `npm run db:migrate:remote`)
 - 키 없이 로컬에서 흐름만 시험하려면 `.env`에 `AUTH_DEV_LOGIN=1` → 로그인 창에 "개발용 테스트 로그인"이 보여요. **배포할 땐 넣지 마세요.**
+
+## 관리자
+- 설정 › 🛠 관리자 (관리자 계정에만 보여요): 1:1 문의·정보 수정 요청 답변, 공지 쓰기·고치기·지우기, 신고 글 숨기기·복구·삭제
+- 서버(`api/admin.js`)가 요청마다 관리자인지 확인해요. 앱에서 관리자를 신청하는 기능은 없어요.
+- 관리자 지정: 그 계정으로 한 번 로그인한 뒤
+  `npx wrangler d1 execute cheotgeoleum-db --remote --command "UPDATE users SET is_admin = 1 WHERE nickname = '닉네임'"`

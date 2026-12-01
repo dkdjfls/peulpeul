@@ -1,0 +1,3 @@
+-- 관리자: 관리자 계정 표시 + 관리자가 숨긴 글
+ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE posts ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0;
