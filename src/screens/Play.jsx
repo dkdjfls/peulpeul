@@ -253,7 +253,6 @@ function Play({ place, P, T, stories, pool }) {
 
   // 화면 값
   const d = st.dialog ? N[st.dialog] : null;
-  const nextId = order.find((id) => !st.done[id]);
   const hints = st.mode && MODES[st.mode].hints;
   const bestK = d?.ch?.length ? d.ch.reduce((b, c, k) => (c.p > d.ch[b].p ? k : b), 0) : 0;
   const isDone = d ? !!st.done[st.dialog] : false;
@@ -310,7 +309,7 @@ function Play({ place, P, T, stories, pool }) {
             style={{ position: 'absolute', left: n.x - 32, top: n.y - 18, width: 64, height: 56, padding: 0, border: 0, background: 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             {st.mode && !st.dialog && !st.done[n.id] && Math.hypot(n.x - st.px, n.y - st.py) <= 95 ? (
               <span className="bang" aria-hidden="true" style={{ position: 'absolute', top: -24, left: '50%', width: 22, height: 22, borderRadius: 11, background: '#F2B84B', border: '2px solid #FFFFFF', boxShadow: '0 2px 6px rgba(0,0,0,0.3)', color: '#2B2118', fontSize: 13, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>!</span>
-            ) : hints && n.id === nextId && !st.dialog && <span className="bob" style={{ position: 'absolute', top: -22, padding: '2px 7px', borderRadius: 8, background: '#2F6BFF', color: '#FFFFFF', fontSize: 10, fontWeight: 800, whiteSpace: 'nowrap' }}>다음 ▼</span>}
+            ) : null}
             <span style={{ width: 30, height: 30, borderRadius: '50%', background: n.c, border: '3px solid #FFFFFF', boxShadow: '0 3px 6px rgba(0,0,0,0.25)' }} />
             <span style={{ marginTop: 3, padding: '1px 6px', borderRadius: 8, background: 'rgba(43,33,24,0.82)', color: '#FFFFFF', fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap' }}>{n.n}</span>
           </button>
