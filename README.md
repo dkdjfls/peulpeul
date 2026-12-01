@@ -43,7 +43,7 @@ npm run build:artifact   # dist-artifact/artifact.html (JS·CSS를 한 파일에
 - 아티팩트 안에서는 주소 대신 메모리로 화면을 바꿔서, 새로고침하면 첫 화면(메인)으로 돌아가요.
 - 기록(오답 노트·내 기록)은 보는 사람 각자의 브라우저에 저장돼요.
 
-## DB 저장 + 배포 (Cloudflare Workers + D1)
+## DB 저장 + 배포 (Cloudflare Pages + D1)
 
 상황극 문제, 기록, 오답은 DB에 저장돼요. 로그인 없이 브라우저마다 익명 ID(`X-User-Id`)를 만들어 내 기록만 보여줘요.
 
@@ -59,7 +59,7 @@ npm run build:artifact   # dist-artifact/artifact.html (JS·CSS를 한 파일에
 | `user_resume` | 이어서 하기 (절차 배우기를 어디까지 봤는지, 사용자마다 가장 최근 하나) |
 | `inquiries` | 1:1 문의와 장소 안내의 정보 수정 요청 (`kind`: inquiry / correction). 답변은 `status`=answered, `answer`에 적으면 앱 "내 문의"에 보여요 |
 
-API 코드는 `api/handler.js` 하나예요. Cloudflare Worker(`worker/index.js`, D1)와 로컬 Express(`server/index.js`, SQLite)가 같이 써요.
+API 코드는 `api/handler.js` 하나예요. Cloudflare Pages Functions(`functions/api/[[path]].js`, D1)와 로컬 Express(`server/index.js`, SQLite)가 같이 써요.
 `GET /api/questions/:place`, `GET·POST /api/records`, `GET /api/wrong`, 커뮤니티 `GET·POST /api/posts`, `GET /api/posts/:id`, `POST /api/posts/:id/(helpful|vote|comments|report)`, `POST /api/comments/:id/adopt` (api/community.js), 문의 `GET·POST /api/inquiries`, 돌발 상황·배지 `GET /api/surprises`, `GET /api/badges`, `GET /api/progress`, `POST /api/progress/(surprise|run|badges)`, `GET·POST /api/progress/resume` (api/game.js)
 
 ### 처음 한 번 배포하기
@@ -68,7 +68,7 @@ npx wrangler login                      # 브라우저에서 Cloudflare 로그�
 npx wrangler d1 create cheotgeoleum-db  # 나온 database_id를 wrangler.jsonc에 넣기
 npm run db:migrate:remote               # 테이블 만들기
 npm run db:seed:remote                  # 문제 넣기
-npm run deploy                          # → https://peulpeul.<계정>.workers.dev
+git push                                # GitHub 연결된 Pages가 자동 빌드·배포 → https://peulpeul.pages.dev
 ```
 
 ### 그다음부터
@@ -92,8 +92,8 @@ npm run deploy                          # → https://peulpeul.<계정>.workers.
 | 카카오 | developers.kakao.com › 내 애플리케이션 › 앱 키(REST API 키) · 카카오 로그인 활성화 | `<주소>/api/auth/kakao/callback` |
 | 구글 | console.cloud.google.com › API 및 서비스 › 사용자 인증 정보 › OAuth 클라이언트 ID(웹) | `<주소>/api/auth/google/callback` |
 
-`<주소>`는 로컬이면 `http://localhost:3000`, 배포하면 `https://peulpeul.<계정>.workers.dev`.
+`<주소>`는 로컬이면 `http://localhost:3000`, 배포하면 `https://peulpeul.pages.dev`.
 
 - Express: `.env`에 `KAKAO_CLIENT_ID`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (예시: `.env.example`) → `npm start`
-- Cloudflare: `npx wrangler secret put KAKAO_CLIENT_ID` 처럼 하나씩 넣고 `npm run deploy` (+ `npm run db:migrate:remote`)
+- Cloudflare Pages: `npx wrangler pages secret put KAKAO_CLIENT_ID --project-name peulpeul` 처럼 넣고 다시 배포 (+ `npm run db:migrate:remote`)
 - 키 없이 로컬에서 흐름만 시험하려면 `.env`에 `AUTH_DEV_LOGIN=1` → 로그인 창에 "개발용 테스트 로그인"이 보여요. **배포할 땐 넣지 마세요.**

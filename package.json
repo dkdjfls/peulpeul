@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --mode server",
     "build:artifact": "vite build --mode artifact --outDir dist-artifact && node scripts/inline-artifact.mjs",
     "preview": "vite preview",
     "build:server": "vite build --mode server",
@@ -15,8 +15,9 @@
     "db:migrate:remote": "wrangler d1 migrations apply cheotgeoleum-db --remote",
     "db:seed:local": "npm run db:seed:make && wrangler d1 execute cheotgeoleum-db --local --file db/seed.sql",
     "db:seed:remote": "npm run db:seed:make && wrangler d1 execute cheotgeoleum-db --remote --file db/seed.sql",
-    "cf:dev": "npm run build:server && wrangler dev",
-    "deploy": "npm run build:server && wrangler deploy"
+    "cf:dev": "npm run build && wrangler pages dev",
+    "deploy": "npm run build && wrangler pages deploy --project-name peulpeul --branch main",
+    "build:local": "vite build"
   },
   "dependencies": {
     "express": "^5.3.0",
