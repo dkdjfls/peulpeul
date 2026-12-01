@@ -68,7 +68,7 @@ npx wrangler login                      # 브라우저에서 Cloudflare 로그�
 npx wrangler d1 create cheotgeoleum-db  # 나온 database_id를 wrangler.jsonc에 넣기
 npm run db:migrate:remote               # 테이블 만들기
 npm run db:seed:remote                  # 문제 넣기
-npm run deploy                          # → https://cheotgeoleum.<계정>.workers.dev
+npm run deploy                          # → https://peulpeul.<계정>.workers.dev
 ```
 
 ### 그다음부터
@@ -92,7 +92,7 @@ npm run deploy                          # → https://cheotgeoleum.<계정>.work
 | 카카오 | developers.kakao.com › 내 애플리케이션 › 앱 키(REST API 키) · 카카오 로그인 활성화 | `<주소>/api/auth/kakao/callback` |
 | 구글 | console.cloud.google.com › API 및 서비스 › 사용자 인증 정보 › OAuth 클라이언트 ID(웹) | `<주소>/api/auth/google/callback` |
 
-`<주소>`는 로컬이면 `http://localhost:3000`, 배포하면 `https://cheotgeoleum.<계정>.workers.dev`.
+`<주소>`는 로컬이면 `http://localhost:3000`, 배포하면 `https://peulpeul.<계정>.workers.dev`.
 
 - Express: `.env`에 `KAKAO_CLIENT_ID`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (예시: `.env.example`) → `npm start`
 - Cloudflare: `npx wrangler secret put KAKAO_CLIENT_ID` 처럼 하나씩 넣고 `npm run deploy` (+ `npm run db:migrate:remote`)
