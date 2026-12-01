@@ -48,6 +48,14 @@ function planSurprises(pool, mode, stories) {
 }
 // 합격 기준 (장소별 총점). 이 점수 미만이면 결과에 "불합격"
 const PASS_SCORE = { license: 40 };
+// 마지막 단계의 대사: 이 단계에서 가장 못해도(-10) 합격이면 축하, 가장 잘해도(+10) 모자라면 불합격 안내
+function resultLine(n, place, score, isLast) {
+  const pass = PASS_SCORE[place];
+  if (pass == null || !isLast) return n.l;
+  if (score + 10 < pass) return `지금 점수는 ${score}점이라 ${pass}점에 못 미쳐요. 이번에는 불합격이에요. 다시 도전해 주세요.`;
+  if (score - 10 >= pass) return n.l;
+  return '시험 결과를 확인해 볼게요. 합격이면 면허증을 발급해 드려요.';
+}
 const calmColor = (c) => (c > 60 ? '#7FD6A4' : c > 30 ? '#F2B84B' : '#FF7A66');
 
 const MAP_W = 390;
@@ -176,7 +184,7 @@ function Play({ place, P, T, stories, pool }) {
   useEffect(() => {
     if (!st.dialog) { stopSpeaking(); return; }
     const n = N[st.dialog];
-    speak(st.gate ? '아직 순서가 아닌 것 같아요.' : `${n.l}`);
+    speak(st.gate ? '아직 순서가 아닌 것 같아요.' : resultLine(n, place, st.score, n.id === order[order.length - 1]));
   }, [st.dialog, st.gate]);
   useEffect(() => () => stopSpeaking(), []);
   useEffect(() => {
@@ -251,7 +259,7 @@ function Play({ place, P, T, stories, pool }) {
   const isDone = d ? !!st.done[st.dialog] : false;
   const chosen = isDone ? st.results[st.dialog] : null;
   const dTask = d ? T[d.id] : null;
-  let bubbleText = d ? d.l : '';
+  let bubbleText = d ? resultLine(d, place, st.score, d.id === order[order.length - 1]) : '';
   if (d && st.gate) bubbleText = '(어리둥절한 표정을 짓는다) 아직 순서가 아닌 것 같아요.';
   if (d && isDone && chosen) bubbleText = chosen.p > 0 ? '(고개를 끄덕인다)' : '(당황한 표정을 짓는다)';
   const ratio = st.score / maxScore;
