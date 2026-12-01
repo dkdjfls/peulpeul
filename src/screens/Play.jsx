@@ -259,6 +259,13 @@ function Play({ place, P, T, stories, pool }) {
   const isDone = d ? !!st.done[st.dialog] : false;
   const chosen = isDone ? st.results[st.dialog] : null;
   const dTask = d ? T[d.id] : null;
+  const lastFail = !!d && !st.gate && !st.done[d.id] && d.id === order[order.length - 1]
+    && PASS_SCORE[place] != null && st.score + 10 < PASS_SCORE[place];
+  const skipToResult = () => {
+    record({ p: 0, f: `점수가 ${PASS_SCORE[place]}점에 못 미쳐 면허를 발급받지 못했어요. 앞 단계의 오답을 다시 확인해 보세요.`,
+      summary: '점수 부족으로 불합격 (면허 발급 못 받음)', best: d.ch?.find((x) => x.p > 0)?.t });
+    close();
+  };
   let bubbleText = d ? resultLine(d, place, st.score, d.id === order[order.length - 1]) : '';
   if (d && st.gate) bubbleText = '(어리둥절한 표정을 짓는다) 아직 순서가 아닌 것 같아요.';
   if (d && isDone && chosen) bubbleText = chosen.p > 0 ? '(고개를 끄덕인다)' : '(당황한 표정을 짓는다)';
@@ -366,7 +373,17 @@ function Play({ place, P, T, stories, pool }) {
           </div>
         )}
 
-        {d && !st.gate && !isDone && dTask && (
+        {lastFail && (
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
+            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#F2E3C6' }}>
+              <strong style={{ color: '#FF9C8A' }}>불합격 · {st.score}점</strong><br />
+              합격 기준 {PASS_SCORE[place]}점에 못 미쳐서 면허를 발급받을 수 없어요.
+            </p>
+            <button type="button" onClick={skipToResult} style={btnY}>결과 보기</button>
+          </div>
+        )}
+
+        {d && !lastFail && !st.gate && !isDone && dTask && (
           <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
             <div>
               <div style={{ fontSize: 12, fontWeight: 800, color: '#F2B84B' }}>직접 해보기 미션</div>
@@ -380,7 +397,7 @@ function Play({ place, P, T, stories, pool }) {
           </div>
         )}
 
-        {d && !st.gate && !isDone && !dTask && (
+        {d && !lastFail && !st.gate && !isDone && !dTask && (
           <>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
               <span style={{ fontSize: 13, fontWeight: 700, color: '#F2B84B' }}>나는 어떻게 할까?</span>
