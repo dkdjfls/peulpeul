@@ -29,19 +29,7 @@ export default function PlayRoute() {
 
   if (q === null) return <Navigate to="/app" replace />;
   if (!q) return <div className="screen" style={{ alignItems: 'center', justifyContent: 'center', color: '#6B5A48', fontSize: 15 }}>문제를 불러오는 중…</div>;
-  return <Fit844><Play key={place} place={place} P={q.game} T={q.tasks} stories={q.stories || []} pool={q.pool} /></Fit844>;
-}
-
-// 상황극은 맵 좌표가 390x844 기준이라, 기기 화면 높이가 다르면 통째로 맞춰서 가운데에 보여줘요
-function Fit844({ children }) {
-  const h = useAppHeight();
-  if (h === 844) return children;
-  const k = Math.min(1, h / 844);
-  return (
-    <div className="screen" style={{ background: '#2B2118', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ width: 390, height: 844, flexShrink: 0, transform: `scale(${k})` }}>{children}</div>
-    </div>
-  );
+  return <Play key={place} place={place} P={q.game} T={q.tasks} stories={q.stories || []} pool={q.pool} />;
 }
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -73,6 +61,9 @@ const calmColor = (c) => (c > 60 ? '#7FD6A4' : c > 30 ? '#F2B84B' : '#FF7A66');
 
 const MAP_W = 390;
 const MAP_H = 560;
+const TOP_H = 64;    // 상단바
+const PANEL_H = 220; // 하단 조작부
+// 화면이 짧으면 지도(390x560) 전체 대신 일부만 보여주고, 카메라가 '나'(대화 중이면 그 사람)를 따라가요
 const R = 12;
 const LIGHT = ['#FFFFFF', '#C9B48E', '#F2B84B'];
 
@@ -83,6 +74,7 @@ const initial = (P) => ({
 
 function Play({ place, P, T, stories, pool }) {
   const settings = useSettings();
+  const appH = useAppHeight();
   const [st, setSt] = useState(() => initial(P));
   const [fx, setFx] = useState(null);   // 정답: ✓ +10 떠오르기
   const [jolt, setJolt] = useState(0);  // 오답·순서 틀림: 좌우 흔들림
@@ -287,13 +279,21 @@ function Play({ place, P, T, stories, pool }) {
   const grade = failed ? `${passScore}점 이상이어야 합격이에요` : ratio >= 0.9 ? '준비 완료! 자신 있게 가세요' : ratio >= 0.5 ? '조금만 더 연습해요' : '다시 한 번 도전해요';
   const good = chosen && chosen.p > 0;
   const pts = chosen ? (chosen.p > 0 ? '+' + chosen.p : '' + chosen.p) : '';
+  // 카메라: 지도에서 보여줄 위쪽 위치 (지도가 화면보다 작으면 가운데 정렬)
+  const viewH = Math.max(200, appH - TOP_H - PANEL_H);
+  let focusY = st.py;
+  if (d) {
+    const top = d.y > 200 ? d.y - 110 : d.y + 40; // 말풍선 위치 (아래 말풍선과 같은 계산)
+    focusY = (Math.min(top, d.y - 18) + Math.max(top + 120, d.y + 40)) / 2;
+  }
+  const camY = viewH >= MAP_H ? (MAP_H - viewH) / 2 : Math.max(0, Math.min(MAP_H - viewH, focusY - viewH / 2));
   const btnY = { minHeight: 48, borderRadius: 12, border: 0, background: '#F2B84B', color: '#2B2118', fontSize: 15, fontWeight: 800 };
 
   return (
-    <div className="screen" style={{ height: 844, background: '#3A2E25', userSelect: 'none', WebkitUserSelect: 'none', display: 'block' }}>
+    <div className="screen" style={{ height: appH, background: '#3A2E25', userSelect: 'none', WebkitUserSelect: 'none', display: 'block' }}>
       {st.alert && <div className="edge-flash" aria-hidden="true" />}
       {/* 상단바 */}
-      <div style={{ height: 64, padding: '0 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#2B2118', color: '#FFFFFF' }}>
+      <div style={{ height: TOP_H, padding: '0 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#2B2118', color: '#FFFFFF' }}>
         <Link to="/app/places" aria-label="나가기" style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><BackIcon color="#FFFFFF" /></Link>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: 15, fontWeight: 800 }}>{P.name} · 실전 테스트</div>
@@ -307,7 +307,8 @@ function Play({ place, P, T, stories, pool }) {
       </div>
 
       {/* 맵 */}
-      <div className={st.shake ? 'shake' : ''} style={{ position: 'relative', width: MAP_W, height: MAP_H, background: '#E9DCC4', overflow: 'hidden' }}>
+      <div className={st.shake ? 'shake' : ''} style={{ position: 'relative', width: MAP_W, height: viewH, background: '#3A2E25', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: MAP_W, height: MAP_H, background: '#E9DCC4', transform: `translateY(${-camY}px)`, transition: isReducedMotion() ? 'none' : 'transform .18s ease-out' }}>
         {P.rooms.map((r, k) => (
           <div key={'r' + k} style={{ position: 'absolute', left: r[0], top: r[1], width: r[2], height: r[3], padding: '6px 8px', background: r[5], fontSize: 11, fontWeight: 700, color: '#6B5A48' }}>{r[4]}</div>
         ))}
@@ -337,6 +338,8 @@ function Play({ place, P, T, stories, pool }) {
             <div style={{ fontSize: 11, fontWeight: 800, color: '#8E7357', marginBottom: 3 }}>{d.n}</div>{bubbleText}
           </div>
         )}
+      </div>
+
         {st.toast && (
           <div style={{ position: 'absolute', left: '50%', top: 46, transform: 'translateX(-50%)', zIndex: 3, padding: '8px 14px', borderRadius: 999, background: 'rgba(43,33,24,0.88)', color: '#FFFFFF', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' }}>{st.toast}</div>
         )}
@@ -360,7 +363,7 @@ function Play({ place, P, T, stories, pool }) {
           </div>
         )}
         {st.alert && (
-          <div className="pop" style={{ position: 'absolute', left: Math.max(6, Math.min(MAP_W - 116, st.px - 55)), top: Math.max(40, st.py - 66), zIndex: 4, width: 110, padding: '8px 0', borderRadius: 14, background: '#B23A2E', color: '#FFFFFF', fontSize: 15, fontWeight: 800, textAlign: 'center', boxShadow: '0 6px 14px rgba(0,0,0,0.3)' }}>
+          <div className="pop" style={{ position: 'absolute', left: Math.max(6, Math.min(MAP_W - 116, st.px - 55)), top: Math.max(40, st.py - 66 - camY), zIndex: 4, width: 110, padding: '8px 0', borderRadius: 14, background: '#B23A2E', color: '#FFFFFF', fontSize: 15, fontWeight: 800, textAlign: 'center', boxShadow: '0 6px 14px rgba(0,0,0,0.3)' }}>
             ⚡ 돌발 상황!
             <span style={{ position: 'absolute', left: '50%', bottom: -7, marginLeft: -7, borderLeft: '7px solid transparent', borderRight: '7px solid transparent', borderTop: '8px solid #B23A2E' }} />
           </div>
@@ -368,7 +371,7 @@ function Play({ place, P, T, stories, pool }) {
       </div>
 
       {/* 하단 조작부 */}
-      <div key={`panel-${jolt}`} className={jolt ? 'shake-x' : ''} style={{ height: 220, background: '#2B2118', color: '#FFFFFF', padding: '14px 18px 22px' }}>
+      <div key={`panel-${jolt}`} className={jolt ? 'shake-x' : ''} style={{ height: PANEL_H, background: '#2B2118', color: '#FFFFFF', padding: '14px 18px 22px' }}>
         {!d && (
           <div style={{ height: '100%', display: 'flex', flexDirection: settings.joystick === 'right' ? 'row-reverse' : 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <div aria-label="이동 조이스틱"
@@ -447,14 +450,14 @@ function Play({ place, P, T, stories, pool }) {
 
       {/* 직접 해보기 체험 화면 */}
       {st.task && T[st.task] && (
-        <div style={{ position: 'absolute', left: 0, top: 64, width: 390, height: 780, zIndex: 5 }}>
+        <div style={{ position: 'absolute', left: 0, top: TOP_H, width: MAP_W, height: appH - TOP_H, zIndex: 5 }}>
           <TaskRunner cfg={T[st.task]} onDone={record} onQuit={quitTask} />
         </div>
       )}
 
       {/* 돌발 상황 */}
       {st.sp && !st.over && (
-        <div style={{ position: 'absolute', left: 0, top: 64, width: 390, height: 780, zIndex: 8 }}>
+        <div style={{ position: 'absolute', left: 0, top: TOP_H, width: MAP_W, height: appH - TOP_H, zIndex: 8 }}>
           <SurpriseCard key={st.sp.id} sp={st.sp} timer={MODES[st.mode].timer} hints={hints} onResolve={onSurprise} onClose={closeSurprise} />
         </div>
       )}

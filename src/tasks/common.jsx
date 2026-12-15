@@ -26,7 +26,7 @@ export function TaskFrame({ cfg, msg, missCount, onQuit, children, footer }) {
     prev.current = missCount;
   }, [missCount]);
   return (
-    <div style={{ width: 390, height: 780, background: '#F7EFE0', color: '#2B2118', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ width: '100%', height: '100%', overflowY: 'auto', background: '#F7EFE0', color: '#2B2118', display: 'flex', flexDirection: 'column' }}>
       <div style={{ padding: '14px 18px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span style={{ padding: '4px 10px', borderRadius: 999, background: '#2B2118', color: '#F2B84B', fontSize: 12, fontWeight: 800 }}>직접 해보기</span>
         <button type="button" onClick={onQuit} style={{ minHeight: 36, padding: '0 12px', border: '1px solid #D9C9AE', borderRadius: 10, background: '#FFFFFF', fontSize: 12, fontWeight: 700, color: '#6B5A48' }}>그만두기</button>
@@ -40,7 +40,7 @@ export function TaskFrame({ cfg, msg, missCount, onQuit, children, footer }) {
           </div>
         )}
       </div>
-      <div style={{ flexGrow: 1, minHeight: 0, padding: '10px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>{children}</div>
+      <div style={{ flex: '1 0 auto', padding: '10px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>{children}</div>
       <div style={{ padding: '0 18px', minHeight: 50 }}>
         <div key={`m${missCount}`} className={missCount ? 'shake-x' : ''} style={{ padding: '9px 12px', borderRadius: 12, fontSize: 13, lineHeight: 1.5, fontWeight: 700, background: !msg ? '#EFE4CF' : msg.ok ? '#E4F3EB' : '#FBEAE7', color: !msg ? '#6B5A48' : msg.ok ? '#134D31' : '#7A2318' }}>
           {msg ? msg.text : '차례대로 눌러서 직접 해보세요.'}
