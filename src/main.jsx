@@ -5,7 +5,6 @@ import App from './App.jsx';
 import './settings.js'; // 글자 크기 등 저장된 설정을 먼저 적용
 import './fonts.css';
 import './styles.css';
-import './surface.css'; // 종이·안내판·버튼 재질
 import logo from './assets/logo.png';
 
 // 브라우저 탭 아이콘 (로고 이미지는 JS 안에 들어 있어서 아티팩트에서도 보여요)

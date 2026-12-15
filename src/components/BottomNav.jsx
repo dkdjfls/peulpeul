@@ -10,14 +10,14 @@ const TABS = [
 
 export default function BottomNav() {
   return (
-    <nav style={{ position: 'relative', zIndex: 5, height: 76, flexShrink: 0, display: 'flex', borderTop: '1px solid #E6D9C2', background: 'linear-gradient(180deg, #FFFDF8 0%, #FBF4E8 100%)', boxShadow: 'inset 0 1px 0 #FFFFFF, 0 -6px 16px -8px rgba(60,40,20,.28)' }}>
+    <nav style={{ height: 76, flexShrink: 0, display: 'flex', borderTop: '1px solid #E6D9C2', background: '#FFFFFF' }}>
       {TABS.map(({ to, label, Icon, end }) => (
         <NavLink key={to} to={to} end={end} style={{ flex: '1 1 0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, fontSize: 11 }}>
           {({ isActive }) => {
             const c = isActive ? '#2B2118' : '#7A6650';
             return (
               <>
-                <span style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 48, height: 30, borderRadius: 15, background: isActive ? '#F2B84B' : 'transparent', boxShadow: isActive ? 'inset 0 1px 0 rgba(255,245,220,.8), 0 2px 0 #C9922E' : 'none' }}><Icon color={c} /></span>
+                <Icon color={c} />
                 <span style={{ fontWeight: isActive ? 700 : 500, color: c }}>{label}</span>
               </>
             );

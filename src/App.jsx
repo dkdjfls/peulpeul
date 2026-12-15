@@ -45,7 +45,7 @@ const AppShell = () => (
 // 웹 페이지(메인, 장소 안내)를 앱 폰 화면 안에서 스크롤되게 보여주는 틀
 const AppWeb = ({ children }) => (
   <div className="screen app-web">
-    <div className="scroll" style={{ flexGrow: 1 }}>{children}</div>
+    <div className="scroll" style={{ flexGrow: 1, background: '#F6F5F1', color: '#1B1E23' }}>{children}</div>
     <BottomNav />
   </div>
 );

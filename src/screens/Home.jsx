@@ -21,7 +21,7 @@ const TONE = {
   vote: ['#E4F3EB', '#1E7A4F'],
   license: ['#FAF0E1', '#9A5A12'],
 };
-const btn = { flex: '1 1 0', minHeight: 46, fontSize: 15 };
+const btn = { flex: '1 1 0', minHeight: 46, borderRadius: 12, fontSize: 15, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' };
 
 export default function Home() {
   const { favorites = [] } = useSettings();
@@ -49,7 +49,7 @@ export default function Home() {
     );
   };
   const Tile = ({ id, size = 56, solid }) => (
-    <span className="tile" style={{ width: size, height: size, flexShrink: 0, borderRadius: size * 0.28, background: solid ? '#F2B84B' : TONE[id][0], display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <span style={{ width: size, height: size, flexShrink: 0, borderRadius: size * 0.28, background: solid ? '#F2B84B' : TONE[id][0], display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <PlaceIcon id={id} color={solid ? INK : TONE[id][1]} size={size * 0.46} />
     </span>
   );
@@ -65,36 +65,36 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="scroll" style={{ flexGrow: 1, padding: '12px 16px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div className="scroll" style={{ flexGrow: 1, padding: '12px 20px 20px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         {/* C: 이어서 하기 */}
         {R && (
-          <div className="sign-plate" style={{ flexShrink: 0, padding: 20 }}>
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ color: '#F2B84B', fontSize: 13, fontWeight: 800 }}>
-                {resume.step}단계까지 봤어요
+          <div style={{ flexShrink: 0, position: 'relative', padding: 18, borderRadius: 22, background: INK, color: '#FFFFFF' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span style={{ padding: '5px 11px', borderRadius: 999, background: '#4A3B2F', color: '#F2B84B', fontSize: 12, fontWeight: 800 }}>
+                이어서 하기 · {resume.step}단계까지 했어요
               </span>
               <button type="button" aria-label="이어서 하기 닫기" onClick={() => { clearResume(); setResume(null); }}
                 style={{ width: 36, height: 36, marginRight: -8, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.6 }}>
                 <CloseIcon color="#FFFFFF" />
               </button>
             </div>
-            <div style={{ position: 'relative', marginTop: 12, display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 14 }}>
               <Tile id={R.id} solid />
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 22, fontWeight: 800 }}>{R.name}</div>
                 <div style={{ marginTop: 2, fontSize: 13, color: '#CDBBA0' }}>{R.meta}</div>
               </div>
             </div>
-            <div style={{ position: 'relative', marginTop: 16, height: 8, borderRadius: 4, background: '#1C140D', boxShadow: 'inset 0 1px 2px rgba(0,0,0,.6), 0 1px 0 rgba(255,236,200,.12)', overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${(resume.step / resume.total) * 100}%`, background: 'linear-gradient(180deg, #F8CC6E, #E3A232)', borderRadius: 4 }} />
+            <div style={{ marginTop: 16, height: 6, borderRadius: 3, background: '#4A3B2F', overflow: 'hidden' }}>
+              <div style={{ height: '100%', width: `${(resume.step / resume.total) * 100}%`, background: '#F2B84B', borderRadius: 3 }} />
             </div>
-            <Link to={`/app/learn/${R.id}?step=${resume.step}`} className="press press-sign" style={{ ...btn, position: 'relative', marginTop: 16, minHeight: 52, fontSize: 16 }}>이어서 하기</Link>
+            <Link to={`/app/learn/${R.id}?step=${resume.step}`} style={{ ...btn, marginTop: 14, minHeight: 52, background: '#F2B84B', color: INK, fontSize: 16 }}>이어서 하기</Link>
           </div>
         )}
         {R && list.length > 0 && <div style={{ marginTop: 6, fontSize: 15, fontWeight: 800 }}>다른 장소</div>}
 
         {onlyFav && sorted.length === 0 && (
-          <div className="raise" style={{ padding: 20, borderRadius: 14, fontSize: 14, lineHeight: 1.6, color: '#6B5A48' }}>
+          <div style={{ padding: 20, borderRadius: 18, background: '#FFFFFF', fontSize: 14, lineHeight: 1.6, color: '#6B5A48' }}>
             아직 즐겨찾기한 장소가 없어요. 장소 옆 ☆을 눌러 보세요.
           </div>
         )}
@@ -104,7 +104,7 @@ export default function Home() {
           if (R) {
             const on = open === p.id;
             return (
-              <div key={p.id} className="raise" style={{ flexShrink: 0, borderRadius: 14 }}>
+              <div key={p.id} style={{ flexShrink: 0, borderRadius: 18, background: '#FFFFFF', border: `1px solid ${on ? INK : LINE}` }}>
                 <div role="button" tabIndex={0} aria-expanded={on} onClick={() => setOpen(on ? null : p.id)} onKeyDown={(e) => { if (e.key === 'Enter') setOpen(on ? null : p.id); }}
                   style={{ padding: '12px 8px 12px 14px', display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}>
                   <Tile id={p.id} size={46} />
@@ -117,8 +117,8 @@ export default function Home() {
                 </div>
                 {on && (
                   <div style={{ padding: '0 14px 14px', display: 'flex', gap: 8 }}>
-                    <Link to={`/app/learn/${p.id}`} className="press press-paper" style={btn}>절차 배우기</Link>
-                    <Link to={`/app/play/${p.id}`} className="press press-sign" style={btn}>상황극 테스트</Link>
+                    <Link to={`/app/learn/${p.id}`} style={{ ...btn, background: '#FFFFFF', color: INK, border: `1.5px solid ${INK}` }}>절차 배우기</Link>
+                    <Link to={`/app/play/${p.id}`} style={{ ...btn, background: '#F2B84B', color: INK }}>상황극 테스트</Link>
                   </div>
                 )}
               </div>
@@ -126,7 +126,7 @@ export default function Home() {
           }
           // A 모드: 흰 카드 + 장소 색 포인트
           return (
-            <div key={p.id} className="raise" style={{ flexShrink: 0, padding: 16, borderRadius: 14, display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div key={p.id} style={{ flexShrink: 0, padding: 16, borderRadius: 20, background: '#FFFFFF', border: `1px solid ${LINE}`, display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <Tile id={p.id} />
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -137,8 +137,8 @@ export default function Home() {
                 <div style={{ alignSelf: 'flex-start', margin: '-6px -6px 0 0' }}><Star p={p} /></div>
               </div>
               <div style={{ display: 'flex', gap: 8 }}>
-                <Link to={`/app/learn/${p.id}`} className="press press-paper" style={btn}>절차 배우기</Link>
-                <Link to={`/app/play/${p.id}`} className="press press-sign" style={btn}>상황극 테스트</Link>
+                <Link to={`/app/learn/${p.id}`} style={{ ...btn, background: '#FFFFFF', color: INK, border: `1.5px solid ${INK}` }}>절차 배우기</Link>
+                <Link to={`/app/play/${p.id}`} style={{ ...btn, background: '#F2B84B', color: INK }}>상황극 테스트</Link>
               </div>
             </div>
           );
