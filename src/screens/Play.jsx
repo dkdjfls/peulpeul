@@ -10,6 +10,7 @@ import { loadCatalog } from '../api/game.js';
 import { getStorySurprises } from '../api/community.js';
 import { finishRun, getProgress, recordSurprise, builtInSeen, getSurpriseTotal, syncProgress } from '../progress.js';
 import SurpriseCard from '../components/SurpriseCard.jsx';
+import { useAppHeight } from '../components/DeviceFrame.jsx';
 
 // 시안 "상황극 엔진": 조이스틱으로 이동해 순서대로 사람에게 말을 걸어요.
 // 문제(사람·대사·선택지·직접 해보기)는 서버 DB에서 받아와요. (src/api/records.js getQuestions)
@@ -28,7 +29,19 @@ export default function PlayRoute() {
 
   if (q === null) return <Navigate to="/app" replace />;
   if (!q) return <div className="screen" style={{ alignItems: 'center', justifyContent: 'center', color: '#6B5A48', fontSize: 15 }}>문제를 불러오는 중…</div>;
-  return <Play key={place} place={place} P={q.game} T={q.tasks} stories={q.stories || []} pool={q.pool} />;
+  return <Fit844><Play key={place} place={place} P={q.game} T={q.tasks} stories={q.stories || []} pool={q.pool} /></Fit844>;
+}
+
+// 상황극은 맵 좌표가 390x844 기준이라, 기기 화면 높이가 다르면 통째로 맞춰서 가운데에 보여줘요
+function Fit844({ children }) {
+  const h = useAppHeight();
+  if (h === 844) return children;
+  const k = Math.min(1, h / 844);
+  return (
+    <div className="screen" style={{ background: '#2B2118', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ width: 390, height: 844, flexShrink: 0, transform: `scale(${k})` }}>{children}</div>
+    </div>
+  );
 }
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -277,7 +290,7 @@ function Play({ place, P, T, stories, pool }) {
   const btnY = { minHeight: 48, borderRadius: 12, border: 0, background: '#F2B84B', color: '#2B2118', fontSize: 15, fontWeight: 800 };
 
   return (
-    <div className="screen" style={{ background: '#3A2E25', userSelect: 'none', WebkitUserSelect: 'none', display: 'block' }}>
+    <div className="screen" style={{ height: 844, background: '#3A2E25', userSelect: 'none', WebkitUserSelect: 'none', display: 'block' }}>
       {st.alert && <div className="edge-flash" aria-hidden="true" />}
       {/* 상단바 */}
       <div style={{ height: 64, padding: '0 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#2B2118', color: '#FFFFFF' }}>

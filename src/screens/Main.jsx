@@ -1,17 +1,17 @@
 import logo from '../assets/logo.png';
 import { Link } from 'react-router-dom';
-import { StarIcon } from '../components/Icons.jsx';
+import { ChevronRight, StarIcon } from '../components/Icons.jsx';
 import { toggleFavorite, useSettings } from '../settings.js';
 import { sfx } from '../sound.js';
 
 // 시안 "메인"
 const CARDS = [
-  { id: 'funeral', cat: '경조사', chip: ['#EFEAFA', '#6B4BB8'], name: '장례식장', desc: '조객록부터 분향, 상주와 인사까지 조문 예절을 순서대로', meta: '미션 7개 · 준비물 4개' },
-  { id: 'airport', cat: '여행 · 출입국', chip: ['#E6EEF6', '#2D5B8A'], name: '공항', desc: '체크인, 보안검색, 출국심사부터 입국 후 세관까지', meta: '미션 7개 · 준비물 7개' },
-  { id: 'er', cat: '위급 상황', chip: ['#FBEAE7', '#B23A2E'], name: '응급실', desc: '접수와 중증도 분류, 대기, 진료까지 당황하지 않게', meta: '미션 7개 · 준비물 6개' },
-  { id: 'court', cat: '법적 절차', chip: ['#E6EEF6', '#2D5B8A'], name: '법원', desc: '보안 검색부터 법정 찾기, 출석 확인과 재판 예절까지', meta: '미션 7개 · 준비물 5개' },
-  { id: 'vote', cat: '시민 의무', chip: ['#E4F3EB', '#1E7A4F'], name: '투표소', desc: '신분증 확인부터 기표, 투표함까지 첫 투표 준비', meta: '미션 7개 · 준비물 3개' },
-  { id: 'license', cat: '시험', chip: ['#FAF0E1', '#9A5A12'], name: '운전면허시험장', desc: '접수, 적성검사, 학과·기능시험부터 면허 발급까지', meta: '미션 6개 · 준비물 6개' },
+  { id: 'funeral', cat: '경조사', chip: ['#EFEAFA', '#6B4BB8'], name: '장례식장', desc: '조객록부터 분향, 상주와 인사까지 조문 예절을 순서대로', meta: '절차 7단계 · 준비물 4개' },
+  { id: 'airport', cat: '여행 · 출입국', chip: ['#E6EEF6', '#2D5B8A'], name: '공항', desc: '체크인, 보안검색, 출국심사부터 입국 후 세관까지', meta: '절차 7단계 · 준비물 7개' },
+  { id: 'er', cat: '위급 상황', chip: ['#FBEAE7', '#B23A2E'], name: '응급실', desc: '접수와 중증도 분류, 대기, 진료까지 당황하지 않게', meta: '절차 7단계 · 준비물 6개' },
+  { id: 'court', cat: '법적 절차', chip: ['#E6EEF6', '#2D5B8A'], name: '법원', desc: '보안 검색부터 법정 찾기, 출석 확인과 재판 예절까지', meta: '절차 7단계 · 준비물 5개' },
+  { id: 'vote', cat: '시민 의무', chip: ['#E4F3EB', '#1E7A4F'], name: '투표소', desc: '신분증 확인부터 기표, 투표함까지 첫 투표 준비', meta: '절차 7단계 · 준비물 3개' },
+  { id: 'license', cat: '시험', chip: ['#FAF0E1', '#9A5A12'], name: '운전면허시험장', desc: '접수, 적성검사, 학과·기능시험부터 면허 발급까지', meta: '절차 6단계 · 준비물 6개' },
 ];
 // 즐겨찾기한 장소를 앞으로
 const sortedCards = (fav = []) => CARDS.slice().sort((a, b) => (fav.includes(a.id) ? fav.indexOf(a.id) : 99) - (fav.includes(b.id) ? fav.indexOf(b.id) : 99));
@@ -64,7 +64,7 @@ export default function Main() {
       <section id="places" style={{ ...wrap, padding: '16px 24px 80px' }}>
         <div style={{ marginBottom: 28 }}>
           <h2 style={{ margin: 0, fontSize: 32, fontWeight: 800, letterSpacing: '-0.02em' }}>어디가 처음이세요?</h2>
-          <p style={{ margin: '10px 0 0', fontSize: 16, color: '#5C616A' }}>장소를 누르면 미션 순서와 준비물·필요 서류 체크리스트를 볼 수 있어요.</p>
+          <p style={{ margin: '10px 0 0', fontSize: 16, color: '#5C616A' }}>장소를 누르면 이용 절차와 준비물 체크리스트를 볼 수 있어요.</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
           {sortedCards(favorites).map((c) => (
@@ -77,8 +77,10 @@ export default function Main() {
               <span style={{ alignSelf: 'flex-start', marginLeft: -10, fontSize: 12, fontWeight: 700, color: c.chip[1], background: c.chip[0], padding: '5px 10px', borderRadius: 999 }}>{c.cat}</span>
               <span style={{ fontSize: 22, fontWeight: 800 }}>{c.name}</span>
               <span style={{ fontSize: 14, lineHeight: 1.6, color: '#5C616A', flexGrow: 1 }}>{c.desc}</span>
-              <span style={{ fontSize: 13, color: '#5C616A' }}>{c.meta}</span>
-              <span style={{ fontSize: 15, fontWeight: 700, color: '#1F4FD1' }}>둘러보기 →</span>
+              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                <span style={{ fontSize: 13, color: '#5C616A' }}>{c.meta}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, flexShrink: 0, fontSize: 14, fontWeight: 700, color: '#2B2118' }}>둘러보기<ChevronRight color="#2B2118" /></span>
+              </span>
             </Link>
           ))}
         </div>

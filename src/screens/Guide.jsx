@@ -4,7 +4,7 @@ import { GUIDES } from '../data/guides.js';
 import { OFFICIAL, UPDATED } from '../data/official.js';
 import CorrectionSheet from '../components/CorrectionSheet.jsx';
 
-// 시안 "장소 안내" — 미션 순서와 준비물 체크리스트
+// 시안 "장소 안내" — 이용 절차와 준비물 체크리스트
 export default function GuideRoute() {
   const { place } = useParams();
   if (!GUIDES[place]) return <Navigate to="/app" replace />;
@@ -45,15 +45,14 @@ function Guide({ place }) {
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           <Link to={`/app/learn/${place}`} style={ghost}>단계별 체험</Link>
-          <button type="button" onClick={() => setFixOpen(true)} style={{ ...ghost, cursor: 'pointer', color: '#B23A2E', borderColor: '#F0C9C2' }}>정보 수정 요청</button>
         </div>
       </section>
 
       <main style={{ ...wrap, padding: '8px 24px 64px', display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'flex-start' }}>
         <aside style={box}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
-            <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>준비사항 · 준비물과 필요 서류</h2>
-            <span style={{ fontSize: 14, fontWeight: 700, color: '#1E7A4F' }}>{done} / {total} 준비</span>
+            <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>준비물과 필요 서류</h2>
+            <span style={{ flexShrink: 0, whiteSpace: 'nowrap', fontSize: 14, fontWeight: 700, color: '#1E7A4F' }}>{done} / {total} 준비</span>
           </div>
           <div style={{ margin: '12px 0 8px', height: 6, borderRadius: 3, background: '#ECEAE4' }}>
             <div className="mv" style={{ height: 6, borderRadius: 3, background: '#1E7A4F', width: `${pct}%` }} />
@@ -90,7 +89,7 @@ function Guide({ place }) {
         </aside>
 
         <section style={box}>
-          <h2 style={{ margin: '0 0 16px', fontSize: 20, fontWeight: 800 }}>미션 · 이용 순서</h2>
+          <h2 style={{ margin: '0 0 16px', fontSize: 20, fontWeight: 800 }}>이용 절차</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {P.steps.map((s, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, minHeight: 48, padding: '6px 4px' }}>
@@ -114,7 +113,7 @@ function Guide({ place }) {
             </div>
             <div style={{ fontSize: 13, color: '#6B7079' }}>장소마다 절차가 조금씩 다를 수 있어요. 가기 전에 공식 안내를 한 번 더 확인하세요.</div>
           </div>
-          <button type="button" onClick={() => setFixOpen(true)} style={{ minHeight: 44, padding: '0 16px', borderRadius: 12, border: '1px solid #F0C9C2', background: '#FDF1EE', color: '#B23A2E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>실제와 달라요 · 정보 수정 요청</button>
+          <button type="button" onClick={() => setFixOpen(true)} style={{ minHeight: 44, padding: '0 16px', borderRadius: 12, border: '1px solid #F0C9C2', background: '#FDF1EE', color: '#B23A2E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>정보 수정 요청</button>
         </div>
       </div>
 
