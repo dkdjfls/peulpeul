@@ -440,10 +440,12 @@ function DateSheet({ initial, onSave, onClose }) {
   const [err, setErr] = useState('');
   const submit = async (e) => {
     e.preventDefault();
-    if (!date || date < today) { setErr('방문 날짜는 오늘 이후로 골라 주세요.'); return; }
+    // 비워서 저장하면 방문 날짜를 지워요 (홈 D-day 카드도 사라져요)
+    if (date && date < today) { setErr('방문 날짜는 오늘 이후로 골라 주세요.'); return; }
+    if (!date && !initial) { setErr('방문 날짜를 골라 주세요.'); return; }
     setBusy(true);
     setErr('');
-    try { await onSave(date); onClose(); } catch (e2) { setErr(friendly(e2, '저장하지 못했어요. 잠시 후 다시 시도해 주세요.')); } finally { setBusy(false); }
+    try { await onSave(date || null); onClose(); } catch (e2) { setErr(friendly(e2, '저장하지 못했어요. 잠시 후 다시 시도해 주세요.')); } finally { setBusy(false); }
   };
   return (
     <Sheet title="방문 날짜" onClose={onClose}>
@@ -451,6 +453,7 @@ function DateSheet({ initial, onSave, onClose }) {
         <label htmlFor="visit-date" style={{ fontSize: 14, color: '#4A4F58' }}>언제 가세요? 홈에서 D-day와 남은 준비물을 알려드려요.</label>
         <input id="visit-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)}
           style={{ minHeight: 50, padding: '0 12px', borderRadius: 10, border: '1px solid #D5D2C9', fontSize: 16 }} />
+        {initial && <p style={{ margin: 0, fontSize: 13, color: '#6B7079' }}>비워 두고 저장하면 방문 날짜가 지워져요.</p>}
         {err && <p role="alert" style={{ margin: 0, fontSize: 14, color: '#B23A2E' }}>{err}</p>}
         <button type="submit" disabled={busy} style={{ minHeight: 52, borderRadius: 12, border: 0, background: '#F2B84B', color: '#2B2118', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>{busy ? '저장하는 중…' : '저장'}</button>
       </form>
