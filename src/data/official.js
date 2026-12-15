@@ -25,6 +25,6 @@ export const ACTIONS = {
   airport: { label: '출국장 혼잡도 보기', site: '인천국제공항', url: 'https://www.airport.kr/', checked: false },
   er: { label: '응급실 찾기', site: '응급의료포털 E-GEN', url: 'https://www.e-gen.or.kr/egen/search_emergency_room.do', checked: true },
   court: { label: '내 사건 검색하기', site: '대한민국 법원', url: 'https://www.scourt.go.kr/', checked: false },
-  vote: { label: '내 투표소 찾기', site: '중앙선거관리위원회', url: 'https://www.nec.go.kr/site/nec/main.do', checked: false },
+  vote: { label: '선거관리위원회 사이트 열기', site: '중앙선거관리위원회', url: 'https://www.nec.go.kr/site/nec/main.do', checked: false },
   license: { label: '시험 예약하기', site: '도로교통공단 안전운전 통합민원', url: 'https://www.safedriving.or.kr/', checked: false },
 };

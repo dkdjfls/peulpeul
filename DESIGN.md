@@ -131,7 +131,7 @@
 | 장소 | 버튼 | 주소 | 확인 |
 |---|---|---|---|
 | 응급실 | 응급실 찾기 | https://www.e-gen.or.kr/egen/search_emergency_room.do | ✅ 페이지 제목 "응급실 찾기" 확인 |
-| 투표소 | 내 투표소 찾기 | https://www.nec.go.kr/site/nec/main.do | ⚠️ 메인만 확인. `si.nec.go.kr`(기사에 나온 연결 서비스)은 이 환경에서 접속 거부 — 휴대폰에서 직접 확인 필요 |
+| 투표소 | 선거관리위원회 사이트 열기 (위 "내 방문" 카드의 "내 투표소 찾기"와 겹치지 않게) | https://www.nec.go.kr/site/nec/main.do | ⚠️ 메인만 확인. `si.nec.go.kr`(기사에 나온 연결 서비스)은 이 환경에서 접속 거부 — 휴대폰에서 직접 확인 필요 |
 | 운전면허시험장 | 시험 예약하기 | https://www.safedriving.or.kr/ | ⚠️ 메인만 확인 (메뉴가 스크립트라 안쪽 주소 미확인) |
 | 공항 | 출국장 혼잡도 보기 | https://www.airport.kr/ | ⚠️ 메인만 확인 |
 | 장례식장 | 장례식장 정보 찾기 | https://15774129.go.kr/portal/esky/main/main.do | ⚠️ e하늘 포털 메인 (www.ehaneul.go.kr 이 이 주소로 이동) |

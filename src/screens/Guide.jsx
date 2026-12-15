@@ -186,7 +186,7 @@ function Guide({ place }) {
                 </div>
               </div>
             ) : place === 'vote' ? (
-              <Row as="a" href={act.url} target="_blank" rel="noopener noreferrer" title={`${act.label} ↗`} sub="중앙선거관리위원회 사이트에서 확인해요" />
+              <Row as="a" href={act.url} target="_blank" rel="noopener noreferrer" title="내 투표소 찾기" sub="중앙선거관리위원회 사이트에서 확인해요" />
             ) : (
               <Row onClick={() => setSheet('nearby')} title={`내 주변 ${short} 찾기`} sub="가까운 곳을 거리순으로 보여줘요" />
             )}
