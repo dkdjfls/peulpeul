@@ -25,6 +25,7 @@ export async function loadPlans() {
     set({ userId: user.id, plans, checks: r.checks || {} });
   } catch (e) {
     loadingFor = null;
+    set({ userId: user.id }); // 못 불러와도 체크는 쓸 수 있게 (다음에 다시 불러와요)
     console.warn('방문 계획을 못 불러왔어요', e.message);
   }
   return state;

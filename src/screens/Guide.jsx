@@ -22,6 +22,8 @@ const box = { flex: '1 1 100%', minWidth: 0, background: '#FFFFFF', border: '1px
 const ghost = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 50, padding: '0 20px', borderRadius: 12, background: '#FFFFFF', border: '1px solid #D5D2C9', color: '#1B1E23', fontSize: 15, fontWeight: 700, cursor: 'pointer' };
 const small = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, padding: '0 14px', borderRadius: 10, background: '#FFFFFF', border: '1px solid #D5D2C9', color: '#1B1E23', fontSize: 14, fontWeight: 700, cursor: 'pointer' };
 const INK = '#1B1E23';
+// 서버가 보낸 안내 문장만 보여주고, 원문 오류(서버 요청 실패 (404) 등)는 기본 문구로 바꿔요
+const friendly = (e, fallback) => (e?.message && e.status && !e.message.startsWith('서버 요청 실패') ? e.message : fallback);
 
 // 게스트 체크: 로그인하러 카카오에 다녀오는 동안만 이 탭에 잠깐 둬요 (탭을 닫으면 사라짐)
 const GUEST_KEY = 'pp.guestChecks';
@@ -63,7 +65,9 @@ function Guide({ place }) {
   const serverKeys = user ? store.checks[`${place}:${variant}`] : null;
   const checked = local[variant] ?? toObj(serverKeys || []);
 
+  const loadingChecks = !!user && store.userId !== user.id;
   const toggle = (key) => {
+    if (loadingChecks) return;
     const next = { ...checked, [key]: !checked[key] };
     setLocal((l) => ({ ...l, [variant]: next }));
     setSaveErr('');
@@ -268,7 +272,7 @@ function Sheet({ title, onClose, children }) {
         style={{ width: '100%', maxWidth: 560, maxHeight: '88%', overflowY: 'auto', padding: '18px 20px 24px', borderRadius: '22px 22px 0 0', background: '#FFFFFF', color: INK }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h2 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>{title}</h2>
-          <button type="button" aria-label="닫기" onClick={onClose} style={{ width: 44, height: 44, marginRight: -10, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><CloseIcon /></button>
+          <button type="button" aria-label="닫기" autoFocus onClick={onClose} style={{ width: 44, height: 44, marginRight: -10, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><CloseIcon /></button>
         </div>
         {children}
       </div>
@@ -306,7 +310,7 @@ function NearbySheet({ place, short, onPick, onClose }) {
       setStatus('list');
     } catch (e) {
       setStatus('error');
-      setMsg(e.status >= 400 && e.status < 600 && e.message ? e.message : '지금은 주변 장소를 불러오지 못해요. 잠시 후 다시 시도해 주세요.');
+      setMsg(friendly(e, '지금은 주변 장소를 불러오지 못해요. 잠시 후 다시 시도해 주세요.'));
     }
   };
 
@@ -381,7 +385,7 @@ function DateSheet({ initial, onSave, onClose }) {
     if (!date || date < today) { setErr('방문 날짜는 오늘 이후로 골라 주세요.'); return; }
     setBusy(true);
     setErr('');
-    try { await onSave(date); onClose(); } catch (e2) { setErr(e2.message || '저장하지 못했어요. 잠시 후 다시 시도해 주세요.'); } finally { setBusy(false); }
+    try { await onSave(date); onClose(); } catch (e2) { setErr(friendly(e2, '저장하지 못했어요. 잠시 후 다시 시도해 주세요.')); } finally { setBusy(false); }
   };
   return (
     <Sheet title="방문 날짜" onClose={onClose}>
