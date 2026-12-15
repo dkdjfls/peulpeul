@@ -5,7 +5,7 @@ import { SHORT, VARIANTS, guideFor } from '../data/variants.js';
 import { ACTIONS, UPDATED } from '../data/official.js';
 import { AIRPORTS } from '../data/airports.js';
 import CorrectionSheet from '../components/CorrectionSheet.jsx';
-import { CloseIcon } from '../components/Icons.jsx';
+import { ChevronRight, CloseIcon } from '../components/Icons.jsx';
 import { authAvailable, requireLogin, useAuth } from '../api/auth.js';
 import { deletePlan, fetchNearby, loadPlans, saveChecks, savePlan, usePlans } from '../api/plans.js';
 import { checklistText, downloadIcs, shareText, visitIcs } from '../share.js';
@@ -23,6 +23,10 @@ const box = { flex: '1 1 100%', minWidth: 0, background: '#FFFFFF', border: '1px
 const ghost = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 50, padding: '0 20px', borderRadius: 12, background: '#FFFFFF', border: '1px solid #D5D2C9', color: '#1B1E23', fontSize: 15, fontWeight: 700, cursor: 'pointer' };
 const small = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, padding: '0 14px', borderRadius: 10, background: '#FFFFFF', border: '1px solid #D5D2C9', color: '#1B1E23', fontSize: 14, fontWeight: 700, cursor: 'pointer' };
 const INK = '#1B1E23';
+const primary = { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: 54, marginTop: 22, borderRadius: 14, background: '#F2B84B', color: '#2B2118', fontSize: 17, fontWeight: 800 };
+const sectionTitle = { margin: 0, fontSize: 15, fontWeight: 800, color: INK };
+const rowLabel = { fontSize: 13, fontWeight: 700, color: '#6B7079' };
+const chip = { flex: '1 1 0', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, borderRadius: 10, background: '#F6F5F1', border: 0, color: INK, fontSize: 14, fontWeight: 700, cursor: 'pointer' };
 // 서버가 보낸 안내 문장만 보여주고, 원문 오류(서버 요청 실패 (404) 등)는 기본 문구로 바꿔요
 const friendly = (e, fallback) => (e?.message && e.status && !e.message.startsWith('서버 요청 실패') ? e.message : fallback);
 
@@ -138,21 +142,23 @@ function Guide({ place }) {
         </div>
       </header>
 
-      <section style={{ ...wrap, padding: '40px 24px 8px' }}>
+      <section style={{ ...wrap, padding: '32px 24px 8px' }}>
         <span style={{ display: 'inline-block', padding: '4px 12px', borderRadius: 999, background: P.chip[0], color: P.chip[1], fontSize: 13, fontWeight: 700 }}>{P.cat}</span>
         <h1 style={{ margin: '12px 0 0', fontSize: 40, lineHeight: 1.25, fontWeight: 800, letterSpacing: '-0.03em' }}>{P.name}</h1>
         <p style={{ margin: '12px 0 0', fontSize: 17, lineHeight: 1.7, color: '#4A4F58' }}>{P.desc}</p>
 
-        {/* F5 내 상황 */}
+        <Link to={`/app/learn/${place}`} style={primary}>절차 배우기</Link>
+
+        {/* F5 내 상황: 한 줄 토글 */}
         {variants.length > 1 && (
-          <div style={{ marginTop: 22 }}>
-            <div id="variant-label" style={{ fontSize: 13, fontWeight: 800, color: '#5C616A' }}>내 상황</div>
-            <div role="group" aria-labelledby="variant-label" style={{ marginTop: 8, display: 'flex', gap: 8 }}>
+          <div style={{ marginTop: 28 }}>
+            <h2 id="variant-label" style={sectionTitle}>내 상황</h2>
+            <div role="group" aria-labelledby="variant-label" style={{ marginTop: 10, padding: 4, borderRadius: 14, background: '#ECEAE4', display: 'flex', gap: 4 }}>
               {variants.map((v) => {
                 const on = variant === v.id;
                 return (
                   <button key={v.id} type="button" aria-pressed={on} onClick={() => chooseVariant(v.id)}
-                    style={{ flex: '1 1 0', minHeight: 48, padding: '8px 10px', borderRadius: 12, fontSize: 14, fontWeight: 700, lineHeight: 1.35, border: `1px solid ${on ? INK : '#D5D2C9'}`, background: on ? INK : '#FFFFFF', color: on ? '#FFFFFF' : INK, cursor: 'pointer' }}>
+                    style={{ flex: '1 1 0', minHeight: 46, padding: '6px 8px', borderRadius: 11, border: 0, fontSize: 14, fontWeight: on ? 800 : 600, lineHeight: 1.35, background: on ? '#FFFFFF' : 'transparent', color: on ? INK : '#5C616A', boxShadow: on ? '0 1px 3px rgba(27,30,35,0.12)' : 'none', cursor: 'pointer' }}>
                     {v.label}
                   </button>
                 );
@@ -161,36 +167,37 @@ function Guide({ place }) {
           </div>
         )}
 
-        {/* F1 내가 갈 곳 */}
-        <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {spot ? (
-            <div style={{ padding: '16px 18px', borderRadius: 16, background: '#FFFFFF', border: '1px solid #E3E1DA' }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: '#5C616A' }}>내가 갈 곳</div>
-              <div style={{ marginTop: 6, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 }}>
-                <strong style={{ fontSize: 17 }}>{spot.name}</strong>
-                {picked?.dist != null && <span style={{ flexShrink: 0, fontSize: 14, fontWeight: 700, color: '#5C616A' }}>{formatDistance(picked.dist)}</span>}
+        {/* F1·F3 내 방문: 갈 곳 + 날짜를 카드 하나에 */}
+        <div style={{ marginTop: 28 }}>
+          <h2 style={sectionTitle}>내 방문</h2>
+          <div style={{ marginTop: 10, borderRadius: 16, background: '#FFFFFF', border: '1px solid #E3E1DA', overflow: 'hidden' }}>
+            {spot ? (
+              <div style={{ padding: '16px 18px' }}>
+                <div style={rowLabel}>갈 곳</div>
+                <div style={{ marginTop: 4, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 }}>
+                  <strong style={{ fontSize: 17 }}>{spot.name}</strong>
+                  {picked?.dist != null && <span style={{ flexShrink: 0, fontSize: 14, fontWeight: 700, color: '#5C616A' }}>{formatDistance(picked.dist)}</span>}
+                </div>
+                {spot.address && <div style={{ marginTop: 2, fontSize: 14, color: '#5C616A' }}>{spot.address}</div>}
+                <div style={{ marginTop: 12, display: 'flex', gap: 8 }}>
+                  {spot.phone && <a href={`tel:${spot.phone}`} style={chip}>전화</a>}
+                  {spot.url && <a href={spot.url} target="_blank" rel="noopener noreferrer" style={chip}>지도</a>}
+                  <button type="button" onClick={() => setSheet('nearby')} style={chip}>바꾸기</button>
+                </div>
               </div>
-              {spot.address && <div style={{ marginTop: 2, fontSize: 14, color: '#5C616A' }}>{spot.address}</div>}
-              <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {spot.phone && <a href={`tel:${spot.phone}`} style={small}>전화</a>}
-                {spot.url && <a href={spot.url} target="_blank" rel="noopener noreferrer" style={small}>지도에서 보기</a>}
-                <button type="button" onClick={() => setSheet('nearby')} style={small}>바꾸기</button>
-              </div>
-            </div>
-          ) : place === 'vote' ? (
-            <a href={act.url} target="_blank" rel="noopener noreferrer" style={ghost}>{act.label} ↗</a>
-          ) : (
-            <button type="button" onClick={() => setSheet('nearby')} style={ghost}>내 주변 {short} 찾기</button>
-          )}
+            ) : place === 'vote' ? (
+              <Row as="a" href={act.url} target="_blank" rel="noopener noreferrer" title={`${act.label} ↗`} sub="중앙선거관리위원회 사이트에서 확인해요" />
+            ) : (
+              <Row onClick={() => setSheet('nearby')} title={`내 주변 ${short} 찾기`} sub="가까운 곳을 거리순으로 보여줘요" />
+            )}
 
-          {/* F3 방문 날짜 */}
-          {authAvailable && (plan?.visitDate ? (
-            <VisitLine date={plan.visitDate} onChange={openDate} onCalendar={addCalendar} onDone={() => deletePlan(place).catch(() => {})} />
-          ) : (
-            <button type="button" onClick={openDate} style={ghost}>방문 날짜 정하기</button>
-          ))}
-
-          <Link to={`/app/learn/${place}`} style={ghost}>절차 배우기</Link>
+            {authAvailable && <div style={{ height: 1, margin: '0 18px', background: '#ECEAE4' }} />}
+            {authAvailable && (plan?.visitDate ? (
+              <VisitLine date={plan.visitDate} onChange={openDate} onCalendar={addCalendar} onDone={() => deletePlan(place).catch(() => {})} />
+            ) : (
+              <Row onClick={openDate} title="방문 날짜 정하기" sub="홈에서 D-day와 남은 준비물을 알려드려요" />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -231,7 +238,6 @@ function Guide({ place }) {
             </div>
           ))}
 
-          {authAvailable && !user && <p style={{ margin: '12px 0 0', fontSize: 13, color: '#6B7079' }}>로그인하면 체크한 내용이 저장돼요</p>}
           <button type="button" onClick={share} style={{ ...small, marginTop: 14, width: '100%' }}>준비물 보내기</button>
           {shareMsg && <p role="status" style={{ margin: '8px 0 0', fontSize: 13, color: '#1E7A4F' }}>{shareMsg}</p>}
           {saveErr && <p role="alert" style={{ margin: '12px 0 0', fontSize: 13, color: '#B23A2E' }}>{saveErr}</p>}
@@ -275,14 +281,32 @@ function Guide({ place }) {
 function VisitLine({ date, onChange, onCalendar, onDone }) {
   const n = dday(date);
   return (
-    <div style={{ minHeight: 50, padding: '8px 8px 8px 16px', borderRadius: 12, background: '#FFFFFF', border: '1px solid #D5D2C9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-      <span style={{ fontSize: 15, fontWeight: 700 }}>
-        {n < 0 ? '다녀오셨나요?' : n === 0 ? '오늘 방문' : `${formatDate(date)} 방문 · D-${n}`}
-      </span>
-      {n < 0
-        ? <button type="button" onClick={onDone} style={small}>다녀왔어요</button>
-        : <span style={{ display: 'flex', gap: 6 }}><button type="button" onClick={onCalendar} aria-label="캘린더에 추가" style={small}>캘린더</button><button type="button" onClick={onChange} style={small}>바꾸기</button></span>}
+    <div style={{ padding: '16px 18px' }}>
+      <div style={rowLabel}>방문 날짜</div>
+      <div style={{ marginTop: 4, fontSize: 17, fontWeight: 800 }}>
+        {n < 0 ? '다녀오셨나요?' : n === 0 ? '오늘 방문' : <>{formatDate(date)} 방문 <span style={{ color: '#1E7A4F' }}>D-{n}</span></>}
+      </div>
+      <div style={{ marginTop: 12, display: 'flex', gap: 8 }}>
+        {n < 0
+          ? <button type="button" onClick={onDone} style={chip}>다녀왔어요</button>
+          : <><button type="button" onClick={onCalendar} aria-label="캘린더에 추가" style={chip}>캘린더에 추가</button><button type="button" onClick={onChange} style={chip}>바꾸기</button></>}
+      </div>
     </div>
+  );
+}
+
+// 카드 안 한 줄 (설정 목록처럼: 제목 + 설명 + ›)
+function Row({ as = 'button', title, sub, ...rest }) {
+  const Tag = as;
+  return (
+    <Tag {...(as === 'button' ? { type: 'button' } : {})} {...rest}
+      style={{ width: '100%', minHeight: 72, padding: '14px 14px 14px 18px', border: 0, background: 'transparent', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left', color: INK, cursor: 'pointer' }}>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span style={{ display: 'block', fontSize: 16, fontWeight: 800 }}>{title}</span>
+        <span style={{ display: 'block', marginTop: 2, fontSize: 13, color: '#6B7079' }}>{sub}</span>
+      </span>
+      <ChevronRight color="#6B7079" />
+    </Tag>
   );
 }
 
