@@ -44,7 +44,7 @@ function Guide({ place }) {
           <p style={{ margin: '12px 0 0', fontSize: 17, lineHeight: 1.7, color: '#4A4F58' }}>{P.desc}</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <Link to={`/app/learn/${place}`} style={ghost}>단계별 체험</Link>
+          <Link to={`/app/learn/${place}`} style={ghost}>절차 배우기</Link>
         </div>
       </section>
 
