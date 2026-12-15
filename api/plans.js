@@ -14,11 +14,13 @@ export const PLACES = ['funeral', 'airport', 'er', 'court', 'vote', 'license'];
 const VARIANTS = ['a', 'b'];
 
 // 카카오 키워드 검색 + 거르기 (DESIGN.md 3절, 2026-12-15 실제 결과로 확인)
-// 공항은 앱 안 목록(src/data/airports.js), 투표소는 공식 "내 투표소 찾기" 버튼이라 여기 없어요.
+// 공항은 앱 안 목록(src/data/airports.js)이라 여기 없어요.
 const SEARCH = {
   funeral: { query: '장례식장', ok: (d) => d.category_name.endsWith('> 장례식장') },
   er: { query: '응급실', ok: (d) => d.category_name.endsWith('> 응급실') },
   court: { query: '법원', code: 'PO3', ok: (d) => d.category_name.includes('사법기관 > 법원') && !/민원|별관/.test(d.place_name) },
+  // 투표소는 지도에 없어서(검색 0건) 사전투표소가 보통 설치되는 동 주민센터(행정복지센터)를 보여줘요
+  vote: { query: '행정복지센터', code: 'PO3', ok: (d) => d.category_name.includes('> 행정복지센터') && !/예정|출장소/.test(d.place_name) },
   license: { query: '운전면허시험장', ok: (d) => d.category_name.endsWith('운전면허시험장') && d.place_name.endsWith('운전면허시험장') },
 };
 

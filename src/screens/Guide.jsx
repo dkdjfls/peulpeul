@@ -133,6 +133,8 @@ function Guide({ place }) {
     downloadIcs(`플플-${short}-${plan.visitDate}.ics`, ics);
   };
   const short = SHORT[place];
+  // 주변 찾기에서 부르는 이름 (투표소는 주민센터를 보여줘요)
+  const findName = place === 'vote' ? '주민센터' : short;
 
   return (
     <div style={{ color: INK, background: '#F6F5F1', }}>
@@ -185,10 +187,8 @@ function Guide({ place }) {
                   <button type="button" onClick={() => setSheet('nearby')} style={chip}>바꾸기</button>
                 </div>
               </div>
-            ) : place === 'vote' ? (
-              <Row as="a" href={act.url} target="_blank" rel="noopener noreferrer" title="내 투표소 찾기" sub="중앙선거관리위원회 사이트에서 확인해요" />
             ) : (
-              <Row onClick={() => setSheet('nearby')} title={`내 주변 ${short} 찾기`} sub="가까운 곳을 거리순으로 보여줘요" />
+              <Row onClick={() => setSheet('nearby')} title={`내 주변 ${findName} 찾기`} sub={place === 'vote' ? '사전투표소는 보통 동 주민센터에 있어요' : '가까운 곳을 거리순으로 보여줘요'} />
             )}
 
             {authAvailable && <div style={{ height: 1, margin: '0 18px', background: '#ECEAE4' }} />}
@@ -270,7 +270,7 @@ function Guide({ place }) {
         </div>
       </div>
 
-      {sheet === 'nearby' && <NearbySheet place={place} short={short} onPick={pickSpot} onClose={() => setSheet(null)} />}
+      {sheet === 'nearby' && <NearbySheet place={place} short={findName} voteUrl={place === 'vote' ? act.url : null} onPick={pickSpot} onClose={() => setSheet(null)} />}
       {sheet === 'date' && <DateSheet initial={plan?.visitDate} onClose={() => setSheet(null)} onSave={(d) => savePlan(place, { visitDate: d })} />}
       {sheet === 'fix' && <CorrectionSheet place={place} placeName={P.name} steps={P.steps} onClose={() => setSheet(null)} />}
     </div>
@@ -333,7 +333,7 @@ function Sheet({ title, onClose, children }) {
 }
 
 // F1 내 주변 장소
-function NearbySheet({ place, short, onPick, onClose }) {
+function NearbySheet({ place, short, voteUrl, onPick, onClose }) {
   const [status, setStatus] = useState('locating'); // locating | loading | list | fallback | error
   const [list, setList] = useState([]);
   const [msg, setMsg] = useState('');
@@ -382,6 +382,12 @@ function NearbySheet({ place, short, onPick, onClose }) {
 
   return (
     <Sheet title={`가까운 ${short}`} onClose={onClose}>
+      {voteUrl && (
+        <p style={{ margin: '10px 0 0', padding: '12px 14px', borderRadius: 12, background: '#F6F5F1', fontSize: 13, lineHeight: 1.6, color: '#4A4F58' }}>
+          사전투표소는 보통 동 주민센터에 있지만 다른 건물일 때도 있어요. 본투표소는 주소에 따라 정해져요.{' '}
+          <a href={voteUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800, color: INK, textDecoration: 'underline', textUnderlineOffset: 3 }}>정확한 곳은 선관위에서 확인</a>
+        </p>
+      )}
       {(status === 'locating' || status === 'loading') && (
         <p role="status" style={{ margin: '18px 0 8px', fontSize: 15, color: '#4A4F58' }}>가까운 {short}을 찾고 있어요…</p>
       )}
