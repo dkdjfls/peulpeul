@@ -8,6 +8,7 @@ import CorrectionSheet from '../components/CorrectionSheet.jsx';
 import { CloseIcon } from '../components/Icons.jsx';
 import { authAvailable, requireLogin, useAuth } from '../api/auth.js';
 import { deletePlan, fetchNearby, loadPlans, saveChecks, savePlan, usePlans } from '../api/plans.js';
+import { checklistText, downloadIcs, shareText, visitIcs } from '../share.js';
 import { dday, formatDate, formatDistance, getPosition, nearest, todayKst } from '../nearby.js';
 
 // 장소 안내 — 내 상황 · 내 주변 장소 · 방문 날짜 · 준비물 체크 · 이용 절차 (PRD.md, DESIGN.md 2절)
@@ -102,6 +103,31 @@ function Guide({ place }) {
   const done = toKeys(checked).filter((k) => (k[0] === 'd' ? +k.slice(1) < P.docs.length : +k.slice(1) < P.items.length)).length;
   const pct = total ? Math.round((done / total) * 100) : 0;
   const act = ACTIONS[place];
+  const variantLabel = variants.length > 1 ? variants.find((v) => v.id === variant)?.label : '';
+  const guideUrl = `${window.location.origin}/app/guide/${place}`;
+
+  // 준비물 보내기 (게스트도 가능)
+  const [shareMsg, setShareMsg] = useState('');
+  const share = async () => {
+    const text = checklistText({ name: P.name, variantLabel, docs: P.docs, items: P.items, checked, url: guideUrl });
+    const r = await shareText(`${P.name} 준비물`, text);
+    setShareMsg(r === 'copied' ? '준비물 목록을 복사했어요. 카톡이나 문자에 붙여 넣으세요.' : r === 'fail' ? '보내지 못했어요. 잠시 후 다시 시도해 주세요.' : '');
+  };
+
+  // 캘린더에 추가 (.ics)
+  const addCalendar = () => {
+    const left = [...P.docs.map((it, i) => ['d' + i, it]), ...P.items.map((it, i) => ['i' + i, it])].filter(([k]) => !checked[k]).map(([, it]) => '□ ' + it.label);
+    const where = spot ? spot.name : P.name;
+    const ics = visitIcs({
+      place,
+      date: plan.visitDate,
+      title: `${short} 방문${spot ? ' · ' + spot.name : ''}`,
+      location: spot ? [spot.name, spot.address].filter(Boolean).join(', ') : '',
+      description: [`${where} 가는 날이에요.`, left.length ? '남은 준비물' : '준비물을 모두 챙겼어요.', ...left, '', '절차 다시 보기: ' + guideUrl].join('\n'),
+      url: guideUrl,
+    });
+    downloadIcs(`플플-${short}-${plan.visitDate}.ics`, ics);
+  };
   const short = SHORT[place];
 
   return (
@@ -159,7 +185,7 @@ function Guide({ place }) {
 
           {/* F3 방문 날짜 */}
           {authAvailable && (plan?.visitDate ? (
-            <VisitLine date={plan.visitDate} onChange={openDate} onDone={() => deletePlan(place).catch(() => {})} />
+            <VisitLine date={plan.visitDate} onChange={openDate} onCalendar={addCalendar} onDone={() => deletePlan(place).catch(() => {})} />
           ) : (
             <button type="button" onClick={openDate} style={ghost}>방문 날짜 정하기</button>
           ))}
@@ -206,6 +232,8 @@ function Guide({ place }) {
           ))}
 
           {authAvailable && !user && <p style={{ margin: '12px 0 0', fontSize: 13, color: '#6B7079' }}>로그인하면 체크한 내용이 저장돼요</p>}
+          <button type="button" onClick={share} style={{ ...small, marginTop: 14, width: '100%' }}>준비물 보내기</button>
+          {shareMsg && <p role="status" style={{ margin: '8px 0 0', fontSize: 13, color: '#1E7A4F' }}>{shareMsg}</p>}
           {saveErr && <p role="alert" style={{ margin: '12px 0 0', fontSize: 13, color: '#B23A2E' }}>{saveErr}</p>}
 
           <p style={{ margin: '18px 0 0', padding: '12px 14px', borderRadius: 12, background: '#FDF3EA', fontSize: 13, lineHeight: 1.6, color: '#5E3A14' }}><strong style={{ color: '#8A4A12' }}>팁 </strong>{P.tip}</p>
@@ -244,7 +272,7 @@ function Guide({ place }) {
 }
 
 // "12월 18일 방문 · D-3  [바꾸기]" / 지난 날짜면 "다녀오셨나요? [다녀왔어요]"
-function VisitLine({ date, onChange, onDone }) {
+function VisitLine({ date, onChange, onCalendar, onDone }) {
   const n = dday(date);
   return (
     <div style={{ minHeight: 50, padding: '8px 8px 8px 16px', borderRadius: 12, background: '#FFFFFF', border: '1px solid #D5D2C9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
@@ -253,7 +281,7 @@ function VisitLine({ date, onChange, onDone }) {
       </span>
       {n < 0
         ? <button type="button" onClick={onDone} style={small}>다녀왔어요</button>
-        : <button type="button" onClick={onChange} style={small}>바꾸기</button>}
+        : <span style={{ display: 'flex', gap: 6 }}><button type="button" onClick={onCalendar} aria-label="캘린더에 추가" style={small}>캘린더</button><button type="button" onClick={onChange} style={small}>바꾸기</button></span>}
     </div>
   );
 }
