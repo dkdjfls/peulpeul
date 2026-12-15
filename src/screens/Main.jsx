@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, StarIcon } from '../components/Icons.jsx';
 import { toggleFavorite, useSettings } from '../settings.js';
 import { sfx } from '../sound.js';
+import PlanCard from '../components/PlanCard.jsx';
 
 // 시안 "메인"
 const CARDS = [
@@ -45,6 +46,8 @@ export default function Main() {
           </nav>
         </div>
       </header>
+
+      <div style={{ ...wrap, padding: '16px 24px 0' }}><PlanCard /></div>
 
       <section id="top" style={{ ...wrap, padding: '48px 24px 24px', display: 'flex', flexWrap: 'wrap', gap: 40, alignItems: 'center' }}>
         <div style={{ flex: '1 1 460px', minWidth: 0 }}>
