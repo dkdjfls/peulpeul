@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import DeviceFrame from './components/DeviceFrame.jsx';
 import BottomNav from './components/BottomNav.jsx';
@@ -35,12 +35,22 @@ function ScrollManager() {
 }
 
 // 앱 화면 틀: 폰 크기 프레임 + 로그인 창 (화면 전환 슬라이드 없음)
-const AppShell = () => (
-  <DeviceFrame>
-    <Outlet />
-    <AuthSheets />
-  </DeviceFrame>
-);
+// 주소(경로)가 바뀌거나 하단 탭을 다시 누르면 화면을 새로 그려서 맨 위부터 보여줘요
+const AppShell = () => {
+  const { pathname } = useLocation();
+  const [tap, setTap] = useState(0);
+  useEffect(() => {
+    const onTab = () => setTap((t) => t + 1);
+    window.addEventListener('app:tab', onTab);
+    return () => window.removeEventListener('app:tab', onTab);
+  }, []);
+  return (
+    <DeviceFrame>
+      <Fragment key={`${pathname}:${tap}`}><Outlet /></Fragment>
+      <AuthSheets />
+    </DeviceFrame>
+  );
+};
 
 // 웹 페이지(메인, 장소 안내)를 앱 폰 화면 안에서 스크롤되게 보여주는 틀
 const AppWeb = ({ children }) => (
