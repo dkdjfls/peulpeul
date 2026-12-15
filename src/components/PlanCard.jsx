@@ -4,7 +4,7 @@ import { useAuth } from '../api/auth.js';
 import { deletePlan, loadPlans, usePlans } from '../api/plans.js';
 import { SHORT, checkTotal } from '../data/variants.js';
 import { dday } from '../nearby.js';
-import { ChevronRight, PlaceIcon } from './Icons.jsx';
+import { ChevronRight } from './Icons.jsx';
 import { GUIDES } from '../data/guides.js';
 
 // 홈 맨 위 "방문 D-day" 카드 (PRD.md F3, DESIGN.md 4절) — 로그인했고 방문 날짜가 있을 때만, 가장 가까운 하나
@@ -26,16 +26,12 @@ export default function PlanCard() {
 
   const total = checkTotal(p.place, p.variant);
   const pct = total ? Math.round(((total - left) / total) * 100) : 100;
-  const [bg, fg] = GUIDES[p.place]?.chip || ['#F6F5F1', INK];
   const dLabel = n < 0 ? '다녀오셨나요?' : n === 0 ? '오늘 방문' : `D-${n}`;
 
   // 밝은 홈 배경에 맞춘 흰 카드 (장소 안내 화면의 상자와 같은 모양)
   return (
     <div style={{ padding: '18px 18px 16px', borderRadius: 20, background: '#FFFFFF', border: '1px solid #E3E1DA', color: INK }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <span style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 12, background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <PlaceIcon id={p.place} color={fg} size={22} />
-        </span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#6B7079' }}>{SHORT[p.place]} 방문</div>
           <div style={{ marginTop: 1, fontSize: 16, fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.spot?.name || GUIDES[p.place]?.name}</div>
