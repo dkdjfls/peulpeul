@@ -4,7 +4,7 @@ import BottomNav from '../components/BottomNav.jsx';
 import { getRecords, getWrongNotes } from '../api/records.js';
 import { ago, getNickname, listPosts, setNickname } from '../api/community.js';
 import { PostChips } from './Community.jsx';
-import { GearIcon, PencilIcon } from '../components/Icons.jsx';
+import { GearIcon, MegaphoneIcon, PencilIcon } from '../components/Icons.jsx';
 import { authAvailable, openLogin, openNickname, useAuth } from '../api/auth.js';
 import logo from '../assets/logo.png';
 import { builtInSeen, getBadges, getSurpriseTotal, syncProgress, useProgress } from '../progress.js';
@@ -54,7 +54,10 @@ export default function My() {
       <div style={{ padding: '22px 20px 0' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, letterSpacing: '-0.02em' }}>마이</h1>
-          <Link to="/app/my/settings" aria-label="설정" style={{ width: 44, height: 44, marginRight: -10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><GearIcon /></Link>
+          <div style={{ display: 'flex', marginRight: -10 }}>
+            <Link to="/app/my/notice" aria-label="공지사항" style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><MegaphoneIcon /></Link>
+            <Link to="/app/my/settings" aria-label="설정" style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><GearIcon /></Link>
+          </div>
         </div>
 
         <div style={{ marginTop: 16, padding: 16, borderRadius: 18, background: '#FFFFFF', border: `1px solid ${LINE}` }}>
