@@ -42,19 +42,10 @@ button, input, select, textarea { font-family: inherit; } button { cursor: point
 /* ---------- 앱 홈 · 장소 안내 ---------- */
 .card:hover { border-color: #1F4FD1 !important; }
 .mk { transition: left .4s ease-out, top .4s ease-out; }
-/* 앱 안에 들어간 웹 메인/안내: 폰 폭(390px)에 맞춘 크기 */
-.app-web .hero-title { font-size: 38px !important; }
-.app-web h1 { font-size: 30px !important; }
-.app-web h2 { font-size: 22px !important; }
-.app-web #places h2 { font-size: 27px !important; } /* 메인 "어디가 처음이세요?" 22px + 5px */
-.app-web header nav { gap: 16px !important; font-size: 14px !important; }
-.app-web section, .app-web main, .app-web footer { padding-left: 20px !important; padding-right: 20px !important; }
-.app-web #top { padding-top: 32px !important; }
-.app-web #places { padding-bottom: 48px !important; }
-.app-web #how > div { padding-top: 48px !important; padding-bottom: 48px !important; }
-@media (max-width: 640px) {
-  .hero-title { font-size: 36px !important; }
-}
+/* 앱 안에 들어간 웹 안내 화면: 폰 폭(390px)에 맞춘 크기. 메인(.home)은 home.css에서 따로 잡아요 */
+.app-web > .scroll > :not(.home) h1 { font-size: 30px !important; }
+.app-web > .scroll > :not(.home) h2 { font-size: 22px !important; }
+.app-web > .scroll > :not(.home) :is(section, main, footer) { padding-left: 20px !important; padding-right: 20px !important; }
 
 /* 커뮤니티 */
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
