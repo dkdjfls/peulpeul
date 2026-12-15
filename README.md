@@ -57,6 +57,8 @@ npm run build:artifact   # dist-artifact/artifact.html (JS·CSS를 한 파일에
 | `surprises`, `badges` | 상황극 돌발 상황과 배지 내용 (`src/data/surprises.js`, `src/data/badges.js` → seed) |
 | `user_surprises`, `user_clears`, `user_badges` | 내 돌발 상황 도감, 장소·난이도별 최고 점수, 받은 배지 |
 | `user_resume` | 이어서 하기 (절차 배우기를 어디까지 봤는지, 사용자마다 가장 최근 하나) |
+| `user_plans` | 방문 계획 (장소별 내 상황, 방문 날짜, 내가 갈 곳). 로그인한 사용자만, 내 위치 좌표는 저장 안 함
+| `user_checks` | 준비물 체크 상태 (장소·상황마다). 로그인한 사용자만
 | `inquiries` | 1:1 문의와 장소 안내의 정보 수정 요청 (`kind`: inquiry / correction). 답변은 `status`=answered, `answer`에 적으면 앱 "내 문의"에 보여요 |
 
 API 코드는 `api/handler.js` 하나예요. Cloudflare Pages Functions(`functions/api/[[path]].js`, D1)와 로컬 Express(`server/index.js`, SQLite)가 같이 써요.

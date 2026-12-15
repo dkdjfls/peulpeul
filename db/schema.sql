@@ -211,3 +211,24 @@ CREATE TABLE IF NOT EXISTS notices (
 );
 
 -- 관리자 열은 db/migrations/0008_admin.sql (ALTER) 로 추가돼요 (로컬 Express 는 server/sqlite.js 가 처리)
+
+-- 방문 준비: 방문 계획 · 준비물 체크 (db/migrations/0009_plans.sql 과 같아요)
+CREATE TABLE IF NOT EXISTS user_plans (
+  user_id    TEXT NOT NULL,
+  place      TEXT NOT NULL,              -- funeral · airport · er · court · vote · license
+  variant    TEXT NOT NULL DEFAULT 'a',  -- 내 상황 (a / b)
+  visit_date TEXT,                       -- 방문 날짜 YYYY-MM-DD
+  spot_json  TEXT,                       -- 내가 갈 곳
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, place)
+);
+
+-- 준비물 체크 상태 (장소 · 상황마다)
+CREATE TABLE IF NOT EXISTS user_checks (
+  user_id    TEXT NOT NULL,
+  place      TEXT NOT NULL,
+  variant    TEXT NOT NULL,
+  checked    TEXT NOT NULL,              -- JSON 배열 ["d0","i1"]
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, place, variant)
+);

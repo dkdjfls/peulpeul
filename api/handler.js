@@ -11,11 +11,14 @@
 //
 //   /api/auth/...  로그인 (api/auth.js)
 //
+//   /api/nearby, /api/plans, /api/checks  내 주변 장소 · 방문 계획 · 준비물 체크 (api/plans.js)
+//
 // 로그인하지 않으면 브라우저마다 만든 익명 ID(X-User-Id 헤더)로, 로그인하면 계정('u:' + id)으로 기록을 나눠요.
 import { handleCommunity } from './community.js';
 import { handleAuth, identify } from './auth.js';
 import { handleGame } from './game.js';
 import { handleAdmin } from './admin.js';
+import { handleNearby, handlePlans } from './plans.js';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
@@ -37,8 +40,14 @@ export async function handleApi(req, db, env = {}) {
       return json(results.map((n) => ({ ...n, pinned: !!n.pinned })));
     }
 
+    // 내 주변 장소 (DB·로그인 필요 없음)
+    if (res === 'nearby') return await handleNearby(req, env, url, json);
+
     const who = await identify(req, db);
     const userOf = () => who.id;
+
+    // 방문 계획 · 준비물 체크 (로그인만)
+    if (res === 'plans' || res === 'checks') return await handlePlans(req, db, parts, who, json);
 
     // 관리자 (api/admin.js)
     if (res === 'admin') return await handleAdmin(req, db, parts, who.account, json);
