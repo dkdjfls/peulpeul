@@ -23,9 +23,10 @@ export const DOC_NAME = {
 const INK = '#1D2433';
 
 // 서류 윗부분 그림 (폭은 부모를 따라가요, 높이 h)
-export function DocFace({ id, h = 64 }) {
+// bare: 카드 전체가 서류 색 종이일 때 (메인) — 머리 띠 없이 종이 위에 바로 인쇄한 것처럼
+export function DocFace({ id, h = 64, bare = false }) {
   const [bg, fg] = TONE[id];
-  const box = { position: 'relative', height: h, background: bg, overflow: 'hidden' };
+  const box = { position: 'relative', height: h, background: bare ? 'transparent' : bg, overflow: 'hidden' };
   const label = { position: 'absolute', left: 12, top: 9, fontSize: 11, fontWeight: 800, color: fg, letterSpacing: '0.01em' };
   return (
     <div style={box}>

@@ -4,7 +4,7 @@ import { ChevronRight, StarIcon } from '../components/Icons.jsx';
 import { toggleFavorite, useSettings } from '../settings.js';
 import { sfx } from '../sound.js';
 import PlanCard from '../components/PlanCard.jsx';
-import { DocFace } from '../components/PlaceDoc.jsx';
+import { TONE, DocFace } from '../components/PlaceDoc.jsx';
 
 // 메인 (2026-12-16 개편 "리허설 서류함")
 // 소개 페이지 구조는 그대로: 제목 → 장소 → 이용 방법 → 푸터.
@@ -62,16 +62,22 @@ export default function Main() {
           {sortedCards(favorites).map((c, k) => {
             const fav = favorites.includes(c.id);
             return (
+              // 카드 = 그 장소의 서류 한 장: 서류 색 종이 위에 그림·이름, 아래는 절취선으로 뜯는 응시표 꼬리
               <div key={c.id} className="doc deal"
-                style={{ '--tilt': k % 2 ? '1.2deg' : '-1.4deg', animationDelay: `${Math.min(k, 5) * 45}ms`, minWidth: 0, display: 'flex', background: 'var(--sheet)', borderRadius: 12, overflow: 'hidden', boxShadow: '0 1px 0 var(--rule), 0 8px 20px -14px rgba(29, 36, 51, 0.28)', outline: '1px solid var(--rule)', outlineOffset: -1 }}>
+                style={{ '--tilt': k % 2 ? '1.2deg' : '-1.4deg', animationDelay: `${Math.min(k, 5) * 45}ms`, minWidth: 0, display: 'flex', background: TONE[c.id][0], borderRadius: 12, overflow: 'hidden', boxShadow: '0 1px 2px rgba(29, 36, 51, 0.08), 0 8px 20px -14px rgba(29, 36, 51, 0.3)' }}>
                 <Link to={`/app/guide/${c.id}`} style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', color: 'var(--ink)', borderRadius: 12 }}>
-                  <DocFace id={c.id} />
-                  <span style={{ padding: '6px 12px 14px', display: 'flex', flexDirection: 'column', gap: 4, flexGrow: 1 }}>
+                  <DocFace id={c.id} bare />
+                  <span style={{ padding: '6px 12px 12px', display: 'flex', flexDirection: 'column', gap: 4, flexGrow: 1 }}>
                     <span style={{ minHeight: 44, paddingRight: 30, display: 'flex', alignItems: 'center', fontSize: c.name.length > 5 ? 16 : 18, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.3 }}>{c.name}</span>
                     <span style={{ marginTop: -4, fontSize: 13, lineHeight: 1.5, color: 'var(--muted)', flexGrow: 1 }}>{c.desc}</span>
-                    <span className="num" style={{ marginTop: 6, paddingTop: 8, borderTop: '1px dashed var(--rule-2)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 2, fontSize: 12, fontWeight: 600, color: 'var(--label)' }}>
-                      {c.meta.split(' · ').map((m) => <span key={m} style={{ whiteSpace: 'nowrap' }}>{m}</span>)}
-                    </span>
+                  </span>
+                  {/* 절취선 + 양옆 반달 홈: 실제 표처럼 뜯어 가는 부분 */}
+                  <span aria-hidden="true" style={{ position: 'relative', height: 0, margin: '0 10px', borderTop: `1.5px dashed ${TONE[c.id][1]}55` }}>
+                    <span style={{ position: 'absolute', left: -18, top: -9, width: 16, height: 16, borderRadius: 8, background: 'var(--paper)' }} />
+                    <span style={{ position: 'absolute', right: -18, top: -9, width: 16, height: 16, borderRadius: 8, background: 'var(--paper)' }} />
+                  </span>
+                  <span className="num" style={{ padding: '9px 12px 11px', background: 'var(--sheet)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 2, fontSize: 12, fontWeight: 700, color: TONE[c.id][1] }}>
+                    {c.meta.split(' · ').map((m) => <span key={m} style={{ whiteSpace: 'nowrap' }}>{m}</span>)}
                   </span>
                 </Link>
                 {/* 즐겨찾기: 링크 밖에 둬서 버튼이 링크 안에 겹치지 않게 (이름 줄 오른쪽) */}
