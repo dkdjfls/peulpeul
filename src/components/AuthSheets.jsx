@@ -8,7 +8,7 @@ import { syncProgress } from '../progress.js';
 import { CloseIcon } from './Icons.jsx';
 
 // 앱 어디서든 뜨는 로그인 창 · 닉네임 정하기 창 (App.jsx 의 AppShell 에 한 번 넣어요)
-const INK = '#2B2118';
+const INK = '#1D2433';
 
 export default function AuthSheets() {
   const loc = useLocation();
@@ -40,7 +40,7 @@ export default function AuthSheets() {
       {nickOpen && <NicknameSheet onClose={closeNickname} />}
       {error && (
         <Sheet onClose={() => setError('')} title="로그인하지 못했어요">
-          <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#4A3B2F' }}>{error}</p>
+          <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#2C3445' }}>{error}</p>
           <button type="button" onClick={() => setError('')} style={{ ...primary, marginTop: 18 }}>확인</button>
         </Sheet>
       )}
@@ -53,7 +53,7 @@ function Sheet({ title, onClose, children, closable = true }) {
     <div role="dialog" aria-modal="true" aria-label={title} onClick={closable ? onClose : undefined}
       style={{ position: 'absolute', inset: 0, zIndex: 60, background: 'rgba(30,22,16,0.55)', display: 'flex', alignItems: 'flex-end' }}>
       <div className="toast" onClick={(e) => e.stopPropagation()}
-        style={{ width: '100%', padding: '18px 20px 28px', borderRadius: '24px 24px 0 0', background: '#F7EFE0', color: INK }}>
+        style={{ width: '100%', padding: '18px 20px 28px', borderRadius: '24px 24px 0 0', background: '#F3F2EC', color: INK }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 }}>
           <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>{title}</h2>
           {closable && <button type="button" aria-label="닫기" onClick={onClose} style={{ width: 44, height: 44, marginRight: -10, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><CloseIcon /></button>}
@@ -86,11 +86,11 @@ export function LoginButtons({ returnTo }) {
       </button>
       {providers.dev && (
         <button type="button" onClick={() => startLogin('dev', returnTo)}
-          style={{ ...brandBtn, background: 'transparent', color: '#6B5A48', border: '1px dashed #C9B48E', fontSize: 14 }}>
+          style={{ ...brandBtn, background: 'transparent', color: '#5E6573', border: '1px dashed #B9BCC4', fontSize: 14 }}>
           🧪 개발용 테스트 로그인 (로컬 전용)
         </button>
       )}
-      {none && <p style={{ margin: 0, fontSize: 12, lineHeight: 1.5, color: '#8E7357' }}>아직 카카오·구글 로그인 키가 설정되지 않았어요. (관리자: .env 의 KAKAO_CLIENT_ID, GOOGLE_CLIENT_ID 확인)</p>}
+      {none && <p style={{ margin: 0, fontSize: 12, lineHeight: 1.5, color: '#6F7584' }}>아직 카카오·구글 로그인 키가 설정되지 않았어요. (관리자: .env 의 KAKAO_CLIENT_ID, GOOGLE_CLIENT_ID 확인)</p>}
     </div>
   );
 }
@@ -98,11 +98,11 @@ export function LoginButtons({ returnTo }) {
 function LoginSheet({ reason, onClose }) {
   return (
     <Sheet title="로그인이 필요해요" onClose={onClose}>
-      <p style={{ margin: '0 0 16px', fontSize: 15, lineHeight: 1.6, color: '#4A3B2F' }}>
+      <p style={{ margin: '0 0 16px', fontSize: 15, lineHeight: 1.6, color: '#2C3445' }}>
         {reason ? `${reason} 로그인해 주세요.` : '로그인하면 기록과 오답을 계속 보관하고, 다른 기기에서도 이어 볼 수 있어요.'}
       </p>
       <LoginButtons />
-      <ul style={{ margin: '16px 0 0', paddingLeft: 18, fontSize: 12, lineHeight: 1.7, color: '#8E7357' }}>
+      <ul style={{ margin: '16px 0 0', paddingLeft: 18, fontSize: 12, lineHeight: 1.7, color: '#6F7584' }}>
         <li>이메일·전화번호는 받지 않아요. 닉네임만 정하면 돼요.</li>
         <li>지금까지 이 기기에서 쌓은 기록·오답·도감·배지는 계정으로 옮겨져요.</li>
       </ul>
@@ -152,10 +152,10 @@ function NicknameSheet({ onClose }) {
   return (
     <Sheet title={first ? '반가워요! 닉네임을 정해 주세요' : '닉네임 바꾸기'} onClose={onClose} closable={!first}>
       <form onSubmit={submit}>
-        <p style={{ margin: '0 0 14px', fontSize: 14, lineHeight: 1.6, color: '#4A3B2F' }}>커뮤니티 글과 댓글에 이 이름으로 보여요. 나중에 마이에서 바꿀 수 있어요.</p>
+        <p style={{ margin: '0 0 14px', fontSize: 14, lineHeight: 1.6, color: '#2C3445' }}>커뮤니티 글과 댓글에 이 이름으로 보여요. 나중에 마이에서 바꿀 수 있어요.</p>
         <input autoFocus value={nick} maxLength={12} onChange={(e) => { setNick(e.target.value); setErr(''); }} placeholder="예) 첫조문러" aria-label="닉네임"
-          style={{ width: '100%', height: 52, padding: '0 16px', borderRadius: 14, border: `1.5px solid ${err || check?.ok === false ? '#B23A2E' : check?.ok ? '#1E7A4F' : '#E6D9C2'}`, background: '#FFFFFF', fontSize: 17, color: INK, outline: 'none' }} />
-        <div style={{ marginTop: 6, display: 'flex', justifyContent: 'space-between', fontSize: 12, color: err ? '#B23A2E' : '#8E7357' }}>
+          style={{ width: '100%', height: 52, padding: '0 16px', borderRadius: 14, border: `1.5px solid ${err || check?.ok === false ? '#B23A2E' : check?.ok ? '#1E7A4F' : '#DCDDD6'}`, background: '#FFFFFF', fontSize: 17, color: INK, outline: 'none' }} />
+        <div style={{ marginTop: 6, display: 'flex', justifyContent: 'space-between', fontSize: 12, color: err ? '#B23A2E' : '#6F7584' }}>
           <span style={{ color: err || check?.ok === false ? '#B23A2E' : check?.ok ? '#1E7A4F' : undefined, fontWeight: check ? 700 : 400 }}>
             {err || (check && check.nick === trimmed ? (check.ok ? '✓ ' : '') + check.reason : '한글·영문·숫자·_ 2~12자 · 다른 사람과 같은 닉네임은 안 돼요')}
           </span><span>{trimmed.length}/12</span>

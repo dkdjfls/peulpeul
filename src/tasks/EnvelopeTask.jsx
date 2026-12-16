@@ -28,11 +28,11 @@ export default function EnvelopeTask({ cfg, onDone, onQuit }) {
   const [msg, setMsg] = useState({ ok: true, text: '봉투 앞면 가운데에 쓸 말을 고르세요.' });
   const wrong = (why) => { setMiss((m) => [...m, why]); setMsg({ ok: false, text: why }); };
 
-  const env = { position: 'relative', width: 300, height: 150, borderRadius: 6, background: '#FFFFFF', border: '2px solid #D9C9AE', boxShadow: '0 4px 10px rgba(0,0,0,0.12)' };
+  const env = { position: 'relative', width: 300, height: 150, borderRadius: 6, background: '#FFFFFF', border: '2px solid #C4C7C0', boxShadow: '0 4px 10px rgba(0,0,0,0.12)' };
 
   return (
     <TaskFrame cfg={cfg} msg={msg} missCount={miss.length} onQuit={onQuit}>
-      <div style={{ fontSize: 12, fontWeight: 800, color: '#8E7357', marginBottom: 6 }}>{phase === 'front' ? '봉투 앞면' : phase === 'back' ? '봉투 뒷면' : '접수대'}</div>
+      <div style={{ fontSize: 12, fontWeight: 800, color: '#6F7584', marginBottom: 6 }}>{phase === 'front' ? '봉투 앞면' : phase === 'back' ? '봉투 뒷면' : '접수대'}</div>
 
       {phase === 'front' && (
         <>
@@ -44,7 +44,7 @@ export default function EnvelopeTask({ cfg, onDone, onQuit }) {
               <button key={w.l} type="button" onClick={() => {
                 if (w.ok) { setWord(w.l); setMsg({ ok: true, text: '잘했어요. 이제 뒷면에 이름을 쓸 자리를 골라요.' }); setTimeout(() => setPhase('back'), 900); }
                 else wrong(w.why);
-              }} style={{ minWidth: 96, minHeight: 56, borderRadius: 12, border: '2px solid #D9C9AE', background: '#FFFFFF', fontSize: 13, fontWeight: 800, whiteSpace: 'pre-line', lineHeight: 1.3 }}>{w.l}</button>
+              }} style={{ minWidth: 96, minHeight: 56, borderRadius: 12, border: '2px solid #C4C7C0', background: '#FFFFFF', fontSize: 13, fontWeight: 800, whiteSpace: 'pre-line', lineHeight: 1.3 }}>{w.l}</button>
             ))}
           </div>
         </>
@@ -52,24 +52,24 @@ export default function EnvelopeTask({ cfg, onDone, onQuit }) {
 
       {phase === 'back' && (
         <div style={env}>
-          <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 40, borderBottom: '1px dashed #D9C9AE' }} />
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 40, borderBottom: '1px dashed #C4C7C0' }} />
           {SPOTS.map((s) => (
             <button key={s.id} type="button" onClick={() => {
               if (s.ok) { setMsg({ ok: true, text: '이름을 썼어요. 이제 봉투를 어디에 낼까요?' }); setTimeout(() => setPhase('put'), 900); }
               else wrong('이름은 봉투 뒷면 왼쪽 아래에 써요.');
-            }} style={{ position: 'absolute', left: s.x, top: s.y, width: 88, height: 44, borderRadius: 8, border: '2px dashed #8E7357', background: 'rgba(242,184,75,0.12)', fontSize: 11, fontWeight: 800, color: '#6B5A48' }}>{s.l}<br />이름 쓰기</button>
+            }} style={{ position: 'absolute', left: s.x, top: s.y, width: 88, height: 44, borderRadius: 8, border: '2px dashed #6F7584', background: 'rgba(242,184,75,0.12)', fontSize: 11, fontWeight: 800, color: '#5E6573' }}>{s.l}<br />이름 쓰기</button>
           ))}
         </div>
       )}
 
       {phase === 'put' && (
         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ alignSelf: 'center', width: 140, height: 70, borderRadius: 6, background: '#FFFFFF', border: '2px solid #D9C9AE', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'serif', fontWeight: 800, whiteSpace: 'pre-line', textAlign: 'center', lineHeight: 1.1 }}>{word}</div>
+          <div style={{ alignSelf: 'center', width: 140, height: 70, borderRadius: 6, background: '#FFFFFF', border: '2px solid #C4C7C0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'serif', fontWeight: 800, whiteSpace: 'pre-line', textAlign: 'center', lineHeight: 1.1 }}>{word}</div>
           {PUT.map((p) => (
             <button key={p.l} type="button" onClick={() => {
               if (p.ok) { setMsg({ ok: true, text: '부의함에 넣고 조객록에 이름을 남겼어요.' }); setTimeout(() => onDone(makeResult(miss, cfg)), 900); }
               else wrong(p.why);
-            }} style={{ minHeight: 54, borderRadius: 14, border: '2px solid #D9C9AE', background: '#FFFFFF', fontSize: 15, fontWeight: 800 }}>{p.l}</button>
+            }} style={{ minHeight: 54, borderRadius: 14, border: '2px solid #C4C7C0', background: '#FFFFFF', fontSize: 15, fontWeight: 800 }}>{p.l}</button>
           ))}
         </div>
       )}

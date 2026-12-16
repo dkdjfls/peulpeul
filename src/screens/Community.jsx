@@ -7,8 +7,8 @@ import { ago, listPosts } from '../api/community.js';
 import { requireLogin } from '../api/auth.js';
 
 // 커뮤니티 목록 — 장소 칩을 누르거나 목록을 옆으로 밀면 그 장소 커뮤니티로 넘어가요.
-const INK = '#2B2118';
-const LINE = '#E6D9C2';
+const INK = '#1D2433';
+const LINE = '#DCDDD6';
 
 export const Chip = ({ c, children, dark }) => (
   <span style={{ padding: '4px 9px', borderRadius: 8, fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap',
@@ -145,8 +145,8 @@ export default function Community() {
         })}
       </div>
         {/* 양 끝이 흐려져서 옆에 더 있다는 걸 알려줘요 */}
-        <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, bottom: 12, width: 20, background: 'linear-gradient(90deg, #F7EFE0, rgba(247,239,224,0))', pointerEvents: 'none' }} />
-        <span aria-hidden="true" style={{ position: 'absolute', right: 0, top: 0, bottom: 12, width: 28, background: 'linear-gradient(270deg, #F7EFE0, rgba(247,239,224,0))', pointerEvents: 'none' }} />
+        <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, bottom: 12, width: 20, background: 'linear-gradient(90deg, #F3F2EC, rgba(247,239,224,0))', pointerEvents: 'none' }} />
+        <span aria-hidden="true" style={{ position: 'absolute', right: 0, top: 0, bottom: 12, width: 28, background: 'linear-gradient(270deg, #F3F2EC, rgba(247,239,224,0))', pointerEvents: 'none' }} />
       </div>
 
       <div style={{ display: 'flex', borderBottom: `1px solid ${LINE}`, flexShrink: 0 }}>
@@ -155,7 +155,7 @@ export default function Community() {
           return (
             <button key={c.id} type="button" onClick={() => setFilter({ cat: c.id })}
               style={{ flex: c.id === 'oops' ? '1.6 1 0' : '1 1 0', height: 44, border: 'none', background: 'none', fontSize: 14, whiteSpace: 'nowrap',
-                fontWeight: on ? 800 : 500, color: on ? INK : '#8E7357', borderBottom: `2.5px solid ${on ? INK : 'transparent'}`, marginBottom: -1 }}>
+                fontWeight: on ? 800 : 500, color: on ? INK : '#6F7584', borderBottom: `2.5px solid ${on ? INK : 'transparent'}`, marginBottom: -1 }}>
               {c.name}
             </button>
           );
@@ -177,7 +177,7 @@ export default function Community() {
           )}
 
           {err && <p style={{ margin: 0, color: '#7A2318', fontSize: 14 }}>{err}</p>}
-          {!list && !err && <p style={{ margin: 0, color: '#6B5A48', fontSize: 14 }}>불러오는 중…</p>}
+          {!list && !err && <p style={{ margin: 0, color: '#5E6573', fontSize: 14 }}>불러오는 중…</p>}
 
           {best && (
             <Link to={`/app/community/${best.id}`} style={{ display: 'block', padding: 18, borderRadius: 18, background: '#F2B84B', color: INK }}>
@@ -192,8 +192,8 @@ export default function Community() {
               style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 16, borderRadius: 18, background: '#FFFFFF', border: `1px solid ${LINE}`, color: INK }}>
               <PostChips p={p} />
               <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{p.title}</div>
-              {p.category === 'oops' && <div className="clamp2" style={{ fontSize: 13, lineHeight: 1.6, color: '#6B5A48' }}>{p.body}</div>}
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, color: '#8E7357' }}>
+              {p.category === 'oops' && <div className="clamp2" style={{ fontSize: 13, lineHeight: 1.6, color: '#5E6573' }}>{p.body}</div>}
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, color: '#6F7584' }}>
                 <span>{p.nickname}{p.badge ? ` · ${p.badge}` : ''} · {ago(p.createdAt)}</span>
                 <span style={{ flexShrink: 0 }}>도움돼요 {p.helpful} · 댓글 {p.comments}</span>
               </div>
@@ -201,7 +201,7 @@ export default function Community() {
           ))}
 
           {list && list.length === 0 && (
-            <div style={{ padding: 20, borderRadius: 18, background: '#FFFFFF', fontSize: 14, lineHeight: 1.6, color: '#6B5A48' }}>
+            <div style={{ padding: 20, borderRadius: 18, background: '#FFFFFF', fontSize: 14, lineHeight: 1.6, color: '#5E6573' }}>
               {query ? `"${query}"에 맞는 글이 없어요.` : '아직 글이 없어요. 첫 글을 남겨 보세요!'}
             </div>
           )}
@@ -210,7 +210,7 @@ export default function Community() {
 
       <button type="button" aria-label="글쓰기" onClick={() => { if (requireLogin('커뮤니티에 글을 쓰려면')) nav(`/app/community/write${place !== 'all' ? `?place=${place}` : ''}`); }}
         style={{ position: 'absolute', right: 18, bottom: 92, width: 58, height: 58, borderRadius: 29, border: 'none', background: INK,
-          display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 6px 18px rgba(43,33,24,0.3)' }}>
+          display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 6px 18px rgba(29,36,51,0.3)' }}>
         <PlusIcon color="#F2B84B" />
       </button>
 

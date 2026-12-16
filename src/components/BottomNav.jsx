@@ -20,11 +20,11 @@ export default function BottomNav() {
     if (same) window.dispatchEvent(new Event('app:tab'));
   };
   return (
-    <nav style={{ height: 76, flexShrink: 0, display: 'flex', borderTop: '1px solid #E6D9C2', background: '#FFFFFF' }}>
+    <nav style={{ height: 76, flexShrink: 0, display: 'flex', borderTop: '1px solid var(--rule)', background: 'var(--sheet)' }}>
       {TABS.map(({ to, label, Icon, end }) => (
         <NavLink key={to} to={to} end={end} onClick={(e) => go(e, to)} style={{ flex: '1 1 0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, fontSize: 11 }}>
           {({ isActive }) => {
-            const c = isActive ? '#2B2118' : '#7A6650';
+            const c = isActive ? '#1D2433' : '#6F7584';
             return (
               <>
                 <Icon color={c} />

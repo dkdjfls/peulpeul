@@ -6,8 +6,8 @@ import { OFFICIAL, UPDATED } from '../data/official.js';
 import { GUIDES } from '../data/guides.js';
 
 // 마이 > 자주 묻는 질문
-const INK = '#2B2118';
-const LINE = '#E6D9C2';
+const INK = '#1D2433';
+const LINE = '#DCDDD6';
 const a = { color: '#2F6BFF', fontWeight: 700 };
 
 const FAQ = [
@@ -41,7 +41,7 @@ const FAQ = [
             <span style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 10 }}>
               {Object.keys(OFFICIAL).map((id) => (
                 <span key={id} style={{ fontSize: 13 }}>
-                  <strong>{GUIDES[id]?.name || id}</strong> <span style={{ color: '#8E7357' }}>· 업데이트 {UPDATED[id]}</span><br />
+                  <strong>{GUIDES[id]?.name || id}</strong> <span style={{ color: '#6F7584' }}>· 업데이트 {UPDATED[id]}</span><br />
                   {OFFICIAL[id].map((o, i) => <span key={o.url}>{i > 0 && ' · '}<a href={o.url} target="_blank" rel="noopener noreferrer" style={a}>{o.name} ↗</a></span>)}
                 </span>
               ))}
@@ -62,7 +62,7 @@ export default function MyFaq() {
       <div className="scroll" style={{ flex: 1, padding: '4px 20px 28px', display: 'flex', flexDirection: 'column', gap: 20 }}>
         {FAQ.map((g, gi) => (
           <section key={g.group}>
-            <h2 style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 800, color: '#8E7357' }}>{g.group}</h2>
+            <h2 style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 800, color: '#6F7584' }}>{g.group}</h2>
             <div style={{ borderRadius: 18, background: '#FFFFFF', border: `1px solid ${LINE}`, overflow: 'hidden' }}>
               {g.items.map((it, i) => {
                 const id = `${gi}-${i}`;
@@ -75,7 +75,7 @@ export default function MyFaq() {
                       <span style={{ flex: 1, fontSize: 15, fontWeight: 700, lineHeight: 1.45 }}>{it.q}</span>
                       <ChevronIcon open={on} />
                     </button>
-                    {on && <div style={{ padding: '0 16px 16px 40px', fontSize: 14, lineHeight: 1.7, color: '#4A3B2F' }}>{it.a}</div>}
+                    {on && <div style={{ padding: '0 16px 16px 40px', fontSize: 14, lineHeight: 1.7, color: '#2C3445' }}>{it.a}</div>}
                   </div>
                 );
               })}

@@ -30,7 +30,7 @@ export default function PlanCard() {
 
   // 밝은 홈 배경에 맞춘 흰 카드 (장소 안내 화면의 상자와 같은 모양)
   return (
-    <div style={{ padding: '18px 18px 16px', borderRadius: 20, background: '#FFFFFF', border: '1px solid #E3E1DA', color: INK }}>
+    <div style={{ padding: '18px 18px 16px', borderRadius: 20, background: '#FFFFFF', border: '1px solid #DCDDD6', color: INK }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#6B7079' }}>{SHORT[p.place]} 방문</div>
@@ -60,5 +60,5 @@ export default function PlanCard() {
   );
 }
 
-const INK = '#1B1E23';
+const INK = '#1D2433';
 const btn = { marginTop: 14, width: '100%', minHeight: 46, borderRadius: 12, border: '1px solid #D5D2C9', background: '#FFFFFF', color: INK, fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer' };

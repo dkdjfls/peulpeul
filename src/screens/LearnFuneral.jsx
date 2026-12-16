@@ -30,14 +30,14 @@ export default function LearnFuneral() {
       <LearnHeader title="장례식장 · 절차 배우기" no={i + 1} total={S.length} />
 
       <div style={{ position: 'relative', width: 350, height: 240, margin: '16px auto 0', borderRadius: 14, background: '#E9DCC4', flexShrink: 0 }}>
-        <div style={box(8, 8, 120, 120, { borderRadius: 6, background: '#EFE4CF', border: '2px solid #C9B48E', padding: 6, fontSize: 11, fontWeight: 700, color: '#7A6650' })}>접객실</div>
+        <div style={box(8, 8, 120, 120, { borderRadius: 6, background: '#EFE4CF', border: '2px solid #C9B48E', padding: 6, fontSize: 11, fontWeight: 700, color: '#5E6573' })}>접객실</div>
         <div style={box(136, 8, 206, 120, { borderRadius: 6, background: '#E2E5EA', border: '2px solid #B9BFC9', padding: 6, fontSize: 11, fontWeight: 700, color: '#5E6673', display: 'flex', alignItems: 'flex-end' })}>빈소</div>
         <div style={box(180, 16, 110, 22, { ...fix, background: '#2B2F36' })}>제단 · 영정</div>
         <div style={box(306, 44, 28, 60, { ...fix, background: '#9AA2AE', textAlign: 'center', lineHeight: 1.3 })}>상주</div>
-        <div style={box(8, 136, 334, 36, { borderRadius: 6, border: '2px dashed #C9B48E', padding: '4px 6px', fontSize: 10, color: '#7A6650' })}>복도</div>
-        <div style={box(210, 142, 70, 24, { ...fix, background: '#8E7357' })}>접수대</div>
-        <div style={box(8, 180, 334, 52, { borderRadius: 6, background: '#DCCDB0', border: '2px solid #C9B48E', padding: 6, fontSize: 11, fontWeight: 700, color: '#7A6650' })}>로비 · 입구</div>
-        <div style={box(230, 194, 90, 24, { ...fix, background: '#8E7357' })}>안내 데스크</div>
+        <div style={box(8, 136, 334, 36, { borderRadius: 6, border: '2px dashed #C9B48E', padding: '4px 6px', fontSize: 10, color: '#5E6573' })}>복도</div>
+        <div style={box(210, 142, 70, 24, { ...fix, background: '#6F7584' })}>접수대</div>
+        <div style={box(8, 180, 334, 52, { borderRadius: 6, background: '#DCCDB0', border: '2px solid #C9B48E', padding: 6, fontSize: 11, fontWeight: 700, color: '#5E6573' })}>로비 · 입구</div>
+        <div style={box(230, 194, 90, 24, { ...fix, background: '#6F7584' })}>안내 데스크</div>
         <div className="mv" style={box(cur.h[0], cur.h[1], cur.h[2], cur.h[3], { border: '3px solid #2F6BFF', borderRadius: 8, background: 'rgba(47,107,255,0.12)' })} />
         <div className="mv" style={box(cur.m[0], cur.m[1], 20, 20, { borderRadius: '50%', background: '#2F6BFF', border: '3px solid #FFFFFF', boxShadow: '0 2px 6px rgba(0,0,0,0.3)' })} />
       </div>
@@ -45,7 +45,7 @@ export default function LearnFuneral() {
       <div className="scroll" style={{ flexGrow: 1, margin: '16px 20px 0', padding: 20, borderRadius: 20, background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
         <span style={{ alignSelf: 'flex-start', padding: '4px 10px', borderRadius: 999, background: '#E8EEFC', color: '#2F6BFF', fontSize: 12, fontWeight: 700 }}>{cur.place}</span>
         <h1 style={{ margin: '10px 0 0', fontSize: 22, lineHeight: 1.35, fontWeight: 800, letterSpacing: '-0.02em' }}>{cur.title}</h1>
-        <p style={{ margin: '10px 0 0', fontSize: 15, lineHeight: 1.7, color: '#4A3B2F' }}>{cur.desc}</p>
+        <p style={{ margin: '10px 0 0', fontSize: 15, lineHeight: 1.7, color: '#2C3445' }}>{cur.desc}</p>
         <div style={{ marginTop: 14, padding: '12px 14px', borderRadius: 12, background: '#FDF3EA', fontSize: 13, lineHeight: 1.6, color: '#5E3A14' }}>
           <strong style={{ color: '#8A4A12' }}>알아두세요 </strong>{cur.tip}
         </div>
@@ -62,9 +62,9 @@ export function LearnHeader({ title, no, total }) {
       <div style={{ height: 60, flexShrink: 0, padding: '0 10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link to="/app/places" aria-label="뒤로" style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><BackIcon /></Link>
         <span style={{ fontSize: 15, fontWeight: 800 }}>{title}</span>
-        <span style={{ width: 44, fontSize: 13, fontWeight: 700, color: '#8E7357', textAlign: 'center' }}>{no}/{total}</span>
+        <span style={{ width: 44, fontSize: 13, fontWeight: 700, color: '#6F7584', textAlign: 'center' }}>{no}/{total}</span>
       </div>
-      <div style={{ height: 4, margin: '0 20px', borderRadius: 2, background: '#E6D9C2', flexShrink: 0 }}>
+      <div style={{ height: 4, margin: '0 20px', borderRadius: 2, background: '#DCDDD6', flexShrink: 0 }}>
         <div className="mv" style={{ height: 4, borderRadius: 2, background: '#2F6BFF', width: `${Math.round((no / total) * 100)}%` }} />
       </div>
     </>
@@ -75,11 +75,11 @@ export function LearnFooter({ onPrev, onNext, isLast, playTo }) {
   const big = { flex: '2 1 0', minHeight: 54, borderRadius: 14, fontSize: 16 };
   return (
     <div style={{ flexShrink: 0, padding: '16px 20px 26px', display: 'flex', gap: 10 }}>
-      <button type="button" onClick={onPrev} style={{ flex: '1 1 0', minHeight: 54, borderRadius: 14, border: '1px solid #D9C9AE', background: '#FFFFFF', color: '#2B2118', fontSize: 16, fontWeight: 700 }}>이전</button>
+      <button type="button" onClick={onPrev} style={{ flex: '1 1 0', minHeight: 54, borderRadius: 14, border: '1px solid #C4C7C0', background: '#FFFFFF', color: '#1D2433', fontSize: 16, fontWeight: 700 }}>이전</button>
       {isLast ? (
-        <Link to={playTo} style={{ ...big, background: '#F2B84B', color: '#2B2118', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 0 #B9852B' }}>상황극으로 테스트하기</Link>
+        <Link to={playTo} style={{ ...big, background: '#F2B84B', color: '#1D2433', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 0 #B9852B' }}>상황극으로 테스트하기</Link>
       ) : (
-        <button type="button" onClick={onNext} style={{ ...big, border: 0, background: '#2B2118', color: '#FFFFFF', fontWeight: 700 }}>다음</button>
+        <button type="button" onClick={onNext} style={{ ...big, border: 0, background: '#1D2433', color: '#FFFFFF', fontWeight: 700 }}>다음</button>
       )}
     </div>
   );

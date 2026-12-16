@@ -19,14 +19,14 @@ export default function GuideRoute() {
 }
 
 const wrap = { maxWidth: 1200, margin: '0 auto' };
-const box = { flex: '1 1 100%', minWidth: 0, background: '#FFFFFF', border: '1px solid #E3E1DA', borderRadius: 20, padding: 24 };
-const ghost = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 50, padding: '0 20px', borderRadius: 12, background: '#FFFFFF', border: '1px solid #D5D2C9', color: '#1B1E23', fontSize: 15, fontWeight: 700, cursor: 'pointer' };
-const small = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, padding: '0 14px', borderRadius: 10, background: '#FFFFFF', border: '1px solid #D5D2C9', color: '#1B1E23', fontSize: 14, fontWeight: 700, cursor: 'pointer' };
-const INK = '#1B1E23';
-const primary = { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: 54, marginTop: 22, borderRadius: 14, background: '#F2B84B', color: '#2B2118', fontSize: 17, fontWeight: 800 };
+const box = { flex: '1 1 100%', minWidth: 0, background: '#FFFFFF', border: '1px solid #DCDDD6', borderRadius: 20, padding: 24 };
+const ghost = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 50, padding: '0 20px', borderRadius: 12, background: '#FFFFFF', border: '1px solid #D5D2C9', color: '#1D2433', fontSize: 15, fontWeight: 700, cursor: 'pointer' };
+const small = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, padding: '0 14px', borderRadius: 10, background: '#FFFFFF', border: '1px solid #D5D2C9', color: '#1D2433', fontSize: 14, fontWeight: 700, cursor: 'pointer' };
+const INK = '#1D2433';
+const primary = { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: 54, marginTop: 22, borderRadius: 14, background: '#F2B84B', color: '#1D2433', fontSize: 17, fontWeight: 800 };
 const sectionTitle = { margin: 0, fontSize: 15, fontWeight: 800, color: INK };
 const rowLabel = { fontSize: 13, fontWeight: 700, color: '#6B7079' };
-const chip = { flex: '1 1 0', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, borderRadius: 10, background: '#F6F5F1', border: 0, color: INK, fontSize: 14, fontWeight: 700, cursor: 'pointer' };
+const chip = { flex: '1 1 0', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, borderRadius: 10, background: '#F3F2EC', border: 0, color: INK, fontSize: 14, fontWeight: 700, cursor: 'pointer' };
 // 서버가 보낸 안내 문장만 보여주고, 원문 오류(서버 요청 실패 (404) 등)는 기본 문구로 바꿔요
 const friendly = (e, fallback) => (e?.message && e.status && !e.message.startsWith('서버 요청 실패') ? e.message : fallback);
 
@@ -137,8 +137,8 @@ function Guide({ place }) {
   const findName = place === 'vote' ? '주민센터' : short;
 
   return (
-    <div style={{ color: INK, background: '#F6F5F1', }}>
-      <header style={{ background: '#FFFFFF', borderBottom: '1px solid #E3E1DA' }}>
+    <div style={{ color: INK, background: '#F3F2EC', }}>
+      <header style={{ background: '#FFFFFF', borderBottom: '1px solid #DCDDD6' }}>
         <div style={{ ...wrap, padding: '14px 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           <Link to="/app#places" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 15, fontWeight: 500, color: '#3A3F47' }}>← 장소 목록</Link>
         </div>
@@ -172,7 +172,7 @@ function Guide({ place }) {
         {/* F1·F3 내 방문: 갈 곳 + 날짜를 카드 하나에 */}
         <div style={{ marginTop: 28 }}>
           <h2 style={sectionTitle}>내 방문</h2>
-          <div style={{ marginTop: 10, borderRadius: 16, background: '#FFFFFF', border: '1px solid #E3E1DA', overflow: 'hidden' }}>
+          <div style={{ marginTop: 10, borderRadius: 16, background: '#FFFFFF', border: '1px solid #DCDDD6', overflow: 'hidden' }}>
             {spot ? (
               <div style={{ padding: '16px 18px' }}>
                 <div style={rowLabel}>갈 곳</div>
@@ -215,7 +215,7 @@ function Guide({ place }) {
             <div key={g.pre}>
               <div style={{ marginTop: 16, fontSize: 13, fontWeight: 800, color: '#5C616A' }}>{g.title}</div>
               {g.list.length === 0 && (
-                <p style={{ margin: '8px 0 0', padding: '12px 14px', borderRadius: 12, background: '#F6F5F1', fontSize: 14, color: '#4A4F58' }}>따로 필요한 서류는 없어요.</p>
+                <p style={{ margin: '8px 0 0', padding: '12px 14px', borderRadius: 12, background: '#F3F2EC', fontSize: 14, color: '#4A4F58' }}>따로 필요한 서류는 없어요.</p>
               )}
               <div style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {g.list.map((it, i) => {
@@ -260,7 +260,7 @@ function Guide({ place }) {
 
       {/* F4 공식 사이트에서 하기 */}
       <div style={{ ...wrap, padding: '0 24px 56px' }}>
-        <div style={{ padding: '18px', borderRadius: 16, background: '#FFFFFF', border: '1px solid #E3E1DA', fontSize: 14, lineHeight: 1.6, color: '#4A4F58' }}>
+        <div style={{ padding: '18px', borderRadius: 16, background: '#FFFFFF', border: '1px solid #DCDDD6', fontSize: 14, lineHeight: 1.6, color: '#4A4F58' }}>
           <h2 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: INK }}>공식 사이트에서 하기</h2>
           <a href={act.url} target="_blank" rel="noopener noreferrer" style={{ ...ghost, marginTop: 12, width: '100%' }}>{act.label} ↗</a>
           <div style={{ marginTop: 4, fontSize: 13, color: '#6B7079', textAlign: 'center' }}>{act.site}</div>
@@ -383,7 +383,7 @@ function NearbySheet({ place, short, voteUrl, onPick, onClose }) {
   return (
     <Sheet title={`가까운 ${short}`} onClose={onClose}>
       {voteUrl && (
-        <p style={{ margin: '10px 0 0', padding: '12px 14px', borderRadius: 12, background: '#F6F5F1', fontSize: 13, lineHeight: 1.6, color: '#4A4F58' }}>
+        <p style={{ margin: '10px 0 0', padding: '12px 14px', borderRadius: 12, background: '#F3F2EC', fontSize: 13, lineHeight: 1.6, color: '#4A4F58' }}>
           사전투표소는 보통 동 주민센터에 있지만 다른 건물일 때도 있어요. 본투표소는 주소에 따라 정해져요.{' '}
           <a href={voteUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800, color: INK, textDecoration: 'underline', textUnderlineOffset: 3 }}>정확한 곳은 선관위에서 확인</a>
         </p>
@@ -455,7 +455,7 @@ function DateSheet({ initial, onSave, onClose }) {
           style={{ minHeight: 50, padding: '0 12px', borderRadius: 10, border: '1px solid #D5D2C9', fontSize: 16 }} />
         {initial && <p style={{ margin: 0, fontSize: 13, color: '#6B7079' }}>비워 두고 저장하면 방문 날짜가 지워져요.</p>}
         {err && <p role="alert" style={{ margin: 0, fontSize: 14, color: '#B23A2E' }}>{err}</p>}
-        <button type="submit" disabled={busy} style={{ minHeight: 52, borderRadius: 12, border: 0, background: '#F2B84B', color: '#2B2118', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>{busy ? '저장하는 중…' : '저장'}</button>
+        <button type="submit" disabled={busy} style={{ minHeight: 52, borderRadius: 12, border: 0, background: '#F2B84B', color: '#1D2433', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>{busy ? '저장하는 중…' : '저장'}</button>
       </form>
     </Sheet>
   );

@@ -5,7 +5,7 @@ import { sendInquiry } from '../api/support.js';
 
 // 장소 안내 화면의 "정보 수정 요청" — 실제와 다른 정보를 바로 알려줘요 (DB inquiries 테이블, kind=correction)
 const PARTS = ['이용 순서', '준비물 · 서류', '팁', '평면도', '기타'];
-const INK = '#1B1E23';
+const INK = '#1D2433';
 const LINE = '#D5D2C9';
 
 export default function CorrectionSheet({ place, placeName, steps = [], onClose }) {

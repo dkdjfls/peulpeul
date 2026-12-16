@@ -103,14 +103,14 @@ export default function KioskTask({ cfg: raw, onDone, onQuit }) {
 
   return (
     <TaskFrame cfg={cfg} msg={msg} missCount={miss.length} onQuit={onQuit}
-      footer={<div style={{ fontSize: 11, color: '#8E7357', textAlign: 'center' }}>가상 키오스크예요. 병원마다 화면과 순서는 조금씩 달라요.</div>}>
+      footer={<div style={{ fontSize: 11, color: '#6F7584', textAlign: 'center' }}>가상 키오스크예요. 병원마다 화면과 순서는 조금씩 달라요.</div>}>
       <div style={{ width: 330, height: 430, padding: 12, borderRadius: 22, background: '#2B2F36', boxShadow: '0 8px 20px rgba(0,0,0,0.3)', display: 'flex', flexDirection: 'column' }}>
         <div style={{ flexGrow: 1, borderRadius: 10, background: '#F4F7FC', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
           <div style={{ padding: '10px 14px', background: '#1F4FD1', color: '#FFFFFF', fontSize: 13, fontWeight: 800, display: 'flex', justifyContent: 'space-between' }}>
             <span>{cfg.brand}</span><span style={{ fontWeight: 500 }}>{s.step || ''}</span>
           </div>
           <div style={{ flexGrow: 1, padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ fontSize: 17, fontWeight: 800, color: '#1B1E23', lineHeight: 1.4 }}>{s.prompt}</div>
+            <div style={{ fontSize: 17, fontWeight: 800, color: '#1D2433', lineHeight: 1.4 }}>{s.prompt}</div>
 
             {s.btns && (
               <div style={{ display: 'grid', gridTemplateColumns: s.grid ? '1fr 1fr' : '1fr', gap: 8, marginTop: 'auto' }}>
@@ -130,7 +130,7 @@ export default function KioskTask({ cfg: raw, onDone, onQuit }) {
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, marginTop: 'auto' }}>
                   {['1', '2', '3', '4', '5', '6', '7', '8', '9', '지움', '0', '확인'].map((k) => (
-                    <button key={k} type="button" onClick={() => key(k)} style={{ minHeight: 44, borderRadius: 8, border: 0, background: k === '확인' ? '#1F4FD1' : '#DDE5F4', color: k === '확인' ? '#FFFFFF' : '#1B1E23', fontSize: 16, fontWeight: 800 }}>{k}</button>
+                    <button key={k} type="button" onClick={() => key(k)} style={{ minHeight: 44, borderRadius: 8, border: 0, background: k === '확인' ? '#1F4FD1' : '#DDE5F4', color: k === '확인' ? '#FFFFFF' : '#1D2433', fontSize: 16, fontWeight: 800 }}>{k}</button>
                   ))}
                 </div>
               </>
@@ -139,9 +139,9 @@ export default function KioskTask({ cfg: raw, onDone, onQuit }) {
             {s.type === 'scan' && (
               <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
                 <div style={{ width: 200, height: 26, borderRadius: 6, background: scanning ? '#7FD6A4' : '#C9D3E6', transition: 'background .3s ease-out', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#2B2F36' }}>{scanning ? '인식 중…' : '▼ 신분증 판독기'}</div>
-                <button type="button" disabled={scanning} onClick={scan} style={{ width: 200, height: 120, borderRadius: 10, border: '2px solid #8E7357', background: '#FFF9EE', textAlign: 'left', padding: 10, display: 'flex', gap: 10 }}>
+                <button type="button" disabled={scanning} onClick={scan} style={{ width: 200, height: 120, borderRadius: 10, border: '2px solid #6F7584', background: '#FFF9EE', textAlign: 'left', padding: 10, display: 'flex', gap: 10 }}>
                   <span style={{ width: 54, height: 70, borderRadius: 4, background: '#D9C9AE', flexShrink: 0 }} />
-                  <span style={{ fontSize: 11, lineHeight: 1.6, color: '#2B2118' }}><strong>주민등록증</strong><br />{cfg.idName}<br />{cfg.idNo}<br /><span style={{ color: '#2F6BFF', fontWeight: 800 }}>눌러서 올려놓기</span></span>
+                  <span style={{ fontSize: 11, lineHeight: 1.6, color: '#1D2433' }}><strong>주민등록증</strong><br />{cfg.idName}<br />{cfg.idNo}<br /><span style={{ color: '#2F6BFF', fontWeight: 800 }}>눌러서 올려놓기</span></span>
                 </button>
               </div>
             )}

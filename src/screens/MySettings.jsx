@@ -8,8 +8,8 @@ import { authAvailable, logout, openLogin, useAuth } from '../api/auth.js';
 
 // 마이 › 설정
 //  글자 크기 / 화면 · 소리(조이스틱 · 동작 줄이기 · 효과음 · 진동) / 음성 / 고객 지원(공지 · FAQ · 1:1 문의) / 로그인 정보 · 로그아웃
-const INK = '#2B2118';
-const LINE = '#E6D9C2';
+const INK = '#1D2433';
+const LINE = '#DCDDD6';
 const PROVIDER = { kakao: '카카오', google: 'Google', dev: '개발용 테스트' };
 
 export default function MySettings() {
@@ -102,7 +102,7 @@ export default function MySettings() {
           </section>
         )}
 
-        <button type="button" onClick={resetSettings} style={{ alignSelf: 'center', minHeight: 40, padding: '0 16px', border: 'none', background: 'none', fontSize: 13, fontWeight: 700, color: '#8E7357', textDecoration: 'underline' }}>
+        <button type="button" onClick={resetSettings} style={{ alignSelf: 'center', minHeight: 40, padding: '0 16px', border: 'none', background: 'none', fontSize: 13, fontWeight: 700, color: '#6F7584', textDecoration: 'underline' }}>
           설정 기본값으로 되돌리기
         </button>
         {err && <p role="alert" style={{ margin: 0, fontSize: 13, color: '#B23A2E', textAlign: 'center' }}>{err}</p>}
@@ -114,7 +114,7 @@ export default function MySettings() {
 const box = { borderRadius: 18, background: '#FFFFFF', border: `1px solid ${LINE}`, overflow: 'hidden' };
 const rowLink = { minHeight: 54, padding: '0 12px 0 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: INK, fontSize: 15, fontWeight: 600 };
 const rowInfo = { minHeight: 54, padding: '0 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, fontSize: 15, fontWeight: 600 };
-const rowValue = { fontSize: 14, fontWeight: 500, color: '#8E7357' };
+const rowValue = { fontSize: 14, fontWeight: 500, color: '#6F7584' };
 
 // 왼손 / 오른손 슬라이스 버튼
 function HandSwitch({ value, onChange }) {
@@ -124,7 +124,7 @@ function HandSwitch({ value, onChange }) {
         const on = value === id;
         return (
           <button key={id} type="button" role="radio" aria-checked={on} onClick={() => onChange(id)}
-            style={{ minWidth: 64, height: 36, padding: '0 12px', borderRadius: 10, border: 'none', background: on ? '#FFFFFF' : 'transparent', color: on ? INK : '#8E7357', fontSize: 14, fontWeight: on ? 800 : 600, boxShadow: on ? '0 1px 4px rgba(43,33,24,0.15)' : 'none', transition: 'background .2s ease-out' }}>{name}</button>
+            style={{ minWidth: 64, height: 36, padding: '0 12px', borderRadius: 10, border: 'none', background: on ? '#FFFFFF' : 'transparent', color: on ? INK : '#6F7584', fontSize: 14, fontWeight: on ? 800 : 600, boxShadow: on ? '0 1px 4px rgba(29,36,51,0.15)' : 'none', transition: 'background .2s ease-out' }}>{name}</button>
         );
       })}
     </div>
@@ -137,7 +137,7 @@ function Card({ title, desc, right, children }) {
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}>
         <div>
           <h2 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>{title}</h2>
-          {desc && <p style={{ margin: '3px 0 0', fontSize: 12, lineHeight: 1.5, color: '#8E7357' }}>{desc}</p>}
+          {desc && <p style={{ margin: '3px 0 0', fontSize: 12, lineHeight: 1.5, color: '#6F7584' }}>{desc}</p>}
         </div>
         {right}
       </div>
@@ -152,7 +152,7 @@ function Row({ label, desc, last, children }) {
     <div style={{ minHeight: 58, padding: '10px 16px', borderBottom: last ? 'none' : `1px solid ${LINE}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
       <div style={{ minWidth: 0 }}>
         <div style={{ fontSize: 15, fontWeight: 600 }}>{label}</div>
-        {desc && <div style={{ marginTop: 2, fontSize: 12, lineHeight: 1.4, color: '#8E7357' }}>{desc}</div>}
+        {desc && <div style={{ marginTop: 2, fontSize: 12, lineHeight: 1.4, color: '#6F7584' }}>{desc}</div>}
       </div>
       {children}
     </div>
@@ -166,7 +166,7 @@ function Segment({ value, options, onChange, small }) {
         const on = o.id === value;
         return (
           <button key={o.id} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.id)}
-            style={{ flex: small ? 'none' : 1, minWidth: small ? 60 : 0, minHeight: small ? 34 : 40, padding: small ? '0 10px' : 0, borderRadius: small ? 9 : 10, border: 'none', background: on ? INK : 'transparent', color: on ? '#FFFFFF' : '#6B5A48', fontSize: 13, fontWeight: on ? 800 : 600, transition: 'background .2s ease-out' }}>{o.name}</button>
+            style={{ flex: small ? 'none' : 1, minWidth: small ? 60 : 0, minHeight: small ? 34 : 40, padding: small ? '0 10px' : 0, borderRadius: small ? 9 : 10, border: 'none', background: on ? INK : 'transparent', color: on ? '#FFFFFF' : '#5E6573', fontSize: 13, fontWeight: on ? 800 : 600, transition: 'background .2s ease-out' }}>{o.name}</button>
         );
       })}
     </div>
@@ -186,7 +186,7 @@ function Slider({ label, value, min, max, step, show, onChange }) {
   return (
     <label style={{ display: 'block' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, fontWeight: 700 }}>
-        <span>{label}</span><span style={{ color: '#8E7357' }}>{show(value)}</span>
+        <span>{label}</span><span style={{ color: '#6F7584' }}>{show(value)}</span>
       </div>
       <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))}
         style={{ width: '100%', marginTop: 6, accentColor: INK }} />

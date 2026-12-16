@@ -6,8 +6,8 @@ import { createPost } from '../api/community.js';
 import { openLogin, openNickname, requireLogin } from '../api/auth.js';
 
 // 커뮤니티 글쓰기
-const INK = '#2B2118';
-const LINE = '#E6D9C2';
+const INK = '#1D2433';
+const LINE = '#DCDDD6';
 const PLACES = C_PLACES.filter((p) => p.id !== 'all');
 
 export default function CommunityWrite() {
@@ -82,7 +82,7 @@ export default function CommunityWrite() {
                 <button key={c.id} type="button" onClick={() => { setCategory(c.id); setPollOn(c.id === 'oops'); }}
                   style={{ padding: '12px 14px', borderRadius: 14, textAlign: 'left', border: `${on ? 2 : 1}px solid ${on ? INK : LINE}`, background: '#FFFFFF', color: INK }}>
                   <div style={{ fontSize: 15, fontWeight: 800 }}>{c.name}</div>
-                  <div style={{ marginTop: 2, fontSize: 12, color: '#8E7357' }}>{c.desc}</div>
+                  <div style={{ marginTop: 2, fontSize: 12, color: '#6F7584' }}>{c.desc}</div>
                 </button>
               );
             })}
@@ -100,7 +100,7 @@ export default function CommunityWrite() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <div>
               <div style={{ fontSize: 15, fontWeight: 800 }}>"어떻게 해야 했을까?" 투표 붙이기</div>
-              <div style={{ marginTop: 2, fontSize: 12, color: '#8E7357' }}>다른 사람들이 답을 골라줘요</div>
+              <div style={{ marginTop: 2, fontSize: 12, color: '#6F7584' }}>다른 사람들이 답을 골라줘요</div>
             </div>
             <button type="button" role="switch" aria-checked={pollOn} aria-label="투표 붙이기" onClick={() => setPollOn(!pollOn)}
               style={{ position: 'relative', width: 52, height: 30, flexShrink: 0, borderRadius: 15, border: 'none', background: pollOn ? INK : '#D9CBB4', transition: 'background .2s ease-out' }}>

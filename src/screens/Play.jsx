@@ -28,7 +28,7 @@ export default function PlayRoute() {
   }, [place]);
 
   if (q === null) return <Navigate to="/app" replace />;
-  if (!q) return <div className="screen" style={{ alignItems: 'center', justifyContent: 'center', color: '#6B5A48', fontSize: 15 }}>문제를 불러오는 중…</div>;
+  if (!q) return <div className="screen" style={{ alignItems: 'center', justifyContent: 'center', color: 'var(--muted)', fontSize: 15 }}>문제를 불러오는 중…</div>;
   return <Play key={place} place={place} P={q.game} T={q.tasks} stories={q.stories || []} pool={q.pool} />;
 }
 
@@ -58,6 +58,20 @@ function resultLine(n, place, score, isLast) {
   return '시험 결과를 확인해 볼게요. 합격이면 면허증을 발급해 드려요.';
 }
 const calmColor = (c) => (c > 60 ? '#7FD6A4' : c > 30 ? '#F2B84B' : '#FF7A66');
+// 2026-12-16 개편 색: 볼펜 먹색 판 위에 종이 평면도
+const INK = '#1D2433';
+const INK2 = '#2C3445';
+const INK3 = '#3A4356';
+const ON_INK = '#AEB5C3';
+const SEAL = '#C8372D';
+// 난이도 눈금 (●○○ / ●●○ / ●●●): 이모지 대신 단계 수로 보여줘요
+const Pips = ({ n, on, off }) => (
+  <span aria-hidden="true" style={{ display: 'inline-flex', gap: 4 }}>
+    {[0, 1, 2].map((k) => <span key={k} style={{ width: 8, height: 8, borderRadius: 4, background: k < n ? on : off }} />)}
+  </span>
+);
+// 결과 도장 문구
+const stampWord = (failed, pass, ratio) => (pass != null ? (failed ? '불합격' : '합격') : ratio >= 0.9 ? '준비 완료' : ratio >= 0.5 ? '한 번 더' : '재도전');
 
 const MAP_W = 390;
 const MAP_H = 560;
@@ -134,9 +148,10 @@ function Play({ place, P, T, stories, pool }) {
     pl.nextAt = pl.walked + rand(380, 760);
     joy.current = { x: 0, y: 0, on: false };
     sfx('alert');
+    // 경고(지도 어둡게 + 가장자리 인주색 두 번) → 0.12초 뒤 도장 → 1초 뒤 서류(SurpriseCard)
     setSt((p) => ({ ...p, alert: true, shake: true, kx: 0, ky: 0 }));
     clearTimeout(alertT.current);
-    alertT.current = setTimeout(() => setSt((p) => ({ ...p, alert: false, shake: false, sp })), 1100);
+    alertT.current = setTimeout(() => setSt((p) => ({ ...p, alert: false, shake: false, sp })), 1050);
   };
 
   const addCalm = (delta) => setSt((p) => {
@@ -287,45 +302,45 @@ function Play({ place, P, T, stories, pool }) {
     focusY = (Math.min(top, d.y - 18) + Math.max(top + 120, d.y + 40)) / 2;
   }
   const camY = viewH >= MAP_H ? (MAP_H - viewH) / 2 : Math.max(0, Math.min(MAP_H - viewH, focusY - viewH / 2));
-  const btnY = { minHeight: 48, borderRadius: 12, border: 0, background: '#F2B84B', color: '#2B2118', fontSize: 15, fontWeight: 800 };
+  const btnY = { minHeight: 48, borderRadius: 12, border: 0, background: '#F2B84B', color: INK, fontSize: 15, fontWeight: 800 };
 
   return (
-    <div className="screen" style={{ height: appH, background: '#3A2E25', userSelect: 'none', WebkitUserSelect: 'none', display: 'block' }}>
-      {st.alert && <div className="edge-flash" aria-hidden="true" />}
+    <div className="screen" style={{ height: appH, background: INK, userSelect: 'none', WebkitUserSelect: 'none', display: 'block' }}>
+      {st.alert && <div className="alarm" aria-hidden="true" />}
       {/* 상단바 */}
-      <div style={{ height: TOP_H, padding: '0 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#2B2118', color: '#FFFFFF' }}>
+      <div style={{ height: TOP_H, padding: '0 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: INK, color: '#FFFFFF' }}>
         <Link to="/app/places" aria-label="나가기" style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><BackIcon color="#FFFFFF" /></Link>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: 15, fontWeight: 800 }}>{P.name} · 실전 테스트</div>
-          <div style={{ display: 'flex', gap: 5, justifyContent: 'center', marginTop: 4 }}>
-            {order.map((k) => <span key={k} style={{ width: 18, height: 6, borderRadius: 3, background: st.done[k] ? '#7FD6A4' : '#5A4636' }} />)}
+          <div aria-label={`${order.filter((k) => st.done[k]).length} / ${order.length}단계 완료`} style={{ display: 'flex', gap: 4, justifyContent: 'center', marginTop: 5 }}>
+            {order.map((k) => <span key={k} style={{ width: 18, height: 5, borderRadius: 3, background: st.done[k] ? '#7FD6A4' : INK3, transition: 'background-color 300ms var(--ease-out)' }} />)}
           </div>
         </div>
-        <div style={{ minWidth: 64, height: 34, padding: '0 10px', borderRadius: 17, background: '#4A3B2F', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, fontSize: 13, fontWeight: 700 }}>
-          매너 <span style={{ color: '#F2B84B', fontSize: 16 }}>{st.score}</span>
+        <div className="num" style={{ minWidth: 64, height: 34, padding: '0 10px', borderRadius: 17, background: INK2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, fontSize: 13, fontWeight: 700 }}>
+          매너 <span key={st.score} className={st.score ? 'tick' : ''} style={{ color: '#F2B84B', fontSize: 16 }}>{st.score}</span>
         </div>
       </div>
 
       {/* 맵 */}
-      <div className={st.shake ? 'shake' : ''} style={{ position: 'relative', width: MAP_W, height: viewH, background: '#3A2E25', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, width: MAP_W, height: MAP_H, background: '#E9DCC4', transform: `translateY(${-camY}px)`, transition: isReducedMotion() ? 'none' : 'transform .18s ease-out' }}>
+      <div className={st.shake ? 'shake' : ''} style={{ position: 'relative', width: MAP_W, height: viewH, background: INK, overflow: 'hidden' }}>
+      <div className={'map-dim' + (st.alert || st.sp ? ' on' : '')} style={{ position: 'absolute', left: 0, top: 0, width: MAP_W, height: MAP_H, background: '#E9DCC4', transform: `translateY(${-camY}px)`, transition: isReducedMotion() ? 'filter 220ms ease-out' : 'transform .18s ease-out, filter 220ms var(--ease-out)' }}>
         {P.rooms.map((r, k) => (
-          <div key={'r' + k} style={{ position: 'absolute', left: r[0], top: r[1], width: r[2], height: r[3], padding: '6px 8px', background: r[5], fontSize: 11, fontWeight: 700, color: '#6B5A48' }}>{r[4]}</div>
+          <div key={'r' + k} style={{ position: 'absolute', left: r[0], top: r[1], width: r[2], height: r[3], padding: '6px 8px', background: r[5], fontSize: 11, fontWeight: 700, color: '#5E6573' }}>{r[4]}</div>
         ))}
         {P.walls.map((w, k) => (
-          <div key={'w' + k} style={{ position: 'absolute', left: w[0], top: w[1], width: w[2], height: w[3], background: '#5A4636' }} />
+          <div key={'w' + k} style={{ position: 'absolute', left: w[0], top: w[1], width: w[2], height: w[3], background: INK3 }} />
         ))}
         {P.fixes.map((f, k) => (
-          <div key={'f' + k} style={{ position: 'absolute', left: f[0], top: f[1], width: f[2], height: f[3], borderRadius: 3, background: f[5], color: LIGHT.includes(f[5]) ? '#4A3B2F' : '#FFFFFF', fontSize: 9, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', lineHeight: 1.2, overflow: 'hidden' }}>{f[4]}</div>
+          <div key={'f' + k} style={{ position: 'absolute', left: f[0], top: f[1], width: f[2], height: f[3], borderRadius: 3, background: f[5], color: LIGHT.includes(f[5]) ? INK2 : '#FFFFFF', fontSize: 9, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', lineHeight: 1.2, overflow: 'hidden' }}>{f[4]}</div>
         ))}
         {P.npcs.map((n) => (
           <button key={n.id} type="button" onClick={() => open(n.id)} aria-label={`${n.n}에게 말 걸기`}
             style={{ position: 'absolute', left: n.x - 32, top: n.y - 18, width: 64, height: 56, padding: 0, border: 0, background: 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             {st.mode && !st.dialog && !st.done[n.id] && Math.hypot(n.x - st.px, n.y - st.py) <= 95 ? (
-              <span className="bang" aria-hidden="true" style={{ position: 'absolute', top: -24, left: '50%', width: 22, height: 22, borderRadius: 11, background: '#F2B84B', border: '2px solid #FFFFFF', boxShadow: '0 2px 6px rgba(0,0,0,0.3)', color: '#2B2118', fontSize: 13, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>!</span>
+              <span className="bang" aria-hidden="true" style={{ position: 'absolute', top: -24, left: '50%', width: 22, height: 22, borderRadius: 11, background: '#F2B84B', border: '2px solid #FFFFFF', boxShadow: '0 2px 6px rgba(0,0,0,0.3)', color: INK, fontSize: 13, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>!</span>
             ) : null}
             <span style={{ width: 30, height: 30, borderRadius: '50%', background: n.c, border: '3px solid #FFFFFF', boxShadow: '0 3px 6px rgba(0,0,0,0.25)' }} />
-            <span style={{ marginTop: 3, padding: '1px 6px', borderRadius: 8, background: 'rgba(43,33,24,0.82)', color: '#FFFFFF', fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap' }}>{n.n}</span>
+            <span style={{ marginTop: 3, padding: '1px 6px', borderRadius: 8, background: 'rgba(29,36,51,0.86)', color: '#FFFFFF', fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap' }}>{n.n}</span>
           </button>
         ))}
         <div className={(st.kx || st.ky) && !st.dialog ? 'walk' : ''} style={{ position: 'absolute', left: st.px - 14, top: st.py - 14, width: 28, height: 28, borderRadius: '50%', background: '#2F6BFF', border: '3px solid #FFFFFF', boxShadow: '0 4px 8px rgba(0,0,0,0.3)', color: '#FFFFFF', fontSize: 10, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>나</div>
@@ -334,80 +349,85 @@ function Play({ place, P, T, stories, pool }) {
           <div key={fx.key} className="float-up" aria-hidden="true" style={{ position: 'absolute', left: fx.x, top: fx.y - 46, zIndex: 5, padding: '3px 10px', borderRadius: 999, background: '#FFFFFF', color: '#1E7A4F', fontSize: 15, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 3px 8px rgba(0,0,0,0.2)', pointerEvents: 'none' }}>{fx.text}</div>
         )}
         {d && (
-          <div key={`${st.dialog}-${bubbleText}`} className="pop-in" style={{ position: 'absolute', left: Math.max(8, Math.min(162, d.x - 110)), top: d.y > 200 ? d.y - 110 : d.y + 40, width: 220, padding: '12px 14px', borderRadius: 14, background: '#FFFFFF', boxShadow: '0 6px 18px rgba(0,0,0,0.25)', fontSize: 13, lineHeight: 1.55, color: '#2B2118' }}>
-            <div style={{ fontSize: 11, fontWeight: 800, color: '#8E7357', marginBottom: 3 }}>{d.n}</div>{bubbleText}
+          <div key={`${st.dialog}-${bubbleText}`} className="pop-in" style={{ position: 'absolute', left: Math.max(8, Math.min(162, d.x - 110)), top: d.y > 200 ? d.y - 110 : d.y + 40, width: 220, padding: '12px 14px', borderRadius: 14, background: '#FFFFFF', boxShadow: '0 8px 22px -6px rgba(16,19,26,0.4)', fontSize: 13, lineHeight: 1.55, color: INK }}>
+            <div style={{ fontSize: 11, fontWeight: 800, color: '#6F7584', marginBottom: 3 }}>{d.n}</div>{bubbleText}
           </div>
         )}
       </div>
 
         {st.toast && (
-          <div style={{ position: 'absolute', left: '50%', top: 46, transform: 'translateX(-50%)', zIndex: 3, padding: '8px 14px', borderRadius: 999, background: 'rgba(43,33,24,0.88)', color: '#FFFFFF', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' }}>{st.toast}</div>
+          <div role="status" style={{ position: 'absolute', left: '50%', top: 46, transform: 'translateX(-50%)', zIndex: 3, padding: '8px 14px', borderRadius: 999, background: 'rgba(29,36,51,0.92)', color: '#FFFFFF', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' }}>{st.toast}</div>
         )}
 
         {/* 침착함 게이지 · 난이도 · 남은 시간 */}
         {st.mode && (
           <div style={{ position: 'absolute', left: 10, right: 10, top: 8, zIndex: 2, display: 'flex', alignItems: 'center', gap: 8, pointerEvents: 'none' }}>
-            <div style={{ flex: 1, padding: '6px 10px', borderRadius: 12, background: 'rgba(43,33,24,0.82)', color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: 11, fontWeight: 800, whiteSpace: 'nowrap' }}>😌 침착함</span>
-              <div style={{ flex: 1, height: 8, borderRadius: 4, background: '#4A3B2F', overflow: 'hidden' }}>
-                <div style={{ height: '100%', width: `${st.calm}%`, background: calmColor(st.calm), transition: 'width .4s ease-out, background .4s ease-out' }} />
+            <div style={{ flex: 1, padding: '6px 10px', borderRadius: 12, background: 'rgba(29,36,51,0.88)', color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ fontSize: 11, fontWeight: 800, whiteSpace: 'nowrap' }}>침착함</span>
+              <div style={{ flex: 1, height: 8, borderRadius: 4, background: INK3, overflow: 'hidden' }}>
+                <div style={{ height: '100%', width: `${st.calm}%`, background: calmColor(st.calm), transition: 'width 500ms var(--ease-out), background-color 400ms ease' }} />
               </div>
-              <span style={{ fontSize: 11, fontWeight: 800, minWidth: 22, textAlign: 'right' }}>{st.calm}</span>
+              <span key={st.calm} className="num tick" style={{ fontSize: 11, fontWeight: 800, minWidth: 22, textAlign: 'right' }}>{st.calm}</span>
             </div>
-            <span style={{ padding: '6px 9px', borderRadius: 12, background: 'rgba(43,33,24,0.82)', color: '#F2B84B', fontSize: 11, fontWeight: 800 }}>{MODES[st.mode].name}</span>
+            <span style={{ padding: '6px 9px', borderRadius: 12, background: 'rgba(29,36,51,0.88)', color: '#F2B84B', fontSize: 11, fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Pips n={Object.keys(MODES).indexOf(st.mode) + 1} on="#F2B84B" off={INK3} />{MODES[st.mode].name}
+            </span>
             {st.mode === 'master' && (
-              <span style={{ padding: '6px 9px', borderRadius: 12, background: st.timeLeft <= 30 ? '#B23A2E' : 'rgba(43,33,24,0.82)', color: '#FFFFFF', fontSize: 11, fontWeight: 800 }}>
-                ⏱ {Math.floor(st.timeLeft / 60)}:{String(st.timeLeft % 60).padStart(2, '0')}
+              <span className="num" aria-label="남은 시간" style={{ padding: '6px 9px', borderRadius: 12, background: st.timeLeft <= 30 ? SEAL : 'rgba(29,36,51,0.88)', color: '#FFFFFF', fontSize: 11, fontWeight: 800, transition: 'background-color 300ms ease' }}>
+                {Math.floor(st.timeLeft / 60)}:{String(st.timeLeft % 60).padStart(2, '0')}
               </span>
             )}
           </div>
         )}
+        {/* 돌발 상황 도장: 내 캐릭터 위에 쾅 찍혀요 */}
         {st.alert && (
-          <div className="pop" style={{ position: 'absolute', left: Math.max(6, Math.min(MAP_W - 116, st.px - 55)), top: Math.max(40, st.py - 66 - camY), zIndex: 4, width: 110, padding: '8px 0', borderRadius: 14, background: '#B23A2E', color: '#FFFFFF', fontSize: 15, fontWeight: 800, textAlign: 'center', boxShadow: '0 6px 14px rgba(0,0,0,0.3)' }}>
-            ⚡ 돌발 상황!
-            <span style={{ position: 'absolute', left: '50%', bottom: -7, marginLeft: -7, borderLeft: '7px solid transparent', borderRight: '7px solid transparent', borderTop: '8px solid #B23A2E' }} />
+          <div role="alert" style={{ position: 'absolute', left: Math.max(8, Math.min(MAP_W - 148, st.px - 70)), top: Math.max(44, Math.min(viewH - 80, st.py - 92 - camY)), zIndex: 4, width: 140, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
+            <span className="stamp stamp-in" style={{ '--rot': '-8deg', '--stamp-bg': '#FFF7F5', animationDelay: '120ms', padding: '8px 14px', background: '#FFF7F5', color: SEAL, fontSize: 19, lineHeight: 1.15, boxShadow: 'inset 0 0 0 2px #FFF7F5, inset 0 0 0 4px currentColor, 0 10px 24px -8px rgba(16,19,26,0.55)' }}>
+              돌발 상황
+              <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.04em', opacity: 0.85 }}>침착하게 대처하기</span>
+            </span>
           </div>
         )}
       </div>
 
       {/* 하단 조작부 */}
-      <div key={`panel-${jolt}`} className={jolt ? 'shake-x' : ''} style={{ height: PANEL_H, background: '#2B2118', color: '#FFFFFF', padding: '14px 18px 22px' }}>
+      <div key={`panel-${jolt}`} className={jolt ? 'shake-x' : ''} style={{ height: PANEL_H, background: INK, color: '#FFFFFF', padding: '14px 18px 22px', borderTop: `1px solid ${INK2}` }}>
         {!d && (
           <div style={{ height: '100%', display: 'flex', flexDirection: settings.joystick === 'right' ? 'row-reverse' : 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <div aria-label="이동 조이스틱"
               onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch {} setJoy(e); }}
               onPointerMove={(e) => { if (joy.current.on) setJoy(e); }}
               onPointerUp={joyUp} onPointerCancel={joyUp}
-              style={{ position: 'relative', width: 132, height: 132, borderRadius: '50%', background: '#3F3228', border: '2px solid #5A4636', touchAction: 'none', cursor: 'grab' }}>
-              <div style={{ position: 'absolute', left: 38 + st.kx, top: 38 + st.ky, width: 56, height: 56, borderRadius: '50%', background: '#F2E3C6', boxShadow: '0 4px 10px rgba(0,0,0,0.35)', pointerEvents: 'none' }} />
+              style={{ position: 'relative', width: 132, height: 132, borderRadius: '50%', background: INK2, border: `2px solid ${INK3}`, touchAction: 'none', cursor: 'grab' }}>
+              <div style={{ position: 'absolute', left: 38 + st.kx, top: 38 + st.ky, width: 56, height: 56, borderRadius: '50%', background: '#E8EAEF', boxShadow: '0 6px 14px -4px rgba(0,0,0,0.55)', pointerEvents: 'none' }} />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, maxWidth: 150 }}>
-              <button type="button" onClick={talkNear} style={{ width: 96, height: 96, borderRadius: '50%', border: 0, background: '#F2B84B', color: '#2B2118', fontSize: 16, fontWeight: 800, boxShadow: '0 5px 0 #B9852B' }}>말 걸기</button>
-              <span style={{ fontSize: 11, lineHeight: 1.4, color: '#CDBBA0', textAlign: 'center' }}>배운 순서대로 사람에게 다가가 말을 걸어보세요</span>
+              <button type="button" onClick={talkNear} className="press" style={{ width: 96, height: 96, borderRadius: '50%', border: 0, background: '#F2B84B', color: INK, fontSize: 16, fontWeight: 800, boxShadow: '0 10px 24px -8px rgba(242,184,75,0.55), inset 0 -4px 0 rgba(0,0,0,0.12)' }}>말 걸기</button>
+              <span style={{ fontSize: 11, lineHeight: 1.4, color: ON_INK, textAlign: 'center' }}>배운 순서대로 사람에게 다가가 말을 걸어보세요</span>
             </div>
           </div>
         )}
 
         {lastFail && (
-          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
-            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#F2E3C6' }}>
-              <strong style={{ color: '#FF9C8A' }}>불합격 · {st.score}점</strong><br />
+          <div className="rise" style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
+            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#E8EAEF' }}>
+              <strong style={{ color: '#FF9C8A' }}>불합격 · <span className="num">{st.score}</span>점</strong><br />
               합격 기준 {PASS_SCORE[place]}점에 못 미쳐서 면허를 발급받을 수 없어요.
             </p>
-            <button type="button" onClick={skipToResult} style={btnY}>결과 보기</button>
+            <button type="button" onClick={skipToResult} className="press" style={btnY}>결과 보기</button>
           </div>
         )}
 
         {d && !lastFail && !st.gate && !isDone && dTask && (
-          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
+          <div className="rise" style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
             <div>
               <div style={{ fontSize: 12, fontWeight: 800, color: '#F2B84B' }}>직접 해보기 미션</div>
               <div style={{ marginTop: 4, fontSize: 17, fontWeight: 800 }}>{dTask.title}</div>
-              <div style={{ marginTop: 4, fontSize: 12, lineHeight: 1.5, color: '#CDBBA0' }}>실수할 때마다 점수가 깎여요.</div>
+              <div style={{ marginTop: 4, fontSize: 12, lineHeight: 1.5, color: ON_INK }}>실수할 때마다 점수가 깎여요.</div>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" onClick={close} style={{ ...btnY, flex: '0 0 96px', background: '#4A3B2F', color: '#FFFFFF' }}>나중에</button>
-              <button type="button" onClick={startTask} style={{ ...btnY, flex: 1, minHeight: 54, fontSize: 16 }}>직접 해보기</button>
+              <button type="button" onClick={close} className="press" style={{ ...btnY, flex: '0 0 96px', background: INK2, color: '#FFFFFF' }}>나중에</button>
+              <button type="button" onClick={startTask} className="press" style={{ ...btnY, flex: 1, minHeight: 54, fontSize: 16 }}>직접 해보기</button>
             </div>
           </div>
         )}
@@ -418,14 +438,15 @@ function Play({ place, P, T, stories, pool }) {
               <span style={{ fontSize: 13, fontWeight: 700, color: '#F2B84B' }}>나는 어떻게 할까?</span>
               {hints && (
                 <button type="button" onClick={() => setSt((p) => ({ ...p, hintOn: true }))} disabled={st.hintOn}
-                  style={{ height: 28, padding: '0 10px', borderRadius: 14, border: '1px dashed #C9B48E', background: 'transparent', color: '#F2E3C6', fontSize: 12, fontWeight: 700 }}>
-                  {st.hintOn ? '💡 노란 테두리를 참고해요' : '💡 힌트 보기'}
+                  style={{ minHeight: 32, padding: '0 12px', borderRadius: 16, border: `1px dashed ${ON_INK}`, background: 'transparent', color: '#E8EAEF', fontSize: 12, fontWeight: 700 }}>
+                  {st.hintOn ? '노란 테두리를 참고해요' : '힌트 보기'}
                 </button>
               )}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {d.ch.map((c, k) => (
-                <button key={k} type="button" onClick={() => pick(k)} style={{ minHeight: 46, padding: '8px 14px', borderRadius: 12, border: hints && st.hintOn && k === bestK ? '3px solid #F2B84B' : 0, background: '#F2E3C6', color: '#2B2118', fontSize: 13, lineHeight: 1.4, fontWeight: 700, textAlign: 'left' }}>{c.t}</button>
+                <button key={k} type="button" onClick={() => pick(k)} className="press rise"
+                  style={{ animationDelay: `${k * 50}ms`, minHeight: 46, padding: '8px 14px', borderRadius: 12, border: 0, boxShadow: hints && st.hintOn && k === bestK ? 'inset 0 0 0 3px #F2B84B' : 'none', background: '#E8EAEF', color: INK, fontSize: 13, lineHeight: 1.4, fontWeight: 700, textAlign: 'left', transition: 'transform 140ms var(--ease-out), box-shadow 200ms ease' }}>{c.t}</button>
               ))}
             </div>
           </>
@@ -433,17 +454,17 @@ function Play({ place, P, T, stories, pool }) {
 
         {d && !st.gate && isDone && (
           <div style={{ height: '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div className="scroll" style={{ flexGrow: 1, padding: '12px 14px', borderRadius: 12, background: good ? '#E4F3EB' : '#FBEAE7', color: good ? '#134D31' : '#7A2318', fontSize: 13, lineHeight: 1.6 }}>
-              <strong>{good ? '잘했어요' : '아쉬워요'} {pts}</strong><br />{chosen.f}
+            <div className="scroll rise" style={{ flexGrow: 1, padding: '12px 14px', borderRadius: 12, background: good ? '#E4F3EB' : '#FBEAE7', color: good ? '#134D31' : '#7A2318', fontSize: 13, lineHeight: 1.6 }}>
+              <strong>{good ? '잘했어요' : '아쉬워요'} <span className="num">{pts}</span></strong><br />{chosen.f}
             </div>
-            <button type="button" onClick={close} style={btnY}>확인</button>
+            <button type="button" onClick={close} className="press" style={btnY}>확인</button>
           </div>
         )}
 
         {d && st.gate && (
-          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
-            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#F2E3C6' }}><strong style={{ color: '#FF9C8A' }}>순서가 틀렸어요 -5</strong><br />배운 절차를 떠올려서 앞 단계부터 해보세요.</p>
-            <button type="button" onClick={close} style={btnY}>돌아가기</button>
+          <div className="rise" style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
+            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#E8EAEF' }}><strong style={{ color: '#FF9C8A' }}>순서가 틀렸어요 -5</strong><br />배운 절차를 떠올려서 앞 단계부터 해보세요.</p>
+            <button type="button" onClick={close} className="press" style={btnY}>돌아가기</button>
           </div>
         )}
       </div>
@@ -462,79 +483,92 @@ function Play({ place, P, T, stories, pool }) {
         </div>
       )}
 
-      {/* 난이도 선택 */}
+      {/* 난이도 선택: 응시 유형을 고르는 수험표 */}
       {!st.mode && (
-        <div style={{ position: 'absolute', inset: 0, zIndex: 9, background: 'rgba(43,33,24,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 22 }}>
-          <div style={{ width: '100%', padding: '24px 18px', borderRadius: 24, background: '#F7EFE0', color: '#2B2118' }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: '#7A6650' }}>{P.name} 상황극</div>
-            <h2 style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800 }}>난이도를 골라요</h2>
-            <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.6, color: '#6B5A48' }}>걸어가는 도중에 <strong>돌발 상황</strong>이 생길 수 있어요. 잘 대처하면 침착함이 올라가고, 바닥나면 다시 해야 해요.</p>
-            <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {Object.entries(MODES).map(([id, m], k) => (
-                <button key={id} type="button" onClick={() => { sfx('tap'); startMode(id); }}
-                  style={{ padding: '14px 16px', borderRadius: 16, border: k === 1 ? '2px solid #2B2118' : '1px solid #E6D9C2', background: k === 2 ? '#2B2118' : '#FFFFFF', color: k === 2 ? '#FFFFFF' : '#2B2118', textAlign: 'left' }}>
-                  <div style={{ fontSize: 17, fontWeight: 800 }}>{['🌱', '🎯', '🔥'][k]} {m.name}</div>
-                  <div style={{ marginTop: 3, fontSize: 12, lineHeight: 1.5, color: k === 2 ? '#CDBBA0' : '#8E7357' }}>{m.desc}</div>
-                </button>
-              ))}
+        <div className="scrim-in" style={{ position: 'absolute', inset: 0, zIndex: 9, background: 'rgba(16,19,26,0.82)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 22 }}>
+          <div className="rise" style={{ width: '100%', borderRadius: 16, background: 'var(--paper)', color: INK, overflow: 'hidden', boxShadow: '0 24px 60px -20px rgba(0,0,0,0.6)' }}>
+            <div style={{ padding: '18px 18px 14px', borderBottom: '1.5px dashed var(--rule-2)' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)' }}>{P.name} 상황극</div>
+              <h2 style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em' }}>난이도를 골라요</h2>
+              <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.6, color: 'var(--muted)' }}>걸어가는 도중에 <strong style={{ color: SEAL }}>돌발 상황</strong>이 생길 수 있어요. 잘 대처하면 침착함이 올라가고, 바닥나면 다시 해야 해요.</p>
             </div>
-            <Link to="/app/my/dex" style={{ marginTop: 12, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 14, fontWeight: 700, color: '#6B5A48' }}>
-              📒 돌발 상황 도감 {builtInSeen()} / {getSurpriseTotal()}
+            <div style={{ padding: '14px 18px 6px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {Object.entries(MODES).map(([id, m], k) => {
+                const dark = k === 2;
+                return (
+                  <button key={id} type="button" onClick={() => { sfx('tap'); startMode(id); }} className="press rise"
+                    style={{ animationDelay: `${80 + k * 50}ms`, padding: '13px 14px', borderRadius: 12, border: k === 1 ? `2px solid ${INK}` : dark ? 0 : '1px solid var(--rule)', background: dark ? INK : 'var(--sheet)', color: dark ? '#FFFFFF' : INK, textAlign: 'left', display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <Pips n={k + 1} on={dark ? '#F2B84B' : INK} off={dark ? INK3 : 'var(--rule)'} />
+                    <span style={{ minWidth: 0 }}>
+                      <span style={{ display: 'block', fontSize: 17, fontWeight: 800 }}>{m.name}</span>
+                      <span style={{ display: 'block', marginTop: 2, fontSize: 12, lineHeight: 1.5, color: dark ? ON_INK : 'var(--label)' }}>{m.desc}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <Link to="/app/my/dex" style={{ margin: '4px 0 8px', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 14, fontWeight: 700, color: 'var(--muted)' }}>
+              돌발 상황 도감 <span className="num">{builtInSeen()} / {getSurpriseTotal()}</span>
             </Link>
           </div>
         </div>
       )}
 
-      {/* 침착함이 바닥나거나 시간이 다 됐을 때 */}
+      {/* 침착함이 바닥나거나 시간이 다 됐을 때: "응시 중단" 도장 */}
       {st.over && (
-        <div style={{ position: 'absolute', inset: 0, zIndex: 10, background: 'rgba(43,33,24,0.92)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
-          <div className="pop" style={{ width: '100%', padding: '28px 22px', borderRadius: 24, background: '#F7EFE0', color: '#2B2118', textAlign: 'center' }}>
-            <div style={{ fontSize: 48 }}>{st.over === 'calm' ? '😵‍💫' : '⏰'}</div>
-            <div style={{ marginTop: 8, fontSize: 21, fontWeight: 800, lineHeight: 1.4 }}>{st.over === 'calm' ? '너무 긴장했어요, 다시 해볼까요?' : '시간이 다 됐어요, 다시 해볼까요?'}</div>
-            <p style={{ margin: '8px 0 0', fontSize: 14, lineHeight: 1.6, color: '#6B5A48' }}>{st.over === 'calm' ? '실제로도 당황하면 실수가 이어지기 쉬워요. 숨 한 번 고르고, 배운 순서를 떠올려 봐요.' : '고수 모드는 3분 안에 끝내야 해요. 순서를 미리 떠올리면 더 빨라져요.'}</p>
-            <button type="button" onClick={() => restart(st.mode)} style={{ marginTop: 18, width: '100%', minHeight: 52, borderRadius: 14, border: 0, background: '#2F6BFF', color: '#FFFFFF', fontSize: 16, fontWeight: 800 }}>다시 해보기</button>
-            <button type="button" onClick={() => restart(null)} style={{ marginTop: 10, width: '100%', minHeight: 48, borderRadius: 14, border: '1px solid #D9C9AE', background: '#FFFFFF', color: '#2B2118', fontSize: 15, fontWeight: 700 }}>난이도 바꾸기</button>
-            <Link to="/app/places" style={{ marginTop: 10, display: 'inline-flex', alignItems: 'center', minHeight: 44, color: '#7A6650', fontSize: 14, fontWeight: 700 }}>나가기</Link>
+        <div className="scrim-in" style={{ position: 'absolute', inset: 0, zIndex: 10, background: 'rgba(16,19,26,0.86)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
+          <div className="rise" style={{ width: '100%', padding: '28px 22px 18px', borderRadius: 16, background: 'var(--paper)', color: INK, textAlign: 'center' }}>
+            <span className="stamp stamp-in" style={{ '--rot': '-6deg', animationDelay: '160ms', padding: '8px 16px', color: SEAL, fontSize: 22, boxShadow: 'inset 0 0 0 2px var(--paper), inset 0 0 0 4px currentColor' }}>
+              {st.over === 'calm' ? '응시 중단' : '시간 종료'}
+            </span>
+            <div style={{ marginTop: 18, fontSize: 20, fontWeight: 800, lineHeight: 1.4 }}>{st.over === 'calm' ? '너무 긴장했어요, 다시 해볼까요?' : '시간이 다 됐어요, 다시 해볼까요?'}</div>
+            <p style={{ margin: '8px 0 0', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>{st.over === 'calm' ? '실제로도 당황하면 실수가 이어지기 쉬워요. 숨 한 번 고르고, 배운 순서를 떠올려 봐요.' : '고수 모드는 3분 안에 끝내야 해요. 순서를 미리 떠올리면 더 빨라져요.'}</p>
+            <button type="button" onClick={() => restart(st.mode)} className="press" style={{ marginTop: 18, width: '100%', minHeight: 52, borderRadius: 12, border: 0, background: '#F2B84B', color: INK, fontSize: 16, fontWeight: 800 }}>다시 해보기</button>
+            <button type="button" onClick={() => restart(null)} className="press" style={{ marginTop: 10, width: '100%', minHeight: 48, borderRadius: 12, border: '1px solid var(--rule-2)', background: 'var(--sheet)', color: INK, fontSize: 15, fontWeight: 700 }}>난이도 바꾸기</button>
+            <Link to="/app/places" style={{ marginTop: 6, display: 'inline-flex', alignItems: 'center', minHeight: 44, color: 'var(--muted)', fontSize: 14, fontWeight: 700 }}>나가기</Link>
           </div>
         </div>
       )}
 
-      {/* 결과 */}
+      {/* 결과: 리허설 성적표 + 판정 도장 */}
       {st.finished && (
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(43,33,24,0.92)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
-          <div style={{ width: '100%', maxHeight: '100%', overflowY: 'auto', padding: '28px 22px', borderRadius: 24, background: '#F7EFE0', textAlign: 'center' }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: '#7A6650' }}>{P.name} · {MODES[st.mode]?.name} 테스트 완료</div>
-            {passScore != null && (
-              <div className="grade-in" style={{ margin: '12px auto 0', width: 120, height: 120, borderRadius: '50%', border: `5px solid ${failed ? '#B23A2E' : '#1E7A4F'}`, color: failed ? '#B23A2E' : '#1E7A4F', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: 'rotate(-8deg)', animationDelay: '.9s' }}>
-                <span style={{ fontSize: 30, fontWeight: 900, letterSpacing: '0.04em' }}>{failed ? '불합격' : '합격'}</span>
-                <span style={{ fontSize: 11, fontWeight: 700 }}>기준 {passScore}점</span>
+        <div className="scrim-in" style={{ position: 'absolute', inset: 0, background: 'rgba(16,19,26,0.86)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 22 }}>
+          <div className="rise" style={{ width: '100%', maxHeight: '100%', overflowY: 'auto', borderRadius: 16, background: 'var(--paper)', color: INK }}>
+            <div style={{ padding: '22px 124px 18px 20px', borderBottom: '1.5px dashed var(--rule-2)', position: 'relative' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)' }}>{P.name} · {MODES[st.mode]?.name} 테스트 완료</div>
+              <div className="num" style={{ marginTop: 6, fontSize: 54, lineHeight: 1.1, fontWeight: 800, letterSpacing: '-0.03em', color: failed ? SEAL : INK }}>
+                <CountUp to={st.score} /><span style={{ fontSize: 20, fontWeight: 700, color: 'var(--label)' }}> / {maxScore}</span>
               </div>
-            )}
-            <div style={{ marginTop: 8, fontSize: 54, fontWeight: 800, color: failed ? '#B23A2E' : '#2F6BFF' }}><CountUp to={st.score} /><span style={{ fontSize: 20, color: '#7A6650' }}> / {maxScore}</span></div>
-            <div className="grade-in" style={{ marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 999, background: failed ? '#FBEAE7' : ratio >= 0.9 ? '#2B2118' : ratio >= 0.5 ? '#FAF0E1' : '#FBEAE7', color: failed ? '#B23A2E' : ratio >= 0.9 ? '#F2B84B' : ratio >= 0.5 ? '#9A5A12' : '#B23A2E', fontSize: 17, fontWeight: 800 }}>
-              {failed ? '❌' : ratio >= 0.9 ? '🏅' : ratio >= 0.5 ? '💪' : '🔁'} {grade}
+              <div style={{ marginTop: 6, fontSize: 15, fontWeight: 700, color: 'var(--muted)' }}>{grade}</div>
+              {/* 점수가 다 올라간 뒤(1초) 도장이 찍혀요 */}
+              <span className="stamp stamp-in" style={{ position: 'absolute', right: 18, top: 44, '--rot': '-10deg', animationDelay: '1000ms', color: failed || ratio < 0.5 ? SEAL : passScore != null || ratio >= 0.9 ? '#1E7A4F' : '#9A5A12', fontSize: 17, padding: '8px 12px', lineHeight: 1.15, background: 'rgba(243,242,236,0.9)', boxShadow: 'inset 0 0 0 2px var(--paper), inset 0 0 0 4px currentColor' }}>
+                {stampWord(failed, passScore, ratio)}
+                {passScore != null && <span className="num" style={{ fontSize: 10, fontWeight: 700 }}>기준 {passScore}점</span>}
+              </span>
             </div>
-            <div style={{ marginTop: 12, display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', fontSize: 12, fontWeight: 800 }}>
-              <span style={{ padding: '5px 10px', borderRadius: 999, background: '#FFFFFF' }}>😌 침착함 {st.calm}</span>
-              {st.spLog.map((l, k) => (
-                <span key={k} title={l.sp.title} style={{ padding: '5px 10px', borderRadius: 999, background: GRADE[l.grade].bg, color: GRADE[l.grade].color }}>⚡ {GRADE[l.grade].name}</span>
-              ))}
-            </div>
-            {st.badges.length > 0 && (
-              <div className="pop" style={{ marginTop: 12, padding: '12px', borderRadius: 16, background: '#2B2118', color: '#FFFFFF' }}>
-                <div style={{ fontSize: 12, fontWeight: 800, color: '#F2B84B' }}>🏅 새 배지 획득!</div>
-                <div style={{ marginTop: 6, display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
-                  {st.badges.map((b) => <span key={b.id} style={{ padding: '4px 10px', borderRadius: 999, background: '#4A3B2F', fontSize: 13, fontWeight: 800 }}>{b.icon} {b.name}</span>)}
+            <div style={{ padding: '14px 20px 18px', textAlign: 'center' }}>
+              <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap', fontSize: 12, fontWeight: 800 }}>
+                <span className="num" style={{ padding: '5px 10px', borderRadius: 999, background: 'var(--sheet)', outline: '1px solid var(--rule)', outlineOffset: -1 }}>침착함 {st.calm}</span>
+                {st.spLog.map((l, k) => (
+                  <span key={k} title={l.sp.title} style={{ padding: '5px 10px', borderRadius: 999, background: GRADE[l.grade].bg, color: GRADE[l.grade].color }}>돌발 · {GRADE[l.grade].name}</span>
+                ))}
+              </div>
+              {st.badges.length > 0 && (
+                <div className="rise" style={{ animationDelay: '1300ms', marginTop: 12, padding: '12px', borderRadius: 12, background: INK, color: '#FFFFFF' }}>
+                  <div style={{ fontSize: 12, fontWeight: 800, color: '#F2B84B' }}>새 배지를 받았어요</div>
+                  <div style={{ marginTop: 6, display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
+                    {st.badges.map((b) => <span key={b.id} style={{ padding: '4px 10px', borderRadius: 999, background: INK2, fontSize: 13, fontWeight: 800 }}>{b.icon} {b.name}</span>)}
+                  </div>
                 </div>
+              )}
+              <button type="button" onClick={() => restart(st.mode)} className="press" style={{ marginTop: 16, width: '100%', minHeight: 52, borderRadius: 12, border: 0, background: '#F2B84B', color: INK, fontSize: 16, fontWeight: 800 }}>다시 도전하기</button>
+              <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
+                <button type="button" onClick={() => restart(null)} className="press" style={{ flex: 1, minHeight: 46, borderRadius: 12, border: '1px solid var(--rule-2)', background: 'var(--sheet)', color: INK, fontSize: 14, fontWeight: 700 }}>난이도 바꾸기</button>
+                <Link to="/app/my/dex" className="press" style={{ flex: 1, minHeight: 46, borderRadius: 12, border: '1px solid var(--rule-2)', background: 'var(--sheet)', color: INK, fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>도감 보기</Link>
               </div>
-            )}
-            <button type="button" onClick={() => restart(st.mode)} style={{ marginTop: 20, width: '100%', minHeight: 52, borderRadius: 14, border: 0, background: '#2F6BFF', color: '#FFFFFF', fontSize: 16, fontWeight: 800 }}>다시 도전하기</button>
-            <div style={{ marginTop: 10, display: 'flex', gap: 8 }}>
-              <button type="button" onClick={() => restart(null)} style={{ flex: 1, minHeight: 46, borderRadius: 14, border: '1px solid #D9C9AE', background: '#FFFFFF', color: '#2B2118', fontSize: 14, fontWeight: 700 }}>난이도 바꾸기</button>
-              <Link to="/app/my/dex" style={{ flex: 1, minHeight: 46, borderRadius: 14, border: '1px solid #D9C9AE', background: '#FFFFFF', color: '#2B2118', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>📒 도감 보기</Link>
+              <Link to={`/app/learn/${place}`} className="press" style={{ marginTop: 8, width: '100%', minHeight: 48, borderRadius: 12, border: '1px solid var(--rule-2)', background: 'var(--sheet)', color: INK, fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>절차 다시 보기</Link>
+              <Link to="/app/places" style={{ marginTop: 4, display: 'inline-flex', alignItems: 'center', minHeight: 44, color: 'var(--muted)', fontSize: 14, fontWeight: 700 }}>다른 장소 고르기</Link>
             </div>
-            <Link to={`/app/learn/${place}`} style={{ marginTop: 10, width: '100%', minHeight: 48, borderRadius: 14, border: '1px solid #D9C9AE', background: '#FFFFFF', color: '#2B2118', fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>절차 다시 보기</Link>
-            <Link to="/app/places" style={{ marginTop: 10, display: 'inline-flex', alignItems: 'center', minHeight: 44, color: '#7A6650', fontSize: 14, fontWeight: 700 }}>다른 장소 고르기</Link>
           </div>
         </div>
       )}

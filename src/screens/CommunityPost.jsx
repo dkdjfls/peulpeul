@@ -6,8 +6,8 @@ import { PostChips } from './Community.jsx';
 import { authAvailable, openLogin, requireLogin, useAuth } from '../api/auth.js';
 
 // 커뮤니티 글 보기 — 투표, 도움돼요, 댓글
-const INK = '#2B2118';
-const LINE = '#E6D9C2';
+const INK = '#1D2433';
+const LINE = '#DCDDD6';
 
 export default function CommunityPost() {
   const { id } = useParams();
@@ -83,7 +83,7 @@ export default function CommunityPost() {
     return (
       <div className="screen">
         {header}
-        <p style={{ padding: '20px 22px', margin: 0, fontSize: 14, color: err ? '#7A2318' : '#6B5A48' }}>{err || '불러오는 중…'}</p>
+        <p style={{ padding: '20px 22px', margin: 0, fontSize: 14, color: err ? '#7A2318' : '#5E6573' }}>{err || '불러오는 중…'}</p>
       </div>
     );
   }
@@ -102,7 +102,7 @@ export default function CommunityPost() {
           <Avatar name={p.nickname} />
           <div>
             <div style={{ fontSize: 15, fontWeight: 800 }}>{p.nickname}</div>
-            <div style={{ fontSize: 12, color: '#8E7357' }}>{p.badge ? `${p.badge} · ` : ''}{ago(p.createdAt)}</div>
+            <div style={{ fontSize: 12, color: '#6F7584' }}>{p.badge ? `${p.badge} · ` : ''}{ago(p.createdAt)}</div>
           </div>
         </div>
 
@@ -118,14 +118,14 @@ export default function CommunityPost() {
 
         <div style={{ margin: '20px 0 14px', borderTop: `1px solid ${LINE}` }} />
         <div style={{ fontSize: 16, fontWeight: 800 }}>댓글 {p.comments.length}</div>
-        {canAdopt && p.comments.some((c) => !c.mine) && <div style={{ marginTop: 6, fontSize: 12, color: '#8E7357' }}>도움 된 답변을 채택하면 질문에 "채택 완료"가 붙어요.</div>}
+        {canAdopt && p.comments.some((c) => !c.mine) && <div style={{ marginTop: 6, fontSize: 12, color: '#6F7584' }}>도움 된 답변을 채택하면 질문에 "채택 완료"가 붙어요.</div>}
 
         <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
           {p.comments.map((c) => (
             <div key={c.id} style={{ padding: 14, borderRadius: 16, background: '#FFFFFF', border: c.adopted ? '2px solid #F2B84B' : `1px solid ${LINE}` }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
                 <strong>{c.nickname}</strong>
-                <span style={{ color: '#8E7357' }}>· {ago(c.createdAt)}</span>
+                <span style={{ color: '#6F7584' }}>· {ago(c.createdAt)}</span>
                 {c.adopted && <span style={{ marginLeft: 'auto', padding: '2px 8px', borderRadius: 6, background: INK, color: '#F2B84B', fontSize: 11, fontWeight: 800 }}>채택</span>}
                 {canAdopt && !c.mine && (
                   <button type="button" onClick={() => adopt(c.id)}
@@ -135,12 +135,12 @@ export default function CommunityPost() {
               <div style={{ marginTop: 6, fontSize: 14, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{c.body}</div>
             </div>
           ))}
-          {p.comments.length === 0 && <div style={{ fontSize: 14, color: '#8E7357' }}>첫 댓글을 남겨 주세요.</div>}
+          {p.comments.length === 0 && <div style={{ fontSize: 14, color: '#6F7584' }}>첫 댓글을 남겨 주세요.</div>}
         </div>
       </div>
 
       <form onSubmit={(e) => { e.preventDefault(); send(); }}
-        style={{ flexShrink: 0, padding: '12px 14px 18px', display: 'flex', gap: 10, borderTop: `1px solid ${LINE}`, background: '#F7EFE0' }}>
+        style={{ flexShrink: 0, padding: '12px 14px 18px', display: 'flex', gap: 10, borderTop: `1px solid ${LINE}`, background: '#F3F2EC' }}>
         <input value={text} onChange={(e) => setText(e.target.value)} maxLength={500} placeholder={guest ? '로그인하고 댓글을 남겨 보세요' : '따뜻한 댓글을 남겨주세요'}
           onFocus={(e) => { if (guest) { e.target.blur(); requireLogin('댓글을 쓰려면'); } }}
           style={{ flex: 1, minWidth: 0, height: 46, padding: '0 18px', borderRadius: 23, border: `1px solid ${LINE}`, background: '#FFFFFF', fontSize: 15, color: INK, outline: 'none' }} />
@@ -170,7 +170,7 @@ function Poll({ poll, onVote }) {
   return (
     <div style={{ marginTop: 20, padding: 18, borderRadius: 18, background: '#FFFFFF', border: `1px solid ${LINE}` }}>
       <div style={{ fontSize: 15, fontWeight: 800 }}>그때 어떻게 해야 했을까?</div>
-      <div style={{ marginTop: 4, fontSize: 12, color: '#8E7357' }}>{voted ? `${poll.total}명이 골랐어요 · 다시 눌러 바꿀 수 있어요` : '골라보면 다른 사람들의 선택이 보여요'}</div>
+      <div style={{ marginTop: 4, fontSize: 12, color: '#6F7584' }}>{voted ? `${poll.total}명이 골랐어요 · 다시 눌러 바꿀 수 있어요` : '골라보면 다른 사람들의 선택이 보여요'}</div>
       <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
         {poll.options.map((o, i) => {
           const pct = poll.total ? Math.round((poll.counts[i] / poll.total) * 100) : 0;
@@ -188,7 +188,7 @@ function Poll({ poll, onVote }) {
           );
         })}
       </div>
-      <div style={{ marginTop: 10, fontSize: 12, color: '#8E7357' }}>많이 고른 답은 새 상황극 선택지 후보가 돼요</div>
+      <div style={{ marginTop: 10, fontSize: 12, color: '#6F7584' }}>많이 고른 답은 새 상황극 선택지 후보가 돼요</div>
     </div>
   );
 }

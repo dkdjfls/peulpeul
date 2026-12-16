@@ -73,28 +73,28 @@ export default function StampTask({ cfg, onDone, onQuit }) {
       footer={phase === 'stamp' ? (
         <div style={{ display: 'flex', gap: 8 }}>
           <button type="button" onClick={() => { setPhoto(true); setMsg({ ok: false, text: '찰칵! …기표소 안에서 투표지 촬영은 금지예요.' }); }}
-            style={{ ...bigBtn('#FFFFFF', '#2B2118'), border: '1px solid #D9C9AE', flex: '0 0 120px' }}>인증샷 찍기</button>
+            style={{ ...bigBtn('#FFFFFF', '#1D2433'), border: '1px solid #C4C7C0', flex: '0 0 120px' }}>인증샷 찍기</button>
           <button type="button" disabled={!stamps.length} onClick={() => { setPhase('fold'); setMsg(null); }} style={{ ...bigBtn(), opacity: stamps.length ? 1 : 0.4 }}>다 찍었어요</button>
         </div>
       ) : (
         <div style={{ display: 'flex', gap: 8 }}>
           <button type="button" onClick={() => finish(true)} style={{ ...bigBtn('#2F6BFF'), fontSize: 13 }}>찍은 면이 안으로<br />가게 접기</button>
-          <button type="button" onClick={() => finish(false)} style={{ ...bigBtn('#FFFFFF', '#2B2118'), border: '1px solid #D9C9AE', fontSize: 13 }}>찍은 면이 밖으로<br />보이게 접기</button>
+          <button type="button" onClick={() => finish(false)} style={{ ...bigBtn('#FFFFFF', '#1D2433'), border: '1px solid #C4C7C0', fontSize: 13 }}>찍은 면이 밖으로<br />보이게 접기</button>
         </div>
       )}>
-      <div ref={ref} onPointerDown={stamp} style={{ position: 'relative', width: W, height: H, background: '#FFFFFF', border: '2px solid #2B2118', borderRadius: 4, cursor: phase === 'stamp' ? 'crosshair' : 'default', touchAction: 'none', flexShrink: 0, filter: phase === 'fold' ? 'brightness(0.92)' : 'none' }}>
-        <div style={{ height: HEAD, display: 'flex', alignItems: 'center', justifyContent: 'center', borderBottom: '2px solid #2B2118', fontSize: 15, fontWeight: 800, letterSpacing: '0.1em' }}>○○선거 투표용지</div>
+      <div ref={ref} onPointerDown={stamp} style={{ position: 'relative', width: W, height: H, background: '#FFFFFF', border: '2px solid #1D2433', borderRadius: 4, cursor: phase === 'stamp' ? 'crosshair' : 'default', touchAction: 'none', flexShrink: 0, filter: phase === 'fold' ? 'brightness(0.92)' : 'none' }}>
+        <div style={{ height: HEAD, display: 'flex', alignItems: 'center', justifyContent: 'center', borderBottom: '2px solid #1D2433', fontSize: 15, fontWeight: 800, letterSpacing: '0.1em' }}>○○선거 투표용지</div>
         {CANDS.map((c, r) => (
-          <div key={r} style={{ position: 'absolute', left: 0, top: HEAD + r * ROW, width: W - 4, height: ROW, borderBottom: '1px solid #2B2118', display: 'flex', alignItems: 'center' }}>
+          <div key={r} style={{ position: 'absolute', left: 0, top: HEAD + r * ROW, width: W - 4, height: ROW, borderBottom: '1px solid #1D2433', display: 'flex', alignItems: 'center' }}>
             <span style={{ width: 44, textAlign: 'center', fontSize: 24, fontWeight: 800 }}>{c[0]}</span>
             <span style={{ width: 70, fontSize: 13, fontWeight: 700 }}>{c[1]}</span>
             <span style={{ width: 94, fontSize: 16, fontWeight: 800, letterSpacing: '0.15em' }}>{c[2]}</span>
-            <span style={{ position: 'absolute', left: BOX.x0, top: 6, width: BOX.x1 - BOX.x0, height: ROW - 12, border: '1.5px solid #2B2118', borderRadius: 2 }} />
+            <span style={{ position: 'absolute', left: BOX.x0, top: 6, width: BOX.x1 - BOX.x0, height: ROW - 12, border: '1.5px solid #1D2433', borderRadius: 2 }} />
           </div>
         ))}
         {stamps.map((s, k) => <Mark key={k} x={s.x} y={s.y} />)}
       </div>
-      <div style={{ marginTop: 6, fontSize: 11, color: '#7A6650' }}>오른쪽 네모가 기표란이에요. 용지를 눌러 도장을 찍으세요.</div>
+      <div style={{ marginTop: 6, fontSize: 11, color: '#5E6573' }}>오른쪽 네모가 기표란이에요. 용지를 눌러 도장을 찍으세요.</div>
     </TaskFrame>
   );
 }

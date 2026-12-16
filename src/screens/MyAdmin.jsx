@@ -11,8 +11,8 @@ import {
 
 // 설정 › 관리자 (관리자 계정에만 보여요)
 //   문의: 1:1 문의 · 정보 수정 요청에 답변  /  공지: 쓰기 · 고치기 · 지우기  /  신고: 숨기기 · 복구 · 삭제
-const INK = '#2B2118';
-const LINE = '#E6D9C2';
+const INK = '#1D2433';
+const LINE = '#DCDDD6';
 const TABS = [['inquiries', '문의'], ['notices', '공지'], ['posts', '신고 글']];
 
 export default function MyAdmin() {
@@ -34,7 +34,7 @@ export default function MyAdmin() {
           const n = id === 'inquiries' ? sum?.inquiries : id === 'posts' ? sum?.reported : 0;
           return (
             <button key={id} type="button" onClick={() => setSp(id === 'inquiries' ? {} : { tab: id }, { replace: true })}
-              style={{ flex: 1, height: 46, border: 'none', background: 'none', fontSize: 15, fontWeight: on ? 800 : 500, color: on ? INK : '#8E7357', borderBottom: `2.5px solid ${on ? INK : 'transparent'}`, marginBottom: -1 }}>
+              style={{ flex: 1, height: 46, border: 'none', background: 'none', fontSize: 15, fontWeight: on ? 800 : 500, color: on ? INK : '#6F7584', borderBottom: `2.5px solid ${on ? INK : 'transparent'}`, marginBottom: -1 }}>
               {name}{n ? <span style={{ marginLeft: 5, padding: '1px 7px', borderRadius: 999, background: '#B23A2E', color: '#FFFFFF', fontSize: 11, fontWeight: 800 }}>{n}</span> : null}
             </button>
           );
@@ -83,11 +83,11 @@ function InquiryCard({ it, onSaved }) {
     <div style={card}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
         <span style={chip(correction ? ['#FBEAE7', '#B23A2E'] : ['#E6EEF6', '#2D5B8A'])}>{correction ? `정보 수정 · ${GUIDES[it.place]?.name || it.place}` : it.category}</span>
-        {correction && <span style={{ fontSize: 12, color: '#8E7357' }}>{it.category}{it.target ? ` · ${it.target}` : ''}</span>}
-        <span style={{ marginLeft: 'auto', ...chip(it.status === 'answered' ? [INK, '#F2B84B'] : ['#F3ECE0', '#6B5A48']) }}>{it.status === 'answered' ? '답변 완료' : '답변 대기'}</span>
+        {correction && <span style={{ fontSize: 12, color: '#6F7584' }}>{it.category}{it.target ? ` · ${it.target}` : ''}</span>}
+        <span style={{ marginLeft: 'auto', ...chip(it.status === 'answered' ? [INK, '#F2B84B'] : ['#F3ECE0', '#5E6573']) }}>{it.status === 'answered' ? '답변 완료' : '답변 대기'}</span>
       </div>
       <div style={{ marginTop: 8, fontSize: 14, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{it.body}</div>
-      <div style={{ marginTop: 6, fontSize: 12, color: '#8E7357' }}>{ago(it.createdAt)}{it.email ? ` · 답변 이메일 ${it.email}` : ''}</div>
+      <div style={{ marginTop: 6, fontSize: 12, color: '#6F7584' }}>{ago(it.createdAt)}{it.email ? ` · 답변 이메일 ${it.email}` : ''}</div>
       <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={3} maxLength={2000} placeholder="답변을 적어 주세요"
         style={{ ...field, marginTop: 10, height: 84, padding: 12, resize: 'none', lineHeight: 1.5 }} />
       {msg && <div style={{ marginTop: 6, fontSize: 12, fontWeight: 700, color: msg.ok ? '#1E7A4F' : '#B23A2E' }}>{msg.text}</div>}
@@ -145,8 +145,8 @@ function Notices() {
             {n.pinned && <span style={chip(['#F2B84B', INK])}>중요</span>}
             <span style={{ fontSize: 15, fontWeight: 800 }}>{n.title}</span>
           </div>
-          <div style={{ marginTop: 4, fontSize: 12, color: '#8E7357' }}>{String(n.date).slice(0, 10).replace(/-/g, '.')}</div>
-          <div className="clamp2" style={{ marginTop: 6, fontSize: 13, lineHeight: 1.6, color: '#4A3B2F' }}>{n.body}</div>
+          <div style={{ marginTop: 4, fontSize: 12, color: '#6F7584' }}>{String(n.date).slice(0, 10).replace(/-/g, '.')}</div>
+          <div className="clamp2" style={{ marginTop: 6, fontSize: 13, lineHeight: 1.6, color: '#2C3445' }}>{n.body}</div>
           <div style={{ marginTop: 10, display: 'flex', gap: 8 }}>
             <button type="button" onClick={() => setEdit({ id: n.id, title: n.title, body: n.body, pinned: n.pinned })} style={{ ...btnLight, flex: 1 }}>고치기</button>
             <button type="button" onClick={() => remove(n.id)} style={{ ...btnLight, flex: 1, color: '#B23A2E', borderColor: '#F0C9C2' }}>{armed === n.id ? '한 번 더 누르면 삭제' : '삭제'}</button>
@@ -186,8 +186,8 @@ function Posts({ onChange }) {
             <span style={{ marginLeft: 'auto', ...chip(['#FBEAE7', '#B23A2E']) }}>신고 {p.reports}{p.hidden ? ' · 숨김' : ''}</span>
           </div>
           <Link to={`/app/community/${p.id}`} style={{ display: 'block', marginTop: 8, fontSize: 15, fontWeight: 800, color: INK }}>{p.title}</Link>
-          <div className="clamp2" style={{ marginTop: 4, fontSize: 13, lineHeight: 1.6, color: '#4A3B2F' }}>{p.body}</div>
-          <div style={{ marginTop: 6, fontSize: 12, color: '#8E7357' }}>{p.nickname} · {ago(p.createdAt)} · 댓글 {p.comments}</div>
+          <div className="clamp2" style={{ marginTop: 4, fontSize: 13, lineHeight: 1.6, color: '#2C3445' }}>{p.body}</div>
+          <div style={{ marginTop: 6, fontSize: 12, color: '#6F7584' }}>{p.nickname} · {ago(p.createdAt)} · 댓글 {p.comments}</div>
           <div style={{ marginTop: 10, display: 'flex', gap: 8 }}>
             {filter === 'reported'
               ? <button type="button" onClick={() => act(p.id, 'hide')} style={{ ...btnDark, flex: 1 }}>숨기기</button>
@@ -211,12 +211,12 @@ function Chips({ value, onChange, options }) {
     </div>
   );
 }
-const Empty = ({ children }) => <div style={{ padding: 20, borderRadius: 18, background: '#FFFFFF', fontSize: 14, color: '#6B5A48' }}>{children}</div>;
+const Empty = ({ children }) => <div style={{ padding: 20, borderRadius: 18, background: '#FFFFFF', fontSize: 14, color: '#5E6573' }}>{children}</div>;
 
 const card = { padding: 16, borderRadius: 18, background: '#FFFFFF', border: `1px solid ${LINE}` };
 const chip = ([bg, fg]) => ({ padding: '3px 8px', borderRadius: 8, fontSize: 12, fontWeight: 700, background: bg, color: fg, whiteSpace: 'nowrap' });
 const field = { width: '100%', padding: '0 12px', borderRadius: 12, border: `1px solid ${LINE}`, background: '#FFFFFF', fontSize: 14, color: INK, outline: 'none', fontFamily: 'inherit' };
 const btnDark = { minHeight: 44, borderRadius: 12, border: 'none', background: INK, color: '#FFFFFF', fontSize: 14, fontWeight: 800 };
 const btnLight = { minHeight: 44, borderRadius: 12, border: `1px solid ${LINE}`, background: '#FFFFFF', color: INK, fontSize: 14, fontWeight: 700 };
-const muted = { margin: 0, fontSize: 14, color: '#6B5A48' };
+const muted = { margin: 0, fontSize: 14, color: '#5E6573' };
 const errStyle = { margin: 0, fontSize: 13, color: '#B23A2E' };

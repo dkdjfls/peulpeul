@@ -91,8 +91,8 @@ export default function RitualTask({ cfg, onDone, onQuit }) {
   return (
     <TaskFrame cfg={cfg} msg={msg || { ok: true, text: GUIDE[phase] }} missCount={miss.length} onQuit={onQuit}
       footer={
-        phase === 'out' ? <button type="button" onClick={blow} style={{ ...bigBtn('#FFFFFF', '#2B2118'), border: '1px solid #D9C9AE' }}>입으로 후 불어서 끄기</button>
-          : phase === 'bow' ? <div style={{ display: 'flex', gap: 8 }}><button type="button" onClick={bow} style={bigBtn('#2F6BFF')}>절하기 ({bows}번)</button><button type="button" onClick={endBow} style={{ ...bigBtn('#FFFFFF', '#2B2118'), border: '1px solid #D9C9AE' }}>절 마치기</button></div>
+        phase === 'out' ? <button type="button" onClick={blow} style={{ ...bigBtn('#FFFFFF', '#1D2433'), border: '1px solid #C4C7C0' }}>입으로 후 불어서 끄기</button>
+          : phase === 'bow' ? <div style={{ display: 'flex', gap: 8 }}><button type="button" onClick={bow} style={bigBtn('#2F6BFF')}>절하기 ({bows}번)</button><button type="button" onClick={endBow} style={{ ...bigBtn('#FFFFFF', '#1D2433'), border: '1px solid #C4C7C0' }}>절 마치기</button></div>
             : null
       }>
       {['gender', 'hands', 'bow'].includes(phase) ? (
@@ -101,14 +101,14 @@ export default function RitualTask({ cfg, onDone, onQuit }) {
           {phase === 'gender' && (
             <div style={{ display: 'flex', gap: 10, width: '100%' }}>
               {[['m', '남자'], ['f', '여자']].map(([g, l]) => (
-                <button key={g} type="button" onClick={() => { setGender(g); setMsg(null); setPhase('hands'); }} style={{ ...bigBtn('#FFFFFF', '#2B2118'), border: '2px solid #D9C9AE', minHeight: 70 }}>{l}</button>
+                <button key={g} type="button" onClick={() => { setGender(g); setMsg(null); setPhase('hands'); }} style={{ ...bigBtn('#FFFFFF', '#1D2433'), border: '2px solid #C4C7C0', minHeight: 70 }}>{l}</button>
               ))}
             </div>
           )}
           {phase === 'hands' && (
             <div style={{ display: 'flex', gap: 12 }}>
               {[true, false].map((rightTop) => (
-                <button key={String(rightTop)} type="button" onClick={() => pickHands(rightTop)} style={{ width: 150, padding: 12, borderRadius: 16, border: '2px solid #D9C9AE', background: '#FFFFFF' }}>
+                <button key={String(rightTop)} type="button" onClick={() => pickHands(rightTop)} style={{ width: 150, padding: 12, borderRadius: 16, border: '2px solid #C4C7C0', background: '#FFFFFF' }}>
                   <Hands rightTop={rightTop} />
                   <div style={{ marginTop: 6, fontSize: 14, fontWeight: 800 }}>{rightTop ? '오른손이 위' : '왼손이 위'}</div>
                 </button>
@@ -119,25 +119,25 @@ export default function RitualTask({ cfg, onDone, onQuit }) {
         </div>
       ) : (
         <div style={{ position: 'relative', width: 350, height: 360, borderRadius: 16, background: '#E2E5EA' }}>
-          <div style={{ position: 'absolute', left: 120, top: 14, width: 110, height: 130, borderRadius: 4, background: '#2B2F36', border: '6px solid #1B1E23', color: '#9AA2AE', fontSize: 12, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>영정</div>
+          <div style={{ position: 'absolute', left: 120, top: 14, width: 110, height: 130, borderRadius: 4, background: '#2B2F36', border: '6px solid #1D2433', color: '#9AA2AE', fontSize: 12, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>영정</div>
           <div style={{ position: 'absolute', left: 14, top: 200, width: 322, height: 26, borderRadius: 4, background: '#5A4636' }} />
           <div style={{ position: 'absolute', left: 14, top: 226, width: 322, height: 120, background: '#6B5442', borderRadius: '0 0 6px 6px' }} />
           {/* 초 */}
           <button type="button" onClick={tapCandle} aria-label="초" style={obj({ left: 46, top: 120, width: 44, height: 80, background: 'transparent' })}>
             {candle && <span style={{ position: 'absolute', left: 14, top: 0, width: 16, height: 24, borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: '#F2B84B', boxShadow: '0 0 14px #F2B84B' }} />}
-            <span style={{ position: 'absolute', left: 12, top: 24, width: 20, height: 56, borderRadius: 3, background: '#FFFFFF', border: '1px solid #D9C9AE' }} />
+            <span style={{ position: 'absolute', left: 12, top: 24, width: 20, height: 56, borderRadius: 3, background: '#FFFFFF', border: '1px solid #C4C7C0' }} />
           </button>
           {/* 향로 */}
-          <button type="button" onClick={tapBurner} style={obj({ left: 140, top: 160, width: 70, height: 40, background: '#8E7357', color: '#FFFFFF', borderRadius: '6px 6px 20px 20px' })}>
+          <button type="button" onClick={tapBurner} style={obj({ left: 140, top: 160, width: 70, height: 40, background: '#6F7584', color: '#FFFFFF', borderRadius: '6px 6px 20px 20px' })}>
             {placed && <span style={{ position: 'absolute', left: 33, top: -36, width: 3, height: 36, background: '#5A4636' }} />}
             향로
           </button>
           {/* 향꽂이 */}
-          <button type="button" onClick={tapIncense} style={obj({ left: 236, top: 150, width: 46, height: 50, background: '#C9B48E', color: '#2B2118' })}>향</button>
+          <button type="button" onClick={tapIncense} style={obj({ left: 236, top: 150, width: 46, height: 50, background: '#C9B48E', color: '#1D2433' })}>향</button>
           {/* 라이터 */}
           <button type="button" onClick={tapLighter} style={obj({ left: 290, top: 170, width: 44, height: 30, background: hold === 'lighter' ? '#F2B84B' : '#B23A2E', color: '#FFFFFF' })}>라이터</button>
           {/* 내 손 */}
-          <div style={{ position: 'absolute', left: 14, top: 236, width: 322, fontSize: 12, fontWeight: 700, color: '#F2E3C6', textAlign: 'center' }}>
+          <div style={{ position: 'absolute', left: 14, top: 236, width: 322, fontSize: 12, fontWeight: 700, color: '#E8EAEF', textAlign: 'center' }}>
             손에 든 것: {hold === 'lighter' ? '라이터' : hold === 'incense' ? (flame ? '불꽃 붙은 향' : phase === 'place' ? '연기 나는 향' : '향') : '없음'}
           </div>
           {phase === 'out' && (
@@ -157,7 +157,7 @@ function Hands({ rightTop }) {
   const front = rightTop ? '#F2D9BC' : '#E8C9A6';
   return (
     <svg aria-hidden="true" width="110" height="70" viewBox="0 0 110 70">
-      <rect x="18" y="26" width="74" height="26" rx="13" fill={back} stroke="#8E7357" strokeWidth="2" />
+      <rect x="18" y="26" width="74" height="26" rx="13" fill={back} stroke="#6F7584" strokeWidth="2" />
       <rect x="18" y="16" width="74" height="26" rx="13" fill={front} stroke="#5A4636" strokeWidth="2.5" />
       <text x="55" y="34" textAnchor="middle" fontSize="11" fontWeight="800" fill="#5A4636">{rightTop ? '오른손' : '왼손'}</text>
     </svg>
@@ -169,13 +169,13 @@ function Bower({ bowing, count }) {
     <svg aria-hidden="true" width="200" height="170" viewBox="0 0 200 170">
       <rect x="70" y="4" width="60" height="40" rx="3" fill="#2B2F36" />
       {bowing ? (
-        <g stroke="#2B2118" strokeWidth="6" strokeLinecap="round" fill="none">
-          <circle cx="68" cy="140" r="11" fill="#2B2118" />
+        <g stroke="#1D2433" strokeWidth="6" strokeLinecap="round" fill="none">
+          <circle cx="68" cy="140" r="11" fill="#1D2433" />
           <path d="M80 138 Q110 120 135 140 M135 140 L150 158 M80 146 L100 158" />
         </g>
       ) : (
-        <g stroke="#2B2118" strokeWidth="6" strokeLinecap="round" fill="none">
-          <circle cx="100" cy="70" r="11" fill="#2B2118" />
+        <g stroke="#1D2433" strokeWidth="6" strokeLinecap="round" fill="none">
+          <circle cx="100" cy="70" r="11" fill="#1D2433" />
           <path d="M100 82 V126 M100 126 L88 160 M100 126 L112 160 M86 100 H114" />
         </g>
       )}

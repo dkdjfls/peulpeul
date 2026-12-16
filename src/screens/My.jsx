@@ -10,8 +10,8 @@ import logo from '../assets/logo.png';
 import { builtInSeen, getBadges, getSurpriseTotal, syncProgress, useProgress } from '../progress.js';
 
 // 하단 탭 "마이" — 내 기록 · 오답 노트 · 내 글
-const INK = '#2B2118';
-const LINE = '#E6D9C2';
+const INK = '#1D2433';
+const LINE = '#DCDDD6';
 const TABS = [
   { id: 'records', name: '내 기록' },
   { id: 'notes', name: '오답 노트' },
@@ -74,12 +74,12 @@ export default function My() {
                       <span style={{ fontSize: 18, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.nickname || '닉네임을 정해 주세요'}</span>
                       <button type="button" onClick={openNickname} aria-label="닉네임 수정" style={pencilBtn}><PencilIcon /></button>
                     </div>
-                    <div style={{ fontSize: 12, color: '#8E7357' }}>{PROVIDER[user.provider] || '로그인됨'} · 기록이 계정에 보관돼요</div>
+                    <div style={{ fontSize: 12, color: '#6F7584' }}>{PROVIDER[user.provider] || '로그인됨'} · 기록이 계정에 보관돼요</div>
                   </>
                 ) : (
                   <>
                     <div style={{ fontSize: 17, fontWeight: 800 }}>게스트로 이용 중</div>
-                    <div style={{ fontSize: 12, lineHeight: 1.5, color: '#8E7357' }}>로그인하면 기록·오답을 계속 보관하고 다른 기기에서도 이어 볼 수 있어요.</div>
+                    <div style={{ fontSize: 12, lineHeight: 1.5, color: '#6F7584' }}>로그인하면 기록·오답을 계속 보관하고 다른 기기에서도 이어 볼 수 있어요.</div>
                   </>
                 )
               ) : editing ? (
@@ -94,7 +94,7 @@ export default function My() {
                     <span style={{ fontSize: 18, fontWeight: 800 }}>{nick}</span>
                     <button type="button" onClick={() => { setDraft(nick); setEditing(true); }} aria-label="닉네임 수정" style={pencilBtn}><PencilIcon /></button>
                   </div>
-                  <div style={{ fontSize: 12, color: '#8E7357' }}>커뮤니티에서 쓰는 이름이에요</div>
+                  <div style={{ fontSize: 12, color: '#6F7584' }}>커뮤니티에서 쓰는 이름이에요</div>
                 </>
               )}
             </div>
@@ -113,11 +113,11 @@ export default function My() {
           <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             <Link to="/app/my/dex" style={dexBtn}>
               <span style={{ fontSize: 13, fontWeight: 800 }}>📒 돌발 상황 도감</span>
-              <span style={{ fontSize: 12, color: '#8E7357' }}>{builtInSeen(progress)} / {getSurpriseTotal()} ›</span>
+              <span style={{ fontSize: 12, color: '#6F7584' }}>{builtInSeen(progress)} / {getSurpriseTotal()} ›</span>
             </Link>
             <Link to="/app/my/dex?tab=badges" style={dexBtn}>
               <span style={{ fontSize: 13, fontWeight: 800 }}>🏅 배지</span>
-              <span style={{ fontSize: 12, color: '#8E7357' }}>{Object.keys(progress.badges).length} / {getBadges().length} ›</span>
+              <span style={{ fontSize: 12, color: '#6F7584' }}>{Object.keys(progress.badges).length} / {getBadges().length} ›</span>
             </Link>
           </div>
         </div>
@@ -130,17 +130,17 @@ export default function My() {
           return (
             <button key={t.id} type="button" onClick={() => setSp(t.id === 'records' ? {} : { tab: t.id }, { replace: true })}
               style={{ flex: '1 1 0', height: 44, border: 'none', background: 'none', fontSize: 15, fontWeight: on ? 800 : 500,
-                color: on ? INK : '#8E7357', borderBottom: `2.5px solid ${on ? INK : 'transparent'}`, marginBottom: -1 }}>{t.name}</button>
+                color: on ? INK : '#6F7584', borderBottom: `2.5px solid ${on ? INK : 'transparent'}`, marginBottom: -1 }}>{t.name}</button>
           );
         })}
       </div>
 
       <div className="scroll" style={{ flexGrow: 1, padding: '14px 20px 20px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         {err && <p style={{ margin: 0, color: '#7A2318', fontSize: 14 }}>{err}</p>}
-        {!list && !err && <p style={{ margin: 0, color: '#6B5A48', fontSize: 14 }}>불러오는 중…</p>}
+        {!list && !err && <p style={{ margin: 0, color: '#5E6573', fontSize: 14 }}>불러오는 중…</p>}
 
         {list && list.length === 0 && (
-          <div style={{ flexShrink: 0, padding: 20, borderRadius: 18, background: '#FFFFFF', fontSize: 14, lineHeight: 1.6, color: '#6B5A48' }}>
+          <div style={{ flexShrink: 0, padding: 20, borderRadius: 18, background: '#FFFFFF', fontSize: 14, lineHeight: 1.6, color: '#5E6573' }}>
             {tab === 'posts' ? <>아직 쓴 글이 없어요. <Link to="/app/community/write" style={{ fontWeight: 700, color: '#2F6BFF' }}>첫 글 쓰기</Link></>
               : <>{tab === 'notes' ? '아직 틀린 선택이 없어요.' : '아직 기록이 없어요.'} <Link to="/app/places" style={{ fontWeight: 700, color: '#2F6BFF' }}>장소 고르러 가기</Link></>}
           </div>
@@ -150,21 +150,21 @@ export default function My() {
           <div key={r.id ?? k} style={{ flexShrink: 0, padding: 16, borderRadius: 18, background: INK, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
               <div style={{ fontSize: 18, fontWeight: 800 }}>{r.placeName}</div>
-              <div style={{ fontSize: 12, color: '#CDBBA0' }}>{fmt(r.at)} · 오답 {(r.wrong || []).length}개</div>
+              <div style={{ fontSize: 12, color: '#AEB5C3' }}>{fmt(r.at)} · 오답 {(r.wrong || []).length}개</div>
             </div>
-            <div style={{ fontSize: 26, fontWeight: 800, color: '#F2B84B' }}>{r.score}<span style={{ fontSize: 13, color: '#CDBBA0' }}> / {r.maxScore}</span></div>
+            <div style={{ fontSize: 26, fontWeight: 800, color: '#F2B84B' }}>{r.score}<span style={{ fontSize: 13, color: '#AEB5C3' }}> / {r.maxScore}</span></div>
           </div>
         ))}
 
         {tab === 'notes' && wrongs && wrongs.map((w, k) => (
           <div key={w.id ?? k} style={{ flexShrink: 0, padding: 16, borderRadius: 18, background: '#FFFFFF', display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 700, color: '#8E7357' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 700, color: '#6F7584' }}>
               <span>{w.placeName} · {w.mission}</span><span>{fmt(w.at)}</span>
             </div>
-            <div style={{ fontSize: 13, color: '#6B5A48' }}><strong style={{ color: INK }}>{w.who}</strong> {w.line}</div>
+            <div style={{ fontSize: 13, color: '#5E6573' }}><strong style={{ color: INK }}>{w.who}</strong> {w.line}</div>
             <div style={{ padding: '10px 12px', borderRadius: 12, background: '#FBEAE7', color: '#7A2318', fontSize: 13, lineHeight: 1.6 }}><strong>내 선택</strong> {w.choice}</div>
             {w.best && <div style={{ padding: '10px 12px', borderRadius: 12, background: '#E4F3EB', color: '#134D31', fontSize: 13, lineHeight: 1.6 }}><strong>이렇게 해요</strong> {w.best}</div>}
-            <div style={{ fontSize: 13, lineHeight: 1.6, color: '#4A3B2F' }}>{w.feedback}</div>
+            <div style={{ fontSize: 13, lineHeight: 1.6, color: '#2C3445' }}>{w.feedback}</div>
           </div>
         ))}
 
@@ -173,7 +173,7 @@ export default function My() {
             style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 8, padding: 16, borderRadius: 18, background: '#FFFFFF', border: `1px solid ${LINE}`, color: INK }}>
             <PostChips p={p} />
             <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{p.title}</div>
-            <div style={{ fontSize: 12, color: '#8E7357' }}>{ago(p.createdAt)} · 도움돼요 {p.helpful} · 댓글 {p.comments}</div>
+            <div style={{ fontSize: 12, color: '#6F7584' }}>{ago(p.createdAt)} · 도움돼요 {p.helpful} · 댓글 {p.comments}</div>
           </Link>
         ))}
       </div>
@@ -186,7 +186,7 @@ export default function My() {
 const Stat = ({ n, label }) => (
   <div>
     <div style={{ fontSize: 18, fontWeight: 800 }}>{n}</div>
-    <div style={{ fontSize: 12, color: '#8E7357' }}>{label}</div>
+    <div style={{ fontSize: 12, color: '#6F7584' }}>{label}</div>
   </div>
 );
 const dexBtn = { padding: '10px 12px', borderRadius: 12, background: '#FBF7F0', border: `1px solid ${LINE}`, color: INK, display: 'flex', flexDirection: 'column', gap: 2 };

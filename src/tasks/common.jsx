@@ -26,25 +26,25 @@ export function TaskFrame({ cfg, msg, missCount, onQuit, children, footer }) {
     prev.current = missCount;
   }, [missCount]);
   return (
-    <div style={{ width: '100%', height: '100%', overflowY: 'auto', background: '#F7EFE0', color: '#2B2118', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ width: '100%', height: '100%', overflowY: 'auto', background: '#F3F2EC', color: '#1D2433', display: 'flex', flexDirection: 'column' }}>
       <div style={{ padding: '14px 18px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ padding: '4px 10px', borderRadius: 999, background: '#2B2118', color: '#F2B84B', fontSize: 12, fontWeight: 800 }}>직접 해보기</span>
-        <button type="button" onClick={onQuit} style={{ minHeight: 36, padding: '0 12px', border: '1px solid #D9C9AE', borderRadius: 10, background: '#FFFFFF', fontSize: 12, fontWeight: 700, color: '#6B5A48' }}>그만두기</button>
+        <span style={{ padding: '4px 10px', borderRadius: 999, background: '#1D2433', color: '#F2B84B', fontSize: 12, fontWeight: 800 }}>직접 해보기</span>
+        <button type="button" onClick={onQuit} style={{ minHeight: 36, padding: '0 12px', border: '1px solid #C4C7C0', borderRadius: 10, background: '#FFFFFF', fontSize: 12, fontWeight: 700, color: '#5E6573' }}>그만두기</button>
       </div>
       <div style={{ padding: '10px 18px 0' }}>
         <h2 style={{ margin: 0, fontSize: 19, fontWeight: 800, letterSpacing: '-0.02em' }}>{cfg.title}</h2>
-        {cfg.intro && <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.55, color: '#6B5A48' }}>{cfg.intro}</p>}
+        {cfg.intro && <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.55, color: '#5E6573' }}>{cfg.intro}</p>}
         {cfg.scenario && (
-          <div style={{ marginTop: 8, padding: '8px 12px', borderRadius: 12, background: '#FFFFFF', border: '1px dashed #C9B48E', fontSize: 12, lineHeight: 1.6 }}>
+          <div style={{ marginTop: 8, padding: '8px 12px', borderRadius: 12, background: '#FFFFFF', border: '1px dashed #B9BCC4', fontSize: 12, lineHeight: 1.6 }}>
             {cfg.scenario.map((s, k) => <div key={k}>· {s}</div>)}
           </div>
         )}
       </div>
       <div style={{ flex: '1 0 auto', padding: '10px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>{children}</div>
       <div style={{ padding: '0 18px', minHeight: 50 }}>
-        <div key={`m${missCount}`} className={missCount ? 'shake-x' : ''} style={{ padding: '9px 12px', borderRadius: 12, fontSize: 13, lineHeight: 1.5, fontWeight: 700, background: !msg ? '#EFE4CF' : msg.ok ? '#E4F3EB' : '#FBEAE7', color: !msg ? '#6B5A48' : msg.ok ? '#134D31' : '#7A2318' }}>
+        <div key={`m${missCount}`} className={missCount ? 'shake-x' : ''} style={{ padding: '9px 12px', borderRadius: 12, fontSize: 13, lineHeight: 1.5, fontWeight: 700, background: !msg ? '#EFE4CF' : msg.ok ? '#E4F3EB' : '#FBEAE7', color: !msg ? '#5E6573' : msg.ok ? '#134D31' : '#7A2318' }}>
           {msg ? msg.text : '차례대로 눌러서 직접 해보세요.'}
-          <span style={{ float: 'right', fontWeight: 800, color: missCount ? '#B23A2E' : '#8E7357' }}>실수 {missCount}</span>
+          <span style={{ float: 'right', fontWeight: 800, color: missCount ? '#B23A2E' : '#6F7584' }}>실수 {missCount}</span>
         </div>
       </div>
       <div style={{ padding: '10px 18px 18px', minHeight: 20 }}>{footer}</div>
@@ -52,4 +52,4 @@ export function TaskFrame({ cfg, msg, missCount, onQuit, children, footer }) {
   );
 }
 
-export const bigBtn = (bg = '#2B2118', fg = '#FFFFFF') => ({ width: '100%', minHeight: 50, border: 0, borderRadius: 14, background: bg, color: fg, fontSize: 15, fontWeight: 800 });
+export const bigBtn = (bg = '#1D2433', fg = '#FFFFFF') => ({ width: '100%', minHeight: 50, border: 0, borderRadius: 14, background: bg, color: fg, fontSize: 15, fontWeight: 800 });

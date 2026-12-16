@@ -1,5 +1,31 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { margin: 0; }
+
+/* ---------- 디자인 토큰 (2026-12-16 개편: "리허설 서류함") ----------
+   종이 위에 볼펜 먹색으로 쓰고, 노랑 형광펜으로 표시하고, 인주 빨강으로 도장을 찍어요. */
+:root {
+  --paper: #F3F2EC;      /* 바탕 종이 */
+  --sheet: #FFFFFF;      /* 서류 한 장 */
+  --ink: #1D2433;        /* 볼펜 먹색 (글자·진한 면) */
+  --ink-2: #2C3445;      /* 진한 면 위의 한 단계 밝은 면 */
+  --ink-3: #3A4356;      /* 진한 테두리 · 평면도 벽 */
+  --muted: #5E6573;      /* 보조 글자 */
+  --label: #6F7584;      /* 작은 라벨 */
+  --on-ink: #AEB5C3;     /* 진한 면 위 보조 글자 */
+  --rule: #DCDDD6;       /* 괘선 */
+  --rule-2: #C4C7C0;     /* 진한 괘선 · 점선 */
+  --marker: #F2B84B;     /* 형광펜 노랑 (마스코트) */
+  --marker-deep: #B9852B;
+  --seal: #C8372D;       /* 인주 빨강 */
+  --pen: #2F5BD3;        /* 파란 볼펜 ("나") */
+  --pass: #1E7A4F;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+::selection { background: rgba(242, 184, 75, 0.45); color: var(--ink); }
+:focus-visible { outline: 2.5px solid var(--pen); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
 body {
   font-family: 'Pretendard', system-ui, -apple-system, sans-serif;
   color: #1B1E23;
@@ -12,17 +38,19 @@ button, input, select, textarea { font-family: inherit; } button { cursor: point
 .mv { transition: all .4s ease-out; }
 
 /* ---------- 앱: 폭 390px 기준으로 확대/축소, 높이는 기기에 맞춤(--app-h, DeviceFrame) ---------- */
-.stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #1A140F; overflow: hidden; }
+.stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #10131A; overflow: hidden; }
 .device {
   position: relative; width: 390px; height: var(--app-h, 844px); overflow: hidden;
-  background: #F7EFE0; flex-shrink: 0; transform-origin: center center;
+  background: var(--paper); flex-shrink: 0; transform-origin: center center;
 }
-.device a, .device a:hover { color: #2B2118; }
-.stage.framed .device { border-radius: 44px; box-shadow: 0 0 0 10px #0E0B08, 0 30px 80px rgba(0,0,0,.5); }
+.device a, .device a:hover { color: var(--ink); }
+/* 한국어는 낱말 중간에서 줄을 바꾸지 않아요 (넘칠 때만 끊음) */
+.device { word-break: keep-all; overflow-wrap: break-word; }
+.stage.framed .device { border-radius: 44px; box-shadow: 0 0 0 10px #07090D, 0 30px 80px rgba(0,0,0,.5); }
 
 .screen {
   position: relative; width: 390px; height: var(--app-h, 844px); overflow: hidden;
-  color: #2B2118; background: #F7EFE0; display: flex; flex-direction: column;
+  color: var(--ink); background: var(--paper); display: flex; flex-direction: column;
 }
 .scroll { overflow: auto; scrollbar-width: none; }
 /* 스크롤 영역 안의 박스는 줄어들지 않고 내용만큼 커져요 (넘치면 스크롤) */
@@ -42,19 +70,31 @@ button, input, select, textarea { font-family: inherit; } button { cursor: point
 /* ---------- 앱 홈 · 장소 안내 ---------- */
 .card:hover { border-color: #1F4FD1 !important; }
 .mk { transition: left .4s ease-out, top .4s ease-out; }
-/* 앱 안에 들어간 웹 메인/안내: 폰 폭(390px)에 맞춘 크기 */
-.app-web .hero-title { font-size: 38px !important; }
+/* 앱 안에 들어간 웹 안내(장소 안내): 폰 폭(390px)에 맞춘 크기. 메인(.mn)은 아래 "메인" 블록에서 따로 정해요 */
 .app-web h1 { font-size: 30px !important; }
 .app-web h2 { font-size: 22px !important; }
-.app-web #places h2 { font-size: 27px !important; } /* 메인 "어디가 처음이세요?" 22px + 5px */
-.app-web header nav { gap: 16px !important; font-size: 14px !important; }
 .app-web section, .app-web main, .app-web footer { padding-left: 20px !important; padding-right: 20px !important; }
-.app-web #top { padding-top: 32px !important; }
-.app-web #places { padding-bottom: 48px !important; }
-.app-web #how > div { padding-top: 48px !important; padding-bottom: 48px !important; }
-@media (max-width: 640px) {
-  .hero-title { font-size: 36px !important; }
+
+/* ---------- 메인 (/app): 리허설 서류함 ---------- */
+.mn { background: var(--paper); color: var(--ink); }
+.app-web .mn h1 { font-size: 34px !important; }
+.app-web .mn h2 { font-size: 23px !important; }
+.plan-slot:empty { display: none; }
+.mn-cta { transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+.mn-cta:active { transform: scale(0.97); }
+.doc { position: relative; transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+.doc:active { transform: scale(0.98); }
+/* 카드가 overflow: hidden 이라 포커스 테두리를 안쪽 맨 위 층에 그려요 (밖에 그리면 잘리고, outline은 서류 그림에 가려짐) */
+.doc > a { position: relative; }
+.doc > a:focus-visible { outline: none; }
+.doc > a:focus-visible::after { content: ''; position: absolute; inset: 0; z-index: 2; border: 2.5px solid var(--pen); border-radius: 12px; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .doc:hover { transform: translateY(-2px); box-shadow: 0 1px 0 var(--rule), 0 14px 26px -14px rgba(29, 36, 51, 0.35); }
+  .mn-cta:hover { box-shadow: 0 10px 24px -10px rgba(185, 133, 43, 0.75); }
 }
+/* 첫 로드 때 한 번: 서류가 책상 위에 한 장씩 놓이듯 (리스트 하나에만) */
+@keyframes dealIn { from { opacity: 0; transform: translateY(10px) rotate(var(--tilt, -1.5deg)); } to { opacity: 1; transform: none; } }
+.deal { animation: dealIn 520ms var(--ease-out) backwards; }
 
 /* 커뮤니티 */
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
@@ -74,8 +114,8 @@ button, input, select, textarea { font-family: inherit; } button { cursor: point
 .device .scroll:not(.no-zoom) { zoom: var(--app-zoom, 1); }
 
 /* 상황극 돌발 상황 */
-@keyframes shake { 0%, 100% { transform: translate(0, 0); } 15% { transform: translate(-7px, 2px); } 30% { transform: translate(6px, -3px); } 45% { transform: translate(-5px, 3px); } 60% { transform: translate(4px, -2px); } 75% { transform: translate(-2px, 1px); } }
-.shake { animation: shake .3s ease-out; }
+@keyframes shake { 0%, 100% { transform: translate(0, 0); } 12% { transform: translate(-6px, 2px); } 26% { transform: translate(5px, -2px); } 42% { transform: translate(-4px, 2px); } 60% { transform: translate(3px, -1px); } 80% { transform: translate(-1px, 0); } }
+.shake { animation: shake 360ms var(--ease-out); }
 @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
 .pop { animation: pop .25s ease-out; transform-origin: bottom center; }
 @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
@@ -102,6 +142,50 @@ button, input, select, textarea { font-family: inherit; } button { cursor: point
 .edge-flash { position: absolute; inset: 0; z-index: 20; pointer-events: none; animation: edgeFlash .4s ease-out; }
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 .slide-up { animation: slideUp .4s ease-out; }
+/* ---------- 상황극 돌발 상황: "도장 쾅" 시퀀스 (2026-12-16) ----------
+   1) 지도가 어두워지고 가장자리에 인주색 경고가 두 번 번져요 (0~0.9초)
+   2) "돌발 상황" 도장이 찍혀요 (0.38초) + 잉크 번짐
+   3) 서류가 아래에서 밀려 올라오고 내용이 차례로 놓여요
+   4) 마지막 3초: 남은 시간 숫자가 초마다 맥박, 서류 테두리 빨갛게
+   5) 고르면 판정 도장이 찍혀요 */
+.map-dim { transition: filter 220ms var(--ease-out); }
+.map-dim.on { filter: saturate(0.55) brightness(0.78); }
+@keyframes alarmPulse { 0% { opacity: 0; } 18% { opacity: 1; } 45% { opacity: .25; } 62% { opacity: .9; } 100% { opacity: 0; } }
+.alarm { position: absolute; inset: 0; z-index: 20; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(200, 55, 45, 0) 52%, rgba(200, 55, 45, 0.55) 100%);
+  animation: alarmPulse 1000ms var(--ease-out) both; }
+@keyframes stampIn {
+  0% { opacity: 0; transform: rotate(var(--rot, -7deg)) scale(1.9); }
+  55% { opacity: 1; transform: rotate(var(--rot, -7deg)) scale(0.94); }
+  78% { transform: rotate(var(--rot, -7deg)) scale(1.03); }
+  100% { opacity: 1; transform: rotate(var(--rot, -7deg)) scale(1); }
+}
+@keyframes inkRing { 0% { opacity: .55; transform: scale(.92); } 100% { opacity: 0; transform: scale(1.4); } }
+.stamp { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 3px solid currentColor; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--stamp-bg, transparent), inset 0 0 0 4px currentColor;
+  font-weight: 900; letter-spacing: 0.02em; transform: rotate(var(--rot, -7deg)); }
+.stamp-in { animation: stampIn 380ms var(--ease-out) backwards; }
+.stamp-in::after { content: ''; position: absolute; inset: -4px; border: 3px solid currentColor; border-radius: 13px; opacity: 0;
+  animation: inkRing 520ms var(--ease-out) 200ms both; pointer-events: none; }
+@keyframes sheetIn { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheetOut { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes scrimIn { from { opacity: 0; } to { opacity: 1; } }
+.scrim-in { animation: scrimIn 260ms var(--ease-out) backwards; }
+.scrim-out { animation: scrimIn 200ms var(--ease-out) reverse both; }
+.sheet-in { animation: sheetIn 460ms var(--ease-drawer) backwards; }
+.sheet-out { animation: sheetOut 220ms var(--ease-out) both; }
+@keyframes riseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: riseIn 320ms var(--ease-out) backwards; }
+@keyframes tick { 0% { transform: scale(1.22); } 100% { transform: scale(1); } }
+.tick { display: inline-block; animation: tick 260ms var(--ease-out); }
+@keyframes urgentEdge { 0%, 100% { box-shadow: 0 -10px 30px -12px rgba(200, 55, 45, 0); } 50% { box-shadow: 0 -10px 34px -8px rgba(200, 55, 45, 0.65); } }
+.urgent-edge { animation: urgentEdge 1000ms ease-in-out infinite; }
+.press { transition: transform 140ms var(--ease-out), opacity 200ms var(--ease-out), filter 200ms var(--ease-out); }
+.press:active { transform: scale(0.97); }
+.dim-out { opacity: .38; filter: blur(1px); }
+@keyframes calmFloat { 0% { opacity: 0; transform: translateY(6px); } 25% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+.calm-float { animation: calmFloat 1100ms var(--ease-out) both; }
+
 /* 체크리스트: 체크 표시가 그려지듯 (0.2초) */
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .draw { stroke-dasharray: 22; stroke-dashoffset: 22; animation: draw .2s ease-out forwards; }
@@ -122,6 +206,12 @@ html.reduce-motion .pop, html.reduce-motion .pop-in, html.reduce-motion .slide-u
 html.reduce-motion .grade-in { animation: fadeIn .2s ease-out .7s both !important; }
 html.reduce-motion .float-up { animation: fadeInOut .6s ease-out forwards !important; transform: translate(-50%, -16px); }
 html.reduce-motion .glide, html.reduce-motion .mk, html.reduce-motion .mv, html.reduce-motion .pl-n, html.reduce-motion .pl-o { transition: opacity .2s ease-out !important; }
+/* 개편 모션: 움직임은 빼고 나타남(페이드)·색 변화만 남겨요 */
+html.reduce-motion .deal, html.reduce-motion .rise, html.reduce-motion .sheet-in, html.reduce-motion .stamp-in, html.reduce-motion .calm-float { animation: fadeIn .2s ease-out both !important; }
+html.reduce-motion .sheet-out { animation: fadeIn .15s ease-out reverse both !important; }
+html.reduce-motion .stamp-in::after, html.reduce-motion .tick, html.reduce-motion .urgent-edge { animation: none !important; }
+html.reduce-motion .alarm { animation: fadeInOut 1s ease-out both !important; }
+html.reduce-motion .doc, html.reduce-motion .press, html.reduce-motion .mn-cta { transition: none !important; transform: none !important; }
 /* 기기에서 "동작 줄이기"를 켠 경우 (앱 설정에서 "끄기"를 고르면 motion-ok 로 예외) */
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-ok) .walk, html:not(.motion-ok) .bang, html:not(.motion-ok) .bob, html:not(.motion-ok) .shake, html:not(.motion-ok) .shake-x { animation: none !important; }
@@ -129,4 +219,9 @@ html.reduce-motion .glide, html.reduce-motion .mk, html.reduce-motion .mv, html.
   html:not(.motion-ok) .grade-in { animation: fadeIn .2s ease-out .7s both !important; }
   html:not(.motion-ok) .float-up { animation: fadeInOut .6s ease-out forwards !important; transform: translate(-50%, -16px); }
   html:not(.motion-ok) .glide, html:not(.motion-ok) .mk, html:not(.motion-ok) .mv, html:not(.motion-ok) .pl-n, html:not(.motion-ok) .pl-o { transition: opacity .2s ease-out !important; }
+  html:not(.motion-ok) .deal, html:not(.motion-ok) .rise, html:not(.motion-ok) .sheet-in, html:not(.motion-ok) .stamp-in, html:not(.motion-ok) .calm-float { animation: fadeIn .2s ease-out both !important; }
+  html:not(.motion-ok) .sheet-out { animation: fadeIn .15s ease-out reverse both !important; }
+  html:not(.motion-ok) .stamp-in::after, html:not(.motion-ok) .tick, html:not(.motion-ok) .urgent-edge { animation: none !important; }
+  html:not(.motion-ok) .alarm { animation: fadeInOut 1s ease-out both !important; }
+  html:not(.motion-ok) .doc, html:not(.motion-ok) .press, html:not(.motion-ok) .mn-cta { transition: none !important; transform: none !important; }
 }
