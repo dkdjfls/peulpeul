@@ -93,7 +93,7 @@ export default function Main() {
           {HOW.map(([t, d], k) => (
             <li key={k} style={{ position: 'relative', display: 'flex', gap: 14, paddingBottom: k < HOW.length - 1 ? 24 : 0 }}>
               {k < HOW.length - 1 && <span aria-hidden="true" style={{ position: 'absolute', left: 15, top: 34, bottom: 2, borderLeft: '2px dotted var(--rule-2)' }} />}
-              <span className="num" style={{ flexShrink: 0, width: 32, height: 32, borderRadius: 16, background: k === 1 ? 'var(--marker)' : 'var(--paper)', border: k === 1 ? 'none' : '1px solid var(--rule-2)', color: 'var(--ink)', fontSize: 15, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{k + 1}</span>
+              <span className="num" style={{ flexShrink: 0, width: 32, height: 32, borderRadius: 16, background: 'var(--paper)', border: '1px solid var(--rule-2)', color: 'var(--ink)', fontSize: 15, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{k + 1}</span>
               <div style={{ minWidth: 0, paddingTop: 4 }}>
                 <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800, letterSpacing: '-0.015em' }}>{t}</h3>
                 <p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.65, color: 'var(--muted)' }}>{d}</p>

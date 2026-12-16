@@ -11,6 +11,7 @@ import { getStorySurprises } from '../api/community.js';
 import { finishRun, getProgress, recordSurprise, builtInSeen, getSurpriseTotal, syncProgress } from '../progress.js';
 import SurpriseCard from '../components/SurpriseCard.jsx';
 import { useAppHeight } from '../components/DeviceFrame.jsx';
+import { PLAN, gridBg, roomFill, fixLook, labelAbove, isObjectStop, roomLabelAtBottom } from '../components/planStyle.js';
 
 // 시안 "상황극 엔진": 조이스틱으로 이동해 순서대로 사람에게 말을 걸어요.
 // 문제(사람·대사·선택지·직접 해보기)는 서버 DB에서 받아와요. (src/api/records.js getQuestions)
@@ -79,7 +80,7 @@ const TOP_H = 64;    // 상단바
 const PANEL_H = 220; // 하단 조작부
 // 화면이 짧으면 지도(390x560) 전체 대신 일부만 보여주고, 카메라가 '나'(대화 중이면 그 사람)를 따라가요
 const R = 12;
-const LIGHT = ['#FFFFFF', '#C9B48E', '#F2B84B'];
+const HUD_H = 50;    // 지도 위 침착함 표시줄 높이: 지도 맨 위가 그 밑에 가리지 않게 카메라가 이만큼 더 올라가요
 
 const initial = (P) => ({
   px: P.start[0], py: P.start[1], kx: 0, ky: 0, dialog: null, gate: false, done: {}, results: {}, task: null, score: 0, toast: '', finished: false,
@@ -301,7 +302,8 @@ function Play({ place, P, T, stories, pool }) {
     const top = d.y > 200 ? d.y - 110 : d.y + 40; // 말풍선 위치 (아래 말풍선과 같은 계산)
     focusY = (Math.min(top, d.y - 18) + Math.max(top + 120, d.y + 40)) / 2;
   }
-  const camY = viewH >= MAP_H ? (MAP_H - viewH) / 2 : Math.max(0, Math.min(MAP_H - viewH, focusY - viewH / 2));
+  const hud = st.mode ? HUD_H : 0;
+  const camY = viewH >= MAP_H + hud ? (MAP_H + hud - viewH) / 2 - hud : Math.max(-hud, Math.min(MAP_H - viewH, focusY - viewH / 2));
   const btnY = { minHeight: 48, borderRadius: 12, border: 0, background: '#F2B84B', color: INK, fontSize: 15, fontWeight: 800 };
 
   return (
@@ -323,27 +325,55 @@ function Play({ place, P, T, stories, pool }) {
 
       {/* 맵 */}
       <div className={st.shake ? 'shake' : ''} style={{ position: 'relative', width: MAP_W, height: viewH, background: INK, overflow: 'hidden' }}>
-      <div className={'map-dim' + (st.alert || st.sp ? ' on' : '')} style={{ position: 'absolute', left: 0, top: 0, width: MAP_W, height: MAP_H, background: '#E9DCC4', transform: `translateY(${-camY}px)`, transition: isReducedMotion() ? 'filter 220ms ease-out' : 'transform .18s ease-out, filter 220ms var(--ease-out)' }}>
+      <div className={'map-dim' + (st.alert || st.sp ? ' on' : '')} style={{ position: 'absolute', left: 0, top: 0, width: MAP_W, height: MAP_H, background: PLAN.base, transform: `translateY(${-camY}px)`, transition: isReducedMotion() ? 'filter 220ms ease-out' : 'transform .18s ease-out, filter 220ms var(--ease-out)' }}>
         {P.rooms.map((r, k) => (
-          <div key={'r' + k} style={{ position: 'absolute', left: r[0], top: r[1], width: r[2], height: r[3], padding: '6px 8px', background: r[5], fontSize: 11, fontWeight: 700, color: '#5E6573' }}>{r[4]}</div>
+          <div key={'r' + k} style={{ position: 'absolute', left: r[0], top: r[1], width: r[2], height: r[3], padding: '7px 9px', display: 'flex', alignItems: roomLabelAtBottom(r, P.npcs, P.fixes) ? 'flex-end' : 'flex-start', boxSizing: 'border-box', background: `${gridBg()}, ${roomFill(r[5], r[4])}`, fontSize: 10.5, fontWeight: 800, letterSpacing: '0.01em', color: PLAN.label, whiteSpace: 'nowrap' }}>{r[4]}</div>
         ))}
         {P.walls.map((w, k) => (
-          <div key={'w' + k} style={{ position: 'absolute', left: w[0], top: w[1], width: w[2], height: w[3], background: INK3 }} />
+          <div key={'w' + k} style={{ position: 'absolute', left: w[0], top: w[1], width: w[2], height: w[3], background: PLAN.wall }} />
         ))}
-        {P.fixes.map((f, k) => (
-          <div key={'f' + k} style={{ position: 'absolute', left: f[0], top: f[1], width: f[2], height: f[3], borderRadius: 3, background: f[5], color: LIGHT.includes(f[5]) ? INK2 : '#FFFFFF', fontSize: 9, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', lineHeight: 1.2, overflow: 'hidden' }}>{f[4]}</div>
-        ))}
-        {P.npcs.map((n) => (
-          <button key={n.id} type="button" onClick={() => open(n.id)} aria-label={`${n.n}에게 말 걸기`}
-            style={{ position: 'absolute', left: n.x - 32, top: n.y - 18, width: 64, height: 56, padding: 0, border: 0, background: 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            {st.mode && !st.dialog && !st.done[n.id] && Math.hypot(n.x - st.px, n.y - st.py) <= 95 ? (
-              <span className="bang" aria-hidden="true" style={{ position: 'absolute', top: -24, left: '50%', width: 22, height: 22, borderRadius: 11, background: '#F2B84B', border: '2px solid #FFFFFF', boxShadow: '0 2px 6px rgba(0,0,0,0.3)', color: INK, fontSize: 13, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>!</span>
-            ) : null}
-            <span style={{ width: 30, height: 30, borderRadius: '50%', background: n.c, border: '3px solid #FFFFFF', boxShadow: '0 3px 6px rgba(0,0,0,0.25)' }} />
-            <span style={{ marginTop: 3, padding: '1px 6px', borderRadius: 8, background: 'rgba(29,36,51,0.86)', color: '#FFFFFF', fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap' }}>{n.n}</span>
-          </button>
-        ))}
-        <div className={(st.kx || st.ky) && !st.dialog ? 'walk' : ''} style={{ position: 'absolute', left: st.px - 14, top: st.py - 14, width: 28, height: 28, borderRadius: '50%', background: '#2F6BFF', border: '3px solid #FFFFFF', boxShadow: '0 4px 8px rgba(0,0,0,0.3)', color: '#FFFFFF', fontSize: 10, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>나</div>
+        {P.fixes.map((f, k) => {
+          const look = fixLook(f);
+          return (
+            <div key={'f' + k} style={{ position: 'absolute', left: f[0], top: f[1], width: f[2], height: f[3], boxSizing: 'border-box', ...look.box, color: look.text, fontSize: f[3] < 16 ? 8.5 : 9.5, fontWeight: 800, letterSpacing: '-0.01em', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', lineHeight: f[3] < 16 ? 1 : 1.15, overflow: 'hidden' }}>
+              {look.lane && <span aria-hidden="true" style={look.lane === 'h' ? { position: 'absolute', left: 6, right: 6, top: '50%', borderTop: '1.5px dashed rgba(255,255,255,0.75)' } : { position: 'absolute', top: 6, bottom: 6, left: '50%', borderLeft: '1.5px dashed rgba(255,255,255,0.75)' }} />}
+              {f[4]}
+            </div>
+          );
+        })}
+        {P.npcs.map((n) => {
+          const up = labelAbove(n, P.fixes);
+          const near = st.mode && !st.dialog && !st.done[n.id] && Math.hypot(n.x - st.px, n.y - st.py) <= 95;
+          return (
+            <button key={n.id} type="button" onClick={() => open(n.id)} aria-label={`${n.n}에게 말 걸기${st.done[n.id] ? ' (끝냄)' : ''}`}
+              style={{ position: 'absolute', left: n.x - 32, top: n.y - 18, width: 64, height: 56, padding: 0, border: 0, background: 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              {near ? (
+                <span className="bang" aria-hidden="true" style={{ position: 'absolute', top: up ? -42 : -24, left: '50%', width: 22, height: 22, borderRadius: 11, background: '#F2B84B', border: '2px solid #FFFFFF', boxShadow: '0 2px 6px rgba(16,19,26,0.3)', color: INK, fontSize: 13, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>!</span>
+              ) : null}
+              {/* 사람: 역할 색 동그라미 + 사람 모양 / 물건: 둥근 네모 + 과녁 (여기서 하기) */}
+              <span style={{ position: 'relative', width: 30, height: 30, borderRadius: isObjectStop(n) ? 9 : '50%', background: n.c, border: '2.5px solid #FFFFFF', boxShadow: '0 2px 5px rgba(16,19,26,0.3)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'visible' }}>
+                {isObjectStop(n) ? (
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style={{ alignSelf: 'center' }}>
+                    <circle cx="7" cy="7" r="5.6" fill="none" stroke="#FFFFFF" strokeWidth="1.6" />
+                    <circle cx="7" cy="7" r="2.2" fill="#FFFFFF" />
+                  </svg>
+                ) : (
+                  <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" style={{ marginBottom: 1 }}>
+                    <circle cx="8" cy="5.5" r="3.6" fill="#FFFFFF" fillOpacity="0.92" />
+                    <path d="M1.5 17.5c0-3.9 2.9-6.6 6.5-6.6s6.5 2.7 6.5 6.6" fill="#FFFFFF" fillOpacity="0.92" />
+                  </svg>
+                )}
+                {st.done[n.id] && (
+                  <span aria-hidden="true" style={{ position: 'absolute', right: -6, top: -6, width: 16, height: 16, borderRadius: 8, background: PLAN.pass, border: '2px solid #FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.2 4.2 3.2 6 6.8 2" fill="none" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </span>
+                )}
+              </span>
+              <span style={{ position: 'absolute', left: '50%', top: up ? -19 : 33, transform: 'translateX(-50%)', padding: '1px 6px', borderRadius: 6, background: st.done[n.id] ? 'rgba(29,36,51,0.6)' : 'rgba(29,36,51,0.88)', color: '#FFFFFF', fontSize: 10, fontWeight: 700, lineHeight: '15px', whiteSpace: 'nowrap' }}>{n.n}</span>
+            </button>
+          );
+        })}
+        <div className={(st.kx || st.ky) && !st.dialog ? 'walk' : ''} style={{ position: 'absolute', left: st.px - 14, top: st.py - 14, width: 28, height: 28, borderRadius: '50%', background: '#2F5BD3', border: '3px solid #FFFFFF', boxShadow: '0 0 0 1.5px rgba(29,36,51,0.35), 0 4px 8px rgba(16,19,26,0.3)', color: '#FFFFFF', fontSize: 10, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>나</div>
 
         {fx && (
           <div key={fx.key} className="float-up" aria-hidden="true" style={{ position: 'absolute', left: fx.x, top: fx.y - 46, zIndex: 5, padding: '3px 10px', borderRadius: 999, background: '#FFFFFF', color: '#1E7A4F', fontSize: 15, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 3px 8px rgba(0,0,0,0.2)', pointerEvents: 'none' }}>{fx.text}</div>
