@@ -4,6 +4,18 @@ import { saveResume } from '../resume.js';
 import PLANS from '../data/plans.json';
 import { LearnHeader, LearnFooter } from './LearnFuneral.jsx';
 import { ZoomIcon } from '../components/Icons.jsx';
+import { PLAN, gridBg, roomFill, fixLook, isDoor } from '../components/planStyle.js';
+
+// 평면도 색: 데이터(plans.json)의 색은 그대로 두고 상황극 평면도와 같은 규칙으로 다시 칠해요
+const plainText = (html = '') => String(html).replace(/<[^>]+>/g, ' ').trim();
+const planLook = (it) => {
+  const bg = it.style.background;
+  if (it.k === 'r') return { ...it.style, background: `${gridBg()}, ${roomFill(bg, plainText(it.html))}`, border: `2px solid ${PLAN.wall}`, color: PLAN.label };
+  const name = plainText(it.html);
+  const look = fixLook([it.style.left, it.style.top, it.style.width, it.style.height, name, bg, isDoor(name) ? 0 : 1]);
+  const narrow = it.style.width < 24 && it.style.height > it.style.width * 2; // 좁고 긴 칸(구급차 등)은 글자를 세로로
+  return { ...it.style, ...look.box, color: look.text, ...(narrow ? { writingMode: 'vertical-rl', letterSpacing: '0.05em' } : null) };
+};
 
 // 장례식장 외 장소의 "절차 배우기": 시안의 장소별 기본 평면도를 단계별로 짚어줍니다.
 export default function LearnPlan() {
@@ -27,10 +39,10 @@ export default function LearnPlan() {
   const scale = MAP_W / plan.map.w;
 
   const map = (
-    <div style={{ position: 'relative', width: plan.map.w, height: plan.map.h, borderRadius: 10, background: '#E9DCC4' }}>
+    <div style={{ position: 'relative', width: plan.map.w, height: plan.map.h, borderRadius: 10, background: PLAN.base, overflow: 'hidden' }}>
       {plan.items.map((it, k) => {
         if (it.k === 'r' || it.k === 'f') {
-          return <div key={k} className={'pl-' + it.k} style={it.style} dangerouslySetInnerHTML={{ __html: it.html }} />;
+          return <div key={k} className={'pl-' + it.k} style={planLook(it)} dangerouslySetInnerHTML={{ __html: it.html }} />;
         }
         const m = markerOf(it);
         const on = m.si === cur.si && m.no === cur.no;
@@ -57,7 +69,7 @@ export default function LearnPlan() {
       <div className="scroll" style={{ flexGrow: 1, margin: '16px 20px 0', padding: 20, borderRadius: 20, background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {plan.tag && <span style={{ padding: '4px 10px', borderRadius: 999, background: plan.tag.bg, color: plan.tag.color, fontSize: 12, fontWeight: 700 }}>{plan.tag.text}</span>}
-          <span style={{ padding: '4px 10px', borderRadius: 999, background: '#F3ECE0', color: cur.section.color === '#2F6BFF' || !cur.section.color ? '#2F6BFF' : cur.section.color, fontSize: 12, fontWeight: 700 }}>{cur.section.title}</span>
+          <span style={{ padding: '4px 10px', borderRadius: 999, background: '#EEF0F4', color: cur.section.color === '#2F6BFF' || !cur.section.color ? '#2F6BFF' : cur.section.color, fontSize: 12, fontWeight: 700 }}>{cur.section.title}</span>
         </div>
         <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ width: 30, height: 30, flexShrink: 0, borderRadius: '50%', background: cur.si === 1 ? '#E0702A' : '#2F6BFF', color: '#FFFFFF', fontSize: 14, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{cur.no}</span>

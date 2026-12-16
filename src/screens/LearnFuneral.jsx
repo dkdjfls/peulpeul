@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { saveResume } from '../resume.js';
 import { Link } from 'react-router-dom';
 import { BackIcon } from '../components/Icons.jsx';
+import { PLAN, gridBg, roomFill, fixLook } from '../components/planStyle.js';
 
 // 시안 "앱 2 · 절차 배우기" (장례식장)
 const S = [
@@ -16,7 +17,9 @@ const S = [
 ];
 
 const box = (l, t, w, h, extra) => ({ position: 'absolute', left: l, top: t, width: w, height: h, ...extra });
-const fix = { borderRadius: 4, color: '#FFFFFF', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' };
+const fix = { boxSizing: 'border-box', fontSize: 10, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' };
+const room = (color, name) => ({ boxSizing: 'border-box', borderRadius: 4, background: `${gridBg(14)}, ${roomFill(color, name)}`, border: `2px solid ${PLAN.wall}`, padding: 6, fontSize: 11, fontWeight: 800, color: PLAN.label });
+const thing = (l, t, w, h, name, color) => { const look = fixLook([l, t, w, h, name, color, 1]); return { ...fix, ...look.box, color: look.text }; };
 
 export default function LearnFuneral() {
   const [sp] = useSearchParams();
@@ -29,15 +32,16 @@ export default function LearnFuneral() {
     <div className="screen">
       <LearnHeader title="장례식장 · 절차 배우기" no={i + 1} total={S.length} />
 
-      <div style={{ position: 'relative', width: 350, height: 240, margin: '16px auto 0', borderRadius: 14, background: '#E9DCC4', flexShrink: 0 }}>
-        <div style={box(8, 8, 120, 120, { borderRadius: 6, background: '#EFE4CF', border: '2px solid #C9B48E', padding: 6, fontSize: 11, fontWeight: 700, color: '#5E6573' })}>접객실</div>
-        <div style={box(136, 8, 206, 120, { borderRadius: 6, background: '#E2E5EA', border: '2px solid #B9BFC9', padding: 6, fontSize: 11, fontWeight: 700, color: '#5E6673', display: 'flex', alignItems: 'flex-end' })}>빈소</div>
-        <div style={box(180, 16, 110, 22, { ...fix, background: '#2B2F36' })}>제단 · 영정</div>
-        <div style={box(306, 44, 28, 60, { ...fix, background: '#9AA2AE', textAlign: 'center', lineHeight: 1.3 })}>상주</div>
-        <div style={box(8, 136, 334, 36, { borderRadius: 6, border: '2px dashed #C9B48E', padding: '4px 6px', fontSize: 10, color: '#5E6573' })}>복도</div>
-        <div style={box(210, 142, 70, 24, { ...fix, background: '#6F7584' })}>접수대</div>
-        <div style={box(8, 180, 334, 52, { borderRadius: 6, background: '#DCCDB0', border: '2px solid #C9B48E', padding: 6, fontSize: 11, fontWeight: 700, color: '#5E6573' })}>로비 · 입구</div>
-        <div style={box(230, 194, 90, 24, { ...fix, background: '#6F7584' })}>안내 데스크</div>
+      <div style={{ position: 'relative', width: 350, height: 240, margin: '16px auto 0', borderRadius: 14, background: PLAN.base, overflow: 'hidden', flexShrink: 0 }}>
+        {/* 상황극 평면도와 같은 그림 규칙 (src/components/planStyle.js) */}
+        <div style={box(8, 8, 120, 120, room('#EFE4CF', '접객실'))}>접객실</div>
+        <div style={box(136, 8, 206, 120, { ...room('#E2E5EA', '빈소'), display: 'flex', alignItems: 'flex-end' })}>빈소</div>
+        <div style={box(180, 16, 110, 22, thing(180, 16, 110, 22, '제단 · 영정', '#2B2F36'))}>제단 · 영정</div>
+        <div style={box(306, 44, 28, 60, { ...thing(306, 44, 28, 60, '상주', '#9AA2AE'), textAlign: 'center', lineHeight: 1.3 })}>상주</div>
+        <div style={box(8, 136, 334, 36, { ...room('#E9DCC4', '복도'), padding: '4px 6px', fontSize: 10 })}>복도</div>
+        <div style={box(210, 142, 70, 24, thing(210, 142, 70, 24, '접수대', '#8E7357'))}>접수대</div>
+        <div style={box(8, 180, 334, 52, room('#DCCDB0', '로비 · 입구'))}>로비 · 입구</div>
+        <div style={box(230, 194, 90, 24, thing(230, 194, 90, 24, '안내 데스크', '#8E7357'))}>안내 데스크</div>
         <div className="mv" style={box(cur.h[0], cur.h[1], cur.h[2], cur.h[3], { border: '3px solid #2F6BFF', borderRadius: 8, background: 'rgba(47,107,255,0.12)' })} />
         <div className="mv" style={box(cur.m[0], cur.m[1], 20, 20, { borderRadius: '50%', background: '#2F6BFF', border: '3px solid #FFFFFF', boxShadow: '0 2px 6px rgba(0,0,0,0.3)' })} />
       </div>
