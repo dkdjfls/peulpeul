@@ -170,7 +170,7 @@ export async function getStorySurprises(place) {
     const list = await listPosts({ place, category: 'oops' });
     const top = list.filter((p) => p.helpful >= 10).sort((a, b) => b.helpful - a.helpful).slice(0, 3);
     const posts = await Promise.all(top.map((p) => getPost(p.id).catch(() => null)));
-    return posts.filter(Boolean).map(storyToSurprise).filter(Boolean);
+    return posts.filter(Boolean).map((p) => storyToSurprise(p, place)).filter(Boolean);
   } catch {
     return [];
   }

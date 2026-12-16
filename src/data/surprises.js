@@ -1,4 +1,4 @@
-// 상황극 돌발 상황 (한 판에 난이도별로 1~3개가 무작위로 나와요)
+// 상황극 돌발 상황 (한 판에 난이도별로 1~3개, 지금 단계에 맞는 것만 나와요: 아래 SURPRISE_STEPS)
 // 선택지는 정답이 하나가 아니에요: best(최선) / ok(괜찮음) / bad(아쉬움)
 // who: 말을 거는 사람, line: 그 사람의 말 또는 상황, hint: 연습 모드에서 보이는 힌트
 
@@ -294,6 +294,43 @@ export const SURPRISES = {
   ],
 };
 
+// 돌발 상황이 나올 수 있는 단계 (2026-12-16)
+// 값 = "다음에 할 단계"(아직 안 끝낸 첫 단계)의 사람 id. 그 단계로 가는 중에만 나와요.
+// 예: 운전면허 'l-stall'은 학과시험까지 끝내고 기능시험을 보러 갈 때만 나와요.
+// 목록에 없는 것(아는 사람 마주치기, 커뮤니티 사연 등)은 언제든 나올 수 있어요.
+// 서버 DB의 돌발 상황도 id가 같아서 이 표가 그대로 적용돼요 (DB는 바꾸지 않음).
+export const SURPRISE_STEPS = {
+  // 장례식장: 빈소 찾기 > 조객록·부의금 > 분향·절 > 상주와 인사 > 식사
+  'f-envelope': ['desk'], 'f-phone': ['altar'], 'f-cry': ['host'], 'f-drink': ['helper'],
+  // 공항: 체크인 > 보안검색 > 출국심사 > 면세 구역 > 탑승
+  'a-overweight': ['check'], 'a-water': ['sec'], 'a-recheck': ['sec'], 'a-passport': ['imm'], 'a-gate': ['duty', 'gate'],
+  // 응급실: 접수 > 중증도 분류 > 대기 > 진료 > 영상 검사 > 수납
+  'e-medicine': ['tri', 'doc'], 'e-worse': ['wait', 'doc'], 'e-protest': ['wait', 'doc'], 'e-water': ['wait', 'doc'], 'e-call': ['doc', 'rad'],
+  // 법원: 보안검색 > 법정 찾기 > 출석 확인 > 방청석 대기 > 증인 출석
+  'c-coffee': ['clerk', 'viewer'], 'c-delay': ['clerk', 'viewer'], 'c-other': ['clerk', 'viewer'], 'c-phone': ['viewer', 'judge'], 'c-memory': ['judge'],
+  // 투표소: 신분 확인 > 명부 서명 > 투표용지 > 기표 > 투표함
+  'v-id': ['id'], 'v-ask': ['roll', 'paper'], 'v-photo': ['booth'], 'v-mistake': ['box'], 'v-fold': ['box'],
+  // 운전면허시험장: 접수 > 적성검사 > 학과시험 > 기능시험 > 도로주행 > 발급
+  'l-freeze': ['exam'], 'l-stall': ['course'], 'l-rain': ['course', 'road'], 'l-ped': ['road'], 'l-siren': ['road'],
+};
+
+// 커뮤니티 사연은 단계가 정해져 있지 않아서, 제목·본문의 낱말로 단계를 짐작해요.
+// 여러 단계 낱말이 나오면 그 단계들 모두에서, 아무것도 안 맞으면 언제든 나와요.
+export const STORY_STEP_WORDS = {
+  funeral: { guide: /빈소.*찾|호실|안내 데스크/, desk: /조객록|부의|봉투|접수대/, altar: /분향|향|절|영정|헌화|국화/, host: /상주|유족|맞절/, helper: /식사|밥|음식|술|건배|육개장/ },
+  airport: { check: /체크인|수하물|캐리어|짐|무게|카운터|키오스크/, sec: /보안|검색|액체|X-?ray|엑스레이|노트북/, imm: /출국심사|여권|심사대/, duty: /면세|쇼핑/, gate: /탑승|게이트|탑승구|보딩/ },
+  er: { rec: /접수|신분증/, tri: /분류|중증도|간호사/, wait: /대기|기다/, doc: /의사|진료|진찰/, rad: /엑스레이|X-?ray|CT|촬영|검사/, pay: /수납|처방|계산|귀가/ },
+  court: { guard: /보안|검색/, info: /안내|법정.*찾|사건번호/, clerk: /출석|경위|사건 목록/, viewer: /방청|대기|휴대폰|조용/, judge: /재판장|판사|증언|증인|선서/ },
+  vote: { id: /신분증|본인 확인/, roll: /명부|서명/, paper: /투표용지|용지/, booth: /기표|도장|인증샷|사진/, box: /투표함|접/ },
+  license: { rec: /접수|교통안전교육|응시/, eye: /시력|적성|신체검사|안경/, exam: /학과|필기|문제|컴퓨터/, course: /기능|코스|시동|경사로|T자|주차/, road: /도로|주행|차선|깜빡이|방향지시등|신호|숄더|사각지대|보행자/, issue: /발급|면허증/ },
+};
+export function storySteps(place, text) {
+  const words = STORY_STEP_WORDS[place];
+  if (!words) return undefined;
+  const hit = Object.keys(words).filter((k) => words[k].test(text));
+  return hit.length ? hit : undefined;
+}
+
 export const GRADE = {
   best: { name: '최선', color: '#1E7A4F', bg: '#E4F3EB', calm: 15 },
   ok: { name: '괜찮음', color: '#9A5A12', bg: '#FAF0E1', calm: 5 },
@@ -310,7 +347,7 @@ export const MODES = {
 export const ALL_SURPRISE_COUNT = Object.values(SURPRISES).reduce((a, l) => a + l.length, 0);
 
 // 커뮤니티 "당황했던 순간" 인기 글(투표 포함) → 돌발 상황으로 바꿔요. 표를 많이 받은 순서로 최선/괜찮음/아쉬움.
-export function storyToSurprise(post) {
+export function storyToSurprise(post, place = post.place) {
   const poll = post.poll;
   if (!poll || !poll.options?.length || poll.total < 10) return null;
   const ranked = poll.options.map((t, i) => ({ t, n: poll.counts[i] })).sort((a, b) => b.n - a.n);
@@ -323,5 +360,6 @@ export function storyToSurprise(post) {
     line: body.length > 110 ? body.slice(0, 108) + '…' : body,
     hint: '먼저 겪어 본 사람들은 어떻게 했을까요?',
     options, story: { nickname: post.nickname, postId: post.id },
+    steps: storySteps(place, `${post.title} ${body}`),
   };
 }

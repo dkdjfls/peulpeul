@@ -5,7 +5,7 @@ import { BackIcon } from '../components/Icons.jsx';
 import TaskRunner from '../tasks/index.jsx';
 import { isReducedMotion, useSettings } from '../settings.js';
 import { sfx, speak, stopSpeaking } from '../sound.js';
-import { GRADE, MODES } from '../data/surprises.js';
+import { GRADE, MODES, SURPRISE_STEPS } from '../data/surprises.js';
 import { loadCatalog } from '../api/game.js';
 import { getStorySurprises } from '../api/community.js';
 import { finishRun, getProgress, recordSurprise, builtInSeen, getSurpriseTotal, syncProgress } from '../progress.js';
@@ -46,7 +46,26 @@ function planSurprises(pool, mode, stories) {
   const picked = [];
   if (stories.length && Math.random() < 0.5) picked.push(shuffle(stories)[0]);
   for (const s of [...fresh, ...old]) if (picked.length < count) picked.push(s);
-  return shuffle(picked).slice(0, count);
+  const queue = shuffle(picked).slice(0, count);
+  // 고른 것이 단계를 놓치면(이미 지나간 단계) 대신 쓸 후보: 아직 못 본 것 먼저
+  const rest = [...fresh, ...old].filter((s) => !queue.includes(s));
+  return { queue, rest };
+}
+
+// 지금 단계에 맞는 돌발 상황 하나 꺼내기 (없으면 null: 조금 더 걸은 뒤 다시 봐요)
+// cur = 아직 안 끝낸 첫 단계. 단계가 정해진 돌발 상황은 그 단계로 가는 중에만 나와요.
+function takeSurprise(pl, order, done) {
+  const cur = order.find((k) => !done[k]);
+  const steps = (sp) => SURPRISE_STEPS[sp.id] || sp.steps; // sp.steps: 커뮤니티 사연에서 짐작한 단계
+  const passed = (sp) => steps(sp) && steps(sp).every((k) => done[k]);
+  // 이미 지나간 단계의 것은 다른 후보로 바꿔요 (한 판의 개수는 그대로)
+  pl.queue = pl.queue.map((sp) => {
+    if (!passed(sp)) return sp;
+    const i = pl.rest.findIndex((r) => !passed(r));
+    return i < 0 ? null : pl.rest.splice(i, 1)[0];
+  }).filter(Boolean);
+  const i = pl.queue.findIndex((sp) => !steps(sp) || steps(sp).includes(cur));
+  return i < 0 ? null : pl.queue.splice(i, 1)[0];
 }
 // 합격 기준 (장소별 총점). 이 점수 미만이면 결과에 "불합격"
 const PASS_SCORE = { license: 40 };
@@ -127,7 +146,8 @@ function Play({ place, P, T, stories, pool }) {
         if (hit(nx, ny)) ny = s.py;
         const pl = plan.current;
         pl.walked += Math.hypot(nx - s.px, ny - s.py);
-        if (pl.queue.length && pl.walked >= pl.nextAt) triggerSurprise();
+        const next = pl.queue.length && pl.walked >= pl.nextAt ? takeSurprise(pl, order, s.done) : null;
+        if (next) triggerSurprise(next);
         else setSt((p) => ({ ...p, px: nx, py: ny }));
       }
       raf = requestAnimationFrame(step);
@@ -138,15 +158,15 @@ function Play({ place, P, T, stories, pool }) {
 
   // ---------- 난이도 · 돌발 상황 · 침착함 ----------
   const startMode = (mode) => {
-    plan.current = { queue: planSurprises(pool, mode, stories), walked: 0, nextAt: rand(220, 480) };
+    plan.current = { ...planSurprises(pool, mode, stories), walked: 0, nextAt: rand(140, 300) };
     setSt((p) => ({ ...p, mode, timeLeft: MODES[mode].total }));
   };
 
   // 걷는 중에 화면이 흔들리고 "돌발 상황!" 말풍선 → 잠시 뒤 상황 카드
-  const triggerSurprise = () => {
+  const triggerSurprise = (sp) => {
     const pl = plan.current;
-    const sp = pl.queue.shift();
-    pl.nextAt = pl.walked + rand(380, 760);
+    // 다음 돌발 상황까지 걸어야 하는 거리. 단계가 맞을 때만 나오니 예전(380~760)보다 짧게
+    pl.nextAt = pl.walked + rand(220, 420);
     joy.current = { x: 0, y: 0, on: false };
     sfx('alert');
     // 경고(지도 어둡게 + 가장자리 인주색 두 번) → 0.12초 뒤 도장 → 1초 뒤 서류(SurpriseCard)
