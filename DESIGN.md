@@ -183,7 +183,7 @@
 ## 8. API 계약
 
 ### 공통
-- 경로는 기존과 같이 `/api/...` (`api/handler.js`). 응답 JSON.
+- 경로는 기존과 같이 `/api/...` (`backend/api/handler.js`). 응답 JSON.
 - 로그인 판별: 기존 `identify()`의 `who.account`가 있으면 로그인. 저장 API는 **로그인만** (게스트 X-User-Id로는 저장 안 함).
 - 오류 형식: `{ "error": "사용자에게 보여줄 문장", "code": "..." }`
 
@@ -238,7 +238,7 @@ CREATE TABLE IF NOT EXISTS user_checks (
 - spot에는 장소 좌표(x,y)도 넣지 않아요 (내 위치가 아니지만 필요 없어서).
 
 ### 환경변수
-- 카카오 키: 기존 `KAKAO_CLIENT_ID`를 먼저 시도. 지도 검색에 안 되면 `KAKAO_LOCAL_KEY`를 새로 받아 `.env.example`과 wrangler secret에 추가.
+- 카카오 키: 기존 `KAKAO_CLIENT_ID`를 먼저 시도. 지도 검색에 안 되면 `KAKAO_LOCAL_KEY`를 새로 받아 루트 `.env`(README 참고)와 wrangler secret에 추가.
 
 ## 9. 3·4단계에서 확인할 것 (미확인 목록)
 1. ✅ 카카오맵 사용 설정 ON (사용자, 2026-12-15) 후 기존 로그인 키(KAKAO_CLIENT_ID)로 검색 200 확인 → 새 키 불필요

@@ -1,13 +1,13 @@
-// src/data의 문제 데이터와 커뮤니티 예시 글을 DB에 넣는 SQL(db/seed.sql)로 만들어요.
+// frontend/src/data의 문제 데이터와 커뮤니티 예시 글을 DB에 넣는 SQL(db/seed.sql)로 만들어요.
 // 사용: npm run db:seed:make  (문제를 고친 뒤 다시 실행하고 db:seed:local / db:seed:remote)
 // 문제는 덮어쓰고, 예시 글·댓글은 처음 한 번만 들어가요(사용자 글은 건드리지 않아요).
 import fs from 'node:fs';
-import { GAME_PLACES } from '../src/data/gamePlaces.js';
-import { TASKS } from '../src/data/tasks.js';
-import { SEED_POSTS } from '../src/data/community.js';
-import { SURPRISES } from '../src/data/surprises.js';
-import { BADGE_DEFS } from '../src/data/badges.js';
-import { NOTICES } from '../src/data/notices.js';
+import { GAME_PLACES } from '../../frontend/src/data/gamePlaces.js';
+import { TASKS } from '../../frontend/src/data/tasks.js';
+import { SEED_POSTS } from '../../frontend/src/data/community.js';
+import { SURPRISES } from '../../frontend/src/data/surprises.js';
+import { BADGE_DEFS } from '../../frontend/src/data/badges.js';
+import { NOTICES } from '../../frontend/src/data/notices.js';
 
 const q = (s) => (s == null ? 'NULL' : `'${String(s).replace(/'/g, "''")}'`);
 const ago = (h) => `strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-${Number(h) || 0} hours')`;
@@ -34,5 +34,5 @@ const notices = NOTICES.map((n) =>
   `INSERT INTO notices (id, title, body, pinned, created_at) VALUES (${n.id}, ${q(n.title)}, ${q(n.body)}, ${n.pinned ? 1 : 0}, ${q(n.date)})\n` +
   `  ON CONFLICT (id) DO UPDATE SET title = excluded.title, body = excluded.body, pinned = excluded.pinned, created_at = excluded.created_at;`);
 
-fs.writeFileSync('db/seed.sql', `-- 자동 생성 파일 (scripts/make-seed.mjs). 직접 고치지 마세요.\n${questions.join('\n')}\n${posts.join('\n')}\n${surprises.join('\n')}\n${badges.join('\n')}\n${notices.join('\n')}\n`);
-console.log(`db/seed.sql: 문제 ${questions.length}곳, 커뮤니티 글 ${SEED_POSTS.length}개, 돌발 상황 ${surprises.length}개, 배지 ${badges.length}개`);
+fs.writeFileSync('backend/db/seed.sql', `-- 자동 생성 파일 (backend/scripts/make-seed.mjs). 직접 고치지 마세요.\n${questions.join('\n')}\n${posts.join('\n')}\n${surprises.join('\n')}\n${badges.join('\n')}\n${notices.join('\n')}\n`);
+console.log(`backend/db/seed.sql: 문제 ${questions.length}곳, 커뮤니티 글 ${SEED_POSTS.length}개, 돌발 상황 ${surprises.length}개, 배지 ${badges.length}개`);

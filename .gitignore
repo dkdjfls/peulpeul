@@ -1,6 +1,8 @@
 node_modules
 /dist
-/.env
+# 환경변수(비밀값 포함) 파일은 올리지 않아요
+.env
+.env.*
 /dist-artifact
 /data
 .wrangler

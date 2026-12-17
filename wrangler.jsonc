@@ -1,7 +1,7 @@
 {
   // Cloudflare Pages 설정 (GitHub 레포 연결 → main 에 push 하면 자동 배포)
   //  - 화면: npm run build → dist/
-  //  - API: functions/api/[[path]].js → api/handler.js
+  //  - API: functions/api/[[path]].js → backend/api/handler.js
   //  - DB: D1 바인딩 "DB"
   //  - 로그인 키(KAKAO_*, GOOGLE_*)는 비밀값: npx wrangler pages secret put 이름 --project-name peulpeul
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -13,7 +13,7 @@
       "binding": "DB",
       "database_name": "cheotgeoleum-db",
       "database_id": "2f187242-f952-44ba-80d0-f97c0497d125",
-      "migrations_dir": "db/migrations"
+      "migrations_dir": "backend/db/migrations"
     }
   ]
 }

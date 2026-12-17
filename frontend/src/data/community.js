@@ -1,4 +1,4 @@
-// 커뮤니티 설정 + 처음에 보여줄 예시 글 (DB에 seed로 들어가요: scripts/make-seed.mjs)
+// 커뮤니티 설정 + 처음에 보여줄 예시 글 (DB에 seed로 들어가요: backend/scripts/make-seed.mjs)
 
 // 상단 장소 필터칩 (가로 스크롤 / 목록을 옆으로 밀면 다음 장소로)
 export const C_PLACES = [

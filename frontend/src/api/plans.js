@@ -1,4 +1,4 @@
-// 방문 준비: 내 주변 장소 · 방문 계획 · 준비물 체크 (api/plans.js, DESIGN.md 8절)
+// 방문 준비: 내 주변 장소 · 방문 계획 · 준비물 체크 (backend/api/plans.js, DESIGN.md 8절)
 // 저장은 로그인했을 때만 해요. 게스트는 화면 안에서만 쓰고 저장 요청을 보내지 않아요.
 import { useSyncExternalStore } from 'react';
 import { apiCall, hasApi } from './records.js';

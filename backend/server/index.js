@@ -1,15 +1,16 @@
 // 로컬/일반 Node 서버(Express): 빌드된 React 사이트(dist)와 API(/api)를 함께 제공해요.
-// DB는 data/cheotgeoleum.db (SQLite). Cloudflare 배포 때는 worker/index.js + D1을 써요.
-// 사용: npm run build:server && npm start   →  http://localhost:3000
+// DB는 data/cheotgeoleum.db (SQLite). Cloudflare 배포 때는 functions/api/[[path]].js + D1을 써요.
+// 사용: npm run build && npm start   →  http://localhost:3000
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleApi } from '../api/handler.js';
 import { openDb } from './sqlite.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const backend = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); // backend/
+const root = path.resolve(backend, '..'); // 프로젝트 루트
 const dist = path.join(root, 'dist');
-const db = openDb(process.env.DB_FILE || path.join(root, 'data', 'cheotgeoleum.db'), root);
+const db = openDb(process.env.DB_FILE || path.join(root, 'data', 'cheotgeoleum.db'), backend);
 const PORT = process.env.PORT || 3000;
 
 const app = express();

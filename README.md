@@ -5,8 +5,25 @@
 ```bash
 npm install
 npm run dev      # http://localhost:5173 (같은 와이파이 휴대폰은 터미널에 뜨는 Network 주소로 접속)
-npm run build    # dist/ 에 배포용 파일 생성
+npm run build    # dist/ 에 배포용 파일 생성 (서버 /api 사용)
 ```
+
+## 폴더 구성
+```
+frontend/          화면 (React + Vite)
+  index.html
+  vite.config.js   빌드 설정 (결과는 루트 dist/)
+  src/             화면 코드 · 데이터(src/data)
+  scripts/         inline-artifact.mjs (아티팩트 한 파일 만들기)
+backend/           서버
+  api/             API 코드 (handler.js가 입구)
+  server/          로컬 Express 서버 + SQLite
+  db/              schema.sql · migrations/ · seed.sql
+  scripts/         make-seed.mjs (frontend/src/data → db/seed.sql)
+functions/         Cloudflare Pages Functions 입구 (Pages가 루트의 functions/를 찾기 때문에 여기 있어요)
+wrangler.jsonc     Cloudflare 설정
+```
+모든 npm 명령은 프로젝트 루트에서 실행해요.
 
 ## 화면 (라우트)
 장소 id: `funeral` `airport` `er` `court` `vote` `license`
@@ -25,15 +42,15 @@ npm run build    # dist/ 에 배포용 파일 생성
 | `/app/my/settings` · `/app/my/dex` · `/app/my/faq` · `/app/my/inquiry` | 설정 · 도감과 배지 · 자주 묻는 질문 · 1:1 문의 |
 
 ## 사이트(백엔드) 연결
-- 연결 코드는 `src/api/records.js` 한 곳에 있습니다. 상황극을 끝내면 결과가 저장됩니다.
-- `.env.example`을 `.env`로 복사하고 `VITE_API_URL`을 넣으면 `POST/GET {VITE_API_URL}/records`로 서버에 보냅니다. 비워두면 브라우저 localStorage에 저장됩니다.
+- 연결 코드는 `frontend/src/api/records.js` 한 곳에 있습니다. 상황극을 끝내면 결과가 저장됩니다.
+- `npm run build`는 `VITE_API_URL=/api`로 빌드해서 `POST/GET /api/records`로 서버에 보냅니다. `npm run dev`·`npm run build:local`은 루트 `.env`에 `VITE_API_URL`이 없으면 브라우저 localStorage에 저장됩니다.
 - 개발 중 CORS 없이 붙이려면 `VITE_API_URL=/api`, `VITE_API_PROXY=http://localhost:8080`처럼 설정하세요.
 - 기존 웹사이트에 붙일 때는 `dist/`를 해당 서버의 정적 폴더에 올리고, 모든 경로를 `index.html`로 돌려주도록(SPA fallback) 설정하세요.
 
 ## 구조
-- `src/components/DeviceFrame.jsx` — 390×844 앱 화면을 기기 크기에 맞춰 확대/축소 (PC에선 폰 프레임)
-- `src/data/` — 장소 목록, 상황극 데이터, 평면도(`plans.json`, 시안에서 추출)
-- `src/screens/` — 화면별 컴포넌트
+- `frontend/src/components/DeviceFrame.jsx` — 390×844 앱 화면을 기기 크기에 맞춰 확대/축소 (PC에선 폰 프레임)
+- `frontend/src/data/` — 장소 목록, 상황극 데이터, 평면도(`plans.json`, 시안에서 추출)
+- `frontend/src/screens/` — 화면별 컴포넌트
 
 ## Claude 아티팩트로 공개하기
 ```bash
@@ -49,20 +66,20 @@ npm run build:artifact   # dist-artifact/artifact.html (JS·CSS를 한 파일에
 
 | 테이블 | 내용 |
 |---|---|
-| `questions` | 장소별 상황극 문제 (`src/data/gamePlaces.js`, `tasks.js`를 JSON으로) |
+| `questions` | 장소별 상황극 문제 (`frontend/src/data/gamePlaces.js`, `tasks.js`를 JSON으로) |
 | `records` | 상황극을 끝낼 때마다 쌓이는 점수 기록 |
 | `wrong_answers` | 기록별 오답 (오답 노트) |
-| `posts`, `comments` | 커뮤니티 글과 댓글 (예시 글: `src/data/community.js`) |
+| `posts`, `comments` | 커뮤니티 글과 댓글 (예시 글: `frontend/src/data/community.js`) |
 | `post_helpful`, `poll_votes`, `post_reports` | 도움돼요, 투표, 신고 |
-| `surprises`, `badges` | 상황극 돌발 상황과 배지 내용 (`src/data/surprises.js`, `src/data/badges.js` → seed) |
+| `surprises`, `badges` | 상황극 돌발 상황과 배지 내용 (`frontend/src/data/surprises.js`, `badges.js` → seed) |
 | `user_surprises`, `user_clears`, `user_badges` | 내 돌발 상황 도감, 장소·난이도별 최고 점수, 받은 배지 |
 | `user_resume` | 이어서 하기 (절차 배우기를 어디까지 봤는지, 사용자마다 가장 최근 하나) |
 | `user_plans` | 방문 계획 (장소별 내 상황, 방문 날짜, 내가 갈 곳). 로그인한 사용자만, 내 위치 좌표는 저장 안 함 |
 | `user_checks` | 준비물 체크 상태 (장소·상황마다). 로그인한 사용자만 |
 | `inquiries` | 1:1 문의와 장소 안내의 정보 수정 요청 (`kind`: inquiry / correction). 답변은 `status`=answered, `answer`에 적으면 앱 "내 문의"에 보여요 |
 
-API 코드는 `api/handler.js` 하나예요. Cloudflare Pages Functions(`functions/api/[[path]].js`, D1)와 로컬 Express(`server/index.js`, SQLite)가 같이 써요.
-`GET /api/questions/:place`, `GET·POST /api/records`, `GET /api/wrong`, 커뮤니티 `GET·POST /api/posts`, `GET /api/posts/:id`, `POST /api/posts/:id/(helpful|vote|comments|report)`, `POST /api/comments/:id/adopt` (api/community.js), 문의 `GET·POST /api/inquiries`, 돌발 상황·배지 `GET /api/surprises`, `GET /api/badges`, `GET /api/progress`, `POST /api/progress/(surprise|run|badges)`, `GET·POST /api/progress/resume` (api/game.js)
+API 코드는 `backend/api/handler.js` 하나예요. Cloudflare Pages Functions(`functions/api/[[path]].js`, D1)와 로컬 Express(`backend/server/index.js`, SQLite)가 같이 써요.
+`GET /api/questions/:place`, `GET·POST /api/records`, `GET /api/wrong`, 커뮤니티 `GET·POST /api/posts`, `GET /api/posts/:id`, `POST /api/posts/:id/(helpful|vote|comments|report)`, `POST /api/comments/:id/adopt` (backend/api/community.js), 문의 `GET·POST /api/inquiries`, 돌발 상황·배지 `GET /api/surprises`, `GET /api/badges`, `GET /api/progress`, `POST /api/progress/(surprise|run|badges)`, `GET·POST /api/progress/resume` (backend/api/game.js)
 
 ### 처음 한 번 배포하기
 ```bash
@@ -75,18 +92,18 @@ git push                                # GitHub 연결된 Pages가 자동 빌�
 
 ### 그다음부터
 - 화면을 고쳤을 때: `npm run deploy`
-- 문제(`src/data/*.js`)를 고쳤을 때: `npm run db:seed:remote`
-- DB 구조를 바꿀 때: `db/migrations/0002_….sql`을 추가하고 `npm run db:migrate:remote`
+- 문제(`frontend/src/data/*.js`)를 고쳤을 때: `npm run db:seed:remote`
+- DB 구조를 바꿀 때: `backend/db/migrations/`에 다음 번호 `.sql`을 추가하고 `npm run db:migrate:remote`
 
 ### 로컬에서 확인
 - Cloudflare와 똑같이: `npm run db:migrate:local && npm run db:seed:local && npm run cf:dev` → http://localhost:8787
-- Express로: `npm run build:server && npm start` → http://localhost:3000 (DB: `data/cheotgeoleum.db`)
+- Express로: `npm run build && npm start` → http://localhost:3000 (DB: `data/cheotgeoleum.db`)
 
 ## 로그인 (선택 · 카카오 / 구글)
 - 기본은 로그인 없이 써요. **커뮤니티 글쓰기·댓글**을 할 때, 또는 마이의 "로그인하고 기록 지키기"를 누를 때만 로그인 창이 떠요.
 - 이메일·전화번호·비밀번호는 받지 않아요. 로그인 후 **닉네임만** 정해요 (한글·영문·숫자·_ 2~12자, 중복 불가).
 - 로그인하면 그 기기에서 게스트로 쌓은 기록·오답·도감·배지·글이 계정으로 옮겨지고, 다른 기기에서도 이어 볼 수 있어요.
-- 코드: 서버 `api/auth.js`, 화면 `src/api/auth.js` · `src/components/AuthSheets.jsx`. DB: `users`, `sessions`(쿠키 값의 해시만 저장), `oauth_states`.
+- 코드: 서버 `backend/api/auth.js`, 화면 `frontend/src/api/auth.js` · `frontend/src/components/AuthSheets.jsx`. DB: `users`, `sessions`(쿠키 값의 해시만 저장), `oauth_states`.
 
 ### 키 발급
 | | 어디서 | Redirect URI 등록 |
@@ -96,12 +113,20 @@ git push                                # GitHub 연결된 Pages가 자동 빌�
 
 `<주소>`는 로컬이면 `http://localhost:3000`, 배포하면 `https://peulpeul.pages.dev`.
 
-- Express: `.env`에 `KAKAO_CLIENT_ID`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (예시: `.env.example`) → `npm start`
+- Express: 프로젝트 루트에 `.env` 파일을 만들고 (GitHub에는 올라가지 않아요) 아래처럼 적은 뒤 `npm start`
+  ```
+  KAKAO_CLIENT_ID=카카오 REST API 키          # 같은 키로 "내 주변 장소 찾기"도 해요 (카카오맵 사용 설정 ON 필요)
+  KAKAO_CLIENT_SECRET=                         # 카카오 보안 > Client Secret 을 "사용함"으로 했다면
+  # KAKAO_LOCAL_KEY=                           # (선택) 주변 찾기에 다른 REST API 키를 쓸 때
+  GOOGLE_CLIENT_ID=
+  GOOGLE_CLIENT_SECRET=
+  # PUBLIC_URL=https://peulpeul.pages.dev      # 리다이렉트 URI용 배포 주소. 비우면 요청 주소
+  # VITE_API_PROXY=http://localhost:3000       # npm run dev 에서 /api 를 넘길 서버
+  ```
 - Cloudflare Pages: `npx wrangler pages secret put KAKAO_CLIENT_ID --project-name peulpeul` 처럼 넣고 다시 배포 (+ `npm run db:migrate:remote`)
-- 키 없이 로컬에서 흐름만 시험하려면 `.env`에 `AUTH_DEV_LOGIN=1` → 로그인 창에 "개발용 테스트 로그인"이 보여요. **배포할 땐 넣지 마세요.**
 
 ## 관리자
 - 설정 › 🛠 관리자 (관리자 계정에만 보여요): 1:1 문의·정보 수정 요청 답변, 공지 쓰기·고치기·지우기, 신고 글 숨기기·복구·삭제
-- 서버(`api/admin.js`)가 요청마다 관리자인지 확인해요. 앱에서 관리자를 신청하는 기능은 없어요.
+- 서버(`backend/api/admin.js`)가 요청마다 관리자인지 확인해요. 앱에서 관리자를 신청하는 기능은 없어요.
 - 관리자 지정: 그 계정으로 한 번 로그인한 뒤
   `npx wrangler d1 execute cheotgeoleum-db --remote --command "UPDATE users SET is_admin = 1 WHERE nickname = '닉네임'"`

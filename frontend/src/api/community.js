@@ -1,4 +1,4 @@
-// 커뮤니티 연결 지점: VITE_API_URL이 있으면 서버 DB(api/community.js), 없으면 브라우저 localStorage에 저장해요.
+// 커뮤니티 연결 지점: VITE_API_URL이 있으면 서버 DB(backend/api/community.js), 없으면 브라우저 localStorage에 저장해요.
 import { SEED_POSTS, placeOf } from '../data/community.js';
 import { storyToSurprise } from '../data/surprises.js';
 import { apiCall, getRecords, hasApi } from './records.js';

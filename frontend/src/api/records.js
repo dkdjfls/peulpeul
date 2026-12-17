@@ -1,8 +1,8 @@
 // 사이트(백엔드)와 연결하는 지점입니다.
 // VITE_API_URL이 있으면 서버 DB(Cloudflare D1 / 로컬 SQLite)를 쓰고, 없으면 브라우저 localStorage에 저장해요.
-//   npm run build:server → .env.server 의 VITE_API_URL=/api 로 빌드
+//   npm run build → frontend/vite.config.js 가 VITE_API_URL=/api 로 빌드
 //
-// 서버 API (api/handler.js)
+// 서버 API (backend/api/handler.js)
 //   GET  /questions/:place   상황극 문제 { game, tasks }
 //   POST /records            { place, placeName, score, maxScore, wrong: [...] }
 //   GET  /records            내 기록 (wrong 포함)
