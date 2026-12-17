@@ -1,7 +1,7 @@
 // 로그인 (선택 기능): 카카오 · 구글 계정 연동만 있어요. 이메일·전화번호·비밀번호는 받지 않아요.
 // 로그인하면 닉네임만 정해요. 로그인 전(익명 ID)에 쌓인 기록·오답·도감·배지는 계정으로 옮겨져요.
 //
-//   GET  /api/auth/providers                    쓸 수 있는 로그인 { kakao, google, dev }
+//   GET  /api/auth/providers                    쓸 수 있는 로그인 { kakao, google }
 //   GET  /api/auth/:provider/start?return=&guest=   로그인 페이지로 이동
 //   GET  /api/auth/:provider/callback           로그인 후 돌아오는 곳 (세션 쿠키 발급)
 //   GET  /api/auth/me                           { user: { id, nickname, provider } | null }
@@ -14,7 +14,6 @@
 //   KAKAO_CLIENT_SECRET  (선택) 카카오 Client Secret을 켰다면
 //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 //   PUBLIC_URL           (선택) 배포 주소. 없으면 요청 주소를 써요
-//   AUTH_DEV_LOGIN=1     (로컬 테스트용) 키 없이 쓰는 개발용 로그인
 
 const COOKIE = 'pp_session';
 const SESSION_DAYS = 60;
@@ -73,10 +72,6 @@ export const PROVIDERS = {
       if (!payload.sub || payload.aud !== env.GOOGLE_CLIENT_ID) throw new Error('구글 사용자 정보 실패');
       return String(payload.sub);
     },
-  },
-  dev: {
-    name: '개발용',
-    enabled: (env) => env.AUTH_DEV_LOGIN === '1',
   },
 };
 
@@ -177,10 +172,6 @@ export async function handleAuth(req, db, env, parts, json) {
   if (step === 'start') {
     const returnTo = safeReturn(url.searchParams.get('return'));
     const guest = url.searchParams.get('guest') || '';
-    if (action === 'dev') {
-      // 로컬 테스트용: 이 브라우저 익명 ID마다 테스트 계정 하나
-      return login(req, db, env, 'dev', `dev-${guest || 'tester'}`, guest, returnTo);
-    }
     const state = randomToken();
     await db.batch([
       db.prepare('DELETE FROM oauth_states WHERE created_at < ?').bind(new Date(Date.now() - 15 * 60e3).toISOString()),
