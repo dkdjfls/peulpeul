@@ -5,7 +5,7 @@
 //   POST /api/posts/:id/helpful                  도움돼요 (누를 때마다 켜기/끄기)
 //   POST /api/posts/:id/vote      { option }     "어떻게 해야 했을까?" 투표
 //   POST /api/posts/:id/comments  { nickname, body }
-//   POST /api/posts/:id/report                   신고 (5번 넘으면 목록에서 숨김)
+//   POST /api/posts/:id/report                   신고 (로그인 필요 · 5번이면 목록에서 숨김)
 //   POST /api/comments/:id/adopt                 질문 글쓴이가 댓글 채택
 
 const PLACES = ['funeral', 'airport', 'er', 'court', 'vote', 'license'];
@@ -121,6 +121,9 @@ export async function handleCommunity(req, db, parts, user, json, account = null
     }
 
     if (req.method === 'POST' && action === 'report') {
+      // 익명 ID는 마음대로 바꿀 수 있어서, 한 사람이 여러 번 신고해 글을 숨기지 못하게 계정만 받아요
+      if (!account) return json({ error: '신고하려면 로그인이 필요해요.', login: true }, 401);
+      if (!account.nickname) return json({ error: '닉네임을 먼저 정해 주세요.', nickname: true }, 403);
       await db.prepare('INSERT OR IGNORE INTO post_reports (post_id, user_id) VALUES (?, ?)').bind(id, user).run();
       await db.prepare('UPDATE posts SET reports = (SELECT COUNT(*) FROM post_reports WHERE post_id = ?1) WHERE id = ?1').bind(id).run();
       return json({ reported: true });

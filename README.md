@@ -100,7 +100,7 @@ git push                                # GitHub 연결된 Pages가 자동 빌�
 - Express로: `npm run build && npm start` → http://localhost:3000 (DB: `data/cheotgeoleum.db`)
 
 ## 로그인 (선택 · 카카오 / 구글)
-- 기본은 로그인 없이 써요. **커뮤니티 글쓰기·댓글**을 할 때, 또는 마이의 "로그인하고 기록 지키기"를 누를 때만 로그인 창이 떠요.
+- 기본은 로그인 없이 써요. **커뮤니티 글쓰기·댓글·신고**를 할 때, 또는 마이의 "로그인하고 기록 지키기"를 누를 때만 로그인 창이 떠요.
 - 이메일·전화번호·비밀번호는 받지 않아요. 로그인 후 **닉네임만** 정해요 (한글·영문·숫자·_ 2~12자, 중복 불가).
 - 로그인하면 그 기기에서 게스트로 쌓은 기록·오답·도감·배지·글이 계정으로 옮겨지고, 다른 기기에서도 이어 볼 수 있어요.
 - 코드: 서버 `backend/api/auth.js`, 화면 `frontend/src/api/auth.js` · `frontend/src/components/AuthSheets.jsx`. DB: `users`, `sessions`(쿠키 값의 해시만 저장), `oauth_states`.

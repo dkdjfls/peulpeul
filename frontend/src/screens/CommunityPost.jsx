@@ -45,6 +45,7 @@ export default function CommunityPost() {
   const helpful = () => run(async () => { const r = await toggleHelpful(p.id); setP((x) => ({ ...x, ...r })); });
   const report = () => {
     if (p.reported) return say('이미 신고한 글이에요.');
+    if (!requireLogin('글을 신고하려면')) return;
     // 실수로 누르지 않게 한 번 더 눌러야 신고돼요 (아티팩트에선 confirm 창이 막혀 있어요)
     if (!armed.current) {
       armed.current = true;
