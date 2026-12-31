@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 const W = 390;
 const H = 844;
+const SHORT = 740; // 주소창이 보이는 휴대폰 브라우저처럼 낮은 화면. v2.css의 .short 가 간격과 그림을 줄여요
 
 // 앱 화면 높이 (휴대폰에선 기기 화면 비율에 따라 달라져요)
 const AppHeight = createContext(H);
@@ -20,7 +21,7 @@ export default function DeviceFrame({ children }) {
 
   return (
     <div className={'stage' + (view.framed ? ' framed' : '')}>
-      <div className="device" style={{ transform: `scale(${view.scale})`, '--app-h': `${view.h}px` }}>
+      <div className={`device${view.h < SHORT ? ' short' : ''}`} style={{ transform: `scale(${view.scale})`, '--app-h': `${view.h}px` }}>
         <AppHeight.Provider value={view.h}>{children}</AppHeight.Provider>
       </div>
     </div>

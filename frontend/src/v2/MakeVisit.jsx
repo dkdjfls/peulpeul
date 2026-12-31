@@ -21,7 +21,7 @@ export default function MakeVisit({ title = '어디 가는지 알려 주세요',
   return (
     <>
       <div className="scroll v-body" style={{ alignItems: 'stretch' }}>
-        <img key={place || 'm'} className="float pop-up" src={place ? placeOf(place).img : mascot} alt="" style={{ width: 150, height: 150, objectFit: 'contain', margin: '20px auto 22px' }} />
+        <img key={place || 'm'} className="float pop-up m-img" src={place ? placeOf(place).img : mascot} alt="" />
         <h1 style={{ textAlign: 'center', fontSize: 20, marginBottom: 20 }}>{ready ? '이렇게 갈까요?' : title}</h1>
         <div className="card2 rows">
           <Row k="어디" v={place && placeOf(place).name} onClick={() => setOpen('place')} />

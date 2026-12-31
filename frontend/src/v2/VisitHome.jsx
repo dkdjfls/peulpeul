@@ -34,14 +34,14 @@ export function LostSheet({ v, chosen = [], onClose, onDone }) {
 
 export const Call119 = ({ flush }) => <a className="note" href="tel:119" style={{ marginBottom: flush ? 0 : 14 }}>위급하면 지금 119에 전화하세요 <Icon n="phone" size={18} /></a>;
 
-function Head({ v, title, onInfo, img = 84 }) {
+function Head({ v, title, onInfo, img = true }) {
   return (
-    <button type="button" onClick={onInfo} aria-label={`${dateText(v.date)}, ${title}. 방문 정보 열기`} style={{ display: 'flex', alignItems: 'center', width: '100%', minHeight: 100, padding: '4px 0 12px' }}>
+    <button type="button" onClick={onInfo} aria-label={`${dateText(v.date)}, ${title}. 방문 정보 열기`} className="h-head">
       <span style={{ flex: 1 }}>
         <span className="sub" style={{ display: 'flex', alignItems: 'center', gap: 2 }}>{v.spot?.name ? `${dateText(v.date)}, ${v.spot.name}` : dateText(v.date)}<Icon n="next" size={15} /></span>
         <span style={{ display: 'block', marginTop: 4, fontSize: 21, fontWeight: 700, letterSpacing: '-.02em', lineHeight: 1.4 }}>{title}</span>
       </span>
-      {img > 0 && <img className="float" src={placeOf(v.place).img} alt="" style={{ width: img, height: img, objectFit: 'contain' }} />}
+      {img && <img className="float" src={placeOf(v.place).img} alt="" />}
     </button>
   );
 }
@@ -66,11 +66,11 @@ function Before({ v, onInfo }) {
     <>
       <Head v={v} onInfo={onInfo} title={v.date ? `${whenText(v.date)} ${place}에 가요` : `${place}에 가요`} />
       {v.place === 'er' && <Call119 />}
-      <div className="card2" style={{ padding: 18 }}>
-        <b style={{ fontSize: 17 }}>{next[0]}</b><p className="sub" style={{ margin: '4px 0 16px' }}>{next[1]}</p>
+      <div className="card2 act">
+        <b>{next[0]}</b><p className="sub">{next[1]}</p>
         <button type="button" className="cta" onClick={() => open(next[3])}>{next[2]}</button>
       </div>
-      <div className="card2 track" style={{ marginTop: 14 }}>
+      <div className="card2 track">
         {rows.map(([n, name, sub, on, to]) => (
           <button key={to} type="button" onClick={() => open(to)}><span className={`dot ${on ? 'on' : ''}`}><Icon n={on ? 'check' : n} size={18} /></span><span style={{ flex: 1 }}><b>{name}</b><small>{sub}</small></span><Icon n="next" size={18} /></button>
         ))}
@@ -85,11 +85,11 @@ function Today({ v, onInfo }) {
   const p = placeOf(v.place);
   return (
     <>
-      <Head v={v} onInfo={onInfo} title="오늘이에요, 같이 가요" img={0} />
+      <Head v={v} onInfo={onInfo} title="오늘이에요, 같이 가요" img={false} />
       {v.place === 'er' && <Call119 />}
-      <img className="float pop-up" src={p.img} alt="" style={{ width: 210, height: 210, objectFit: 'contain', margin: '16px auto 30px' }} />
-      <div className="card2" style={{ padding: 18 }}>
-        <b style={{ fontSize: 17 }}>{p.name} {stepCount(v)}단계</b><p className="sub" style={{ margin: '4px 0 16px' }}>한 단계씩, 할 말까지 보여 드려요</p>
+      <img className="float pop-up t-img" src={p.img} alt="" />
+      <div className="card2 act">
+        <b>{p.name} {stepCount(v)}단계</b><p className="sub">한 단계씩, 할 말까지 보여 드려요</p>
         <button type="button" className="cta" onClick={() => nav(`/app/visit/${v.id}/go`)}>{v.go.step > 1 ? `${v.go.step}단계부터 이어 가기` : '따라가기 시작'}</button>
       </div>
       {packOf(v).left.length > 0 && <button type="button" className="link" style={{ marginTop: 8 }} onClick={() => nav(`/app/visit/${v.id}/pack`)}>아직 {packOf(v).left.length}가지를 안 챙겼어요</button>}
