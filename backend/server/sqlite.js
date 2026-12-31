@@ -11,7 +11,6 @@ export function openDb(file, root) {
   // 나중에 추가된 열 (이미 있으면 건너뛰어요) — backend/db/migrations/0008_admin.sql
   for (const sql of [
     'ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0',
-    'ALTER TABLE posts ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0',
   ]) {
     try { raw.exec(sql); } catch { /* duplicate column */ }
   }

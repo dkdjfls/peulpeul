@@ -1,12 +1,10 @@
-// 로그인 (선택 기능): 카카오 · 구글 계정 연동만 있어요. 이메일·전화번호·비밀번호는 받지 않아요.
-// 로그인하면 닉네임만 정해요. 로그인 전(익명 ID)에 쌓인 기록·오답·도감·배지는 계정으로 옮겨져요.
+// 관리자 로그인: 카카오 · 구글 계정 연동. 일반 사용자는 로그인하지 않아요 (PRD.md N14·N15).
+// 이미 있는 계정이고 users.is_admin = 1 일 때만 로그인돼요. 아니면 계정도 세션도 만들지 않아요.
 //
-//   GET  /api/auth/providers                    쓸 수 있는 로그인 { kakao, google }
-//   GET  /api/auth/:provider/start?return=&guest=   로그인 페이지로 이동
-//   GET  /api/auth/:provider/callback           로그인 후 돌아오는 곳 (세션 쿠키 발급)
-//   GET  /api/auth/me                           { user: { id, nickname, provider } | null }
-//   POST /api/auth/nickname   { nickname }      닉네임 정하기 / 바꾸기 (다른 사람과 같은 닉네임은 안 돼요)
-//   GET  /api/auth/nickname-check?nickname=     쓸 수 있는 닉네임인지 { ok, reason }
+//   GET  /api/auth/providers            쓸 수 있는 로그인 { kakao, google }
+//   GET  /api/auth/:provider/start?return=   로그인 페이지로 이동
+//   GET  /api/auth/:provider/callback   로그인 후 돌아오는 곳 (세션 쿠키 발급)
+//   GET  /api/auth/me                   { user: { id, nickname, provider, isAdmin } | null }  관리자가 아니면 null
 //   POST /api/auth/logout
 //
 // 필요한 환경변수 (Cloudflare: wrangler secret / Express: .env)
@@ -17,6 +15,7 @@
 
 const COOKIE = 'pp_session';
 const SESSION_DAYS = 60;
+const ADMIN_PAGE = '/app/admin';
 const enc = new TextEncoder();
 
 const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -34,9 +33,7 @@ const isHttps = (req, env) => originOf(req, env).startsWith('https://');
 const sessionCookie = (req, env, token, maxAge) =>
   `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${isHttps(req, env) ? '; Secure' : ''}`;
 const redirect = (to, headers = {}) => new Response(null, { status: 302, headers: { Location: to, ...headers } });
-const safeReturn = (r) => (typeof r === 'string' && /^\/app(\/[\w\-/?=&%.#]*)?$/.test(r) ? r : '/app/my');
-
-export const NICK_RE = /^[가-힣a-zA-Z0-9_]{2,12}$/;
+const safeReturn = (r) => (typeof r === 'string' && /^\/app(\/[\w\-/?=&%.#]*)?$/.test(r) ? r : ADMIN_PAGE);
 
 export const PROVIDERS = {
   kakao: {
@@ -88,37 +85,18 @@ export async function identify(req, db) {
   return { id: /^[A-Za-z0-9-]{8,64}$/.test(anon) ? anon : null, account: null };
 }
 
-// 익명 ID로 쌓인 데이터를 계정으로 옮겨요
-async function mergeGuest(db, guest, owner) {
-  if (!guest || !/^[A-Za-z0-9-]{8,64}$/.test(guest)) return;
-  const plain = ['records', 'wrong_answers', 'posts', 'comments', 'inquiries'];
-  const keyed = ['post_helpful', 'poll_votes', 'post_reports', 'user_surprises', 'user_clears', 'user_badges', 'user_resume'];
-  await db.batch([
-    ...plain.map((t) => db.prepare(`UPDATE ${t} SET user_id = ? WHERE user_id = ?`).bind(owner, guest)),
-    ...keyed.flatMap((t) => [
-      db.prepare(`UPDATE OR IGNORE ${t} SET user_id = ? WHERE user_id = ?`).bind(owner, guest),
-      db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(guest),
-    ]),
-  ]);
-}
-
-async function login(req, db, env, provider, providerId, guest, returnTo) {
+// 관리자 계정만 세션을 만들어요. 관리자가 아니면 null
+async function login(req, db, env, provider, providerId, returnTo) {
   const now = new Date().toISOString();
-  let user = await db.prepare('SELECT id, nickname FROM users WHERE provider = ? AND provider_id = ?').bind(provider, providerId).first();
-  if (!user) {
-    const id = crypto.randomUUID();
-    await db.prepare('INSERT INTO users (id, provider, provider_id, created_at, last_login_at) VALUES (?, ?, ?, ?, ?)').bind(id, provider, providerId, now, now).run();
-    user = { id, nickname: null };
-  } else {
-    await db.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(now, user.id).run();
-  }
-  await mergeGuest(db, guest, `u:${user.id}`);
+  const user = await db.prepare('SELECT id FROM users WHERE provider = ? AND provider_id = ? AND is_admin = 1').bind(provider, providerId).first();
+  if (!user) return null;
   const token = randomToken();
   const expires = new Date(Date.now() + SESSION_DAYS * 864e5).toISOString();
-  await db.prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)').bind(await sha256(token), user.id, now, expires).run();
-  const sep = returnTo.includes('?') ? '&' : '?';
-  const to = `${returnTo}${user.nickname ? '' : `${sep}welcome=1`}`;
-  return redirect(to, { 'Set-Cookie': sessionCookie(req, env, token, SESSION_DAYS * 86400) });
+  await db.batch([
+    db.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(now, user.id),
+    db.prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)').bind(await sha256(token), user.id, now, expires),
+  ]);
+  return redirect(returnTo, { 'Set-Cookie': sessionCookie(req, env, token, SESSION_DAYS * 86400) });
 }
 
 export async function handleAuth(req, db, env, parts, json) {
@@ -131,7 +109,8 @@ export async function handleAuth(req, db, env, parts, json) {
 
   if (action === 'me') {
     const who = await identify(req, db);
-    return json({ user: who.account ? { id: who.account.id, nickname: who.account.nickname, provider: who.account.provider, isAdmin: !!who.account.is_admin } : null });
+    const a = who.account;
+    return json({ user: a?.is_admin ? { id: a.id, nickname: a.nickname, provider: a.provider, isAdmin: true } : null });
   }
 
   if (action === 'logout' && req.method === 'POST') {
@@ -140,42 +119,16 @@ export async function handleAuth(req, db, env, parts, json) {
     return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json', 'Set-Cookie': sessionCookie(req, env, '', 0) } });
   }
 
-  if (action === 'nickname-check') {
-    const who = await identify(req, db);
-    const nick = (url.searchParams.get('nickname') || '').trim();
-    if (!NICK_RE.test(nick)) return json({ ok: false, reason: '한글·영문·숫자·_ 2~12자로 적어 주세요.' });
-    const taken = await db.prepare('SELECT id FROM users WHERE lower(nickname) = lower(?) AND id != ?').bind(nick, who.account?.id || '').first();
-    return json(taken ? { ok: false, reason: '이미 쓰고 있는 닉네임이에요.' } : { ok: true, reason: '쓸 수 있는 닉네임이에요.' });
-  }
-
-  if (action === 'nickname' && req.method === 'POST') {
-    const who = await identify(req, db);
-    if (!who.account) return json({ error: '로그인이 필요해요.', login: true }, 401);
-    const b = await req.json().catch(() => ({}));
-    const nick = typeof b.nickname === 'string' ? b.nickname.trim() : '';
-    if (!NICK_RE.test(nick)) return json({ error: '닉네임은 한글·영문·숫자·_ 2~12자로 적어 주세요.' }, 400);
-    const taken = await db.prepare('SELECT id FROM users WHERE lower(nickname) = lower(?) AND id != ?').bind(nick, who.account.id).first();
-    if (taken) return json({ error: '이미 쓰고 있는 닉네임이에요.' }, 409);
-    const owner = `u:${who.account.id}`;
-    await db.batch([
-      db.prepare('UPDATE users SET nickname = ? WHERE id = ?').bind(nick, who.account.id),
-      db.prepare('UPDATE posts SET nickname = ? WHERE user_id = ?').bind(nick, owner),
-      db.prepare('UPDATE comments SET nickname = ? WHERE user_id = ?').bind(nick, owner),
-    ]);
-    return json({ user: { id: who.account.id, nickname: nick, provider: who.account.provider, isAdmin: !!who.account.is_admin } });
-  }
-
   const P = PROVIDERS[action];
   if (!P || !P.enabled(env)) return json({ error: '지금은 쓸 수 없는 로그인 방법이에요.' }, 404);
   const redirectUri = `${originOf(req, env)}/api/auth/${action}/callback`;
 
   if (step === 'start') {
     const returnTo = safeReturn(url.searchParams.get('return'));
-    const guest = url.searchParams.get('guest') || '';
     const state = randomToken();
     await db.batch([
       db.prepare('DELETE FROM oauth_states WHERE created_at < ?').bind(new Date(Date.now() - 15 * 60e3).toISOString()),
-      db.prepare('INSERT INTO oauth_states (state, provider, return_to, guest_id, created_at) VALUES (?, ?, ?, ?, ?)').bind(state, action, returnTo, guest.slice(0, 64), new Date().toISOString()),
+      db.prepare('INSERT INTO oauth_states (state, provider, return_to, created_at) VALUES (?, ?, ?, ?)').bind(state, action, returnTo, new Date().toISOString()),
     ]);
     return redirect(P.authorize(env, redirectUri, state));
   }
@@ -183,14 +136,14 @@ export async function handleAuth(req, db, env, parts, json) {
   if (step === 'callback') {
     const state = url.searchParams.get('state') || '';
     const code = url.searchParams.get('code');
-    const row = await db.prepare('SELECT provider, return_to, guest_id, created_at FROM oauth_states WHERE state = ?').bind(state).first();
+    const row = await db.prepare('SELECT provider, return_to, created_at FROM oauth_states WHERE state = ?').bind(state).first();
     if (row) await db.prepare('DELETE FROM oauth_states WHERE state = ?').bind(state).run();
-    const fail = (why) => redirect(`/app/my?login_error=${encodeURIComponent(why)}`);
+    const fail = (why) => redirect(`${ADMIN_PAGE}?login_error=${encodeURIComponent(why)}`);
     if (!row || row.provider !== action || Date.now() - new Date(row.created_at) > 15 * 60e3) return fail('로그인 시간이 지났어요. 다시 시도해 주세요.');
     if (!code) return fail(`${P.name} 로그인을 취소했어요.`);
     try {
       const providerId = await P.profile(env, redirectUri, code);
-      return await login(req, db, env, action, providerId, row.guest_id, row.return_to);
+      return (await login(req, db, env, action, providerId, row.return_to)) || fail('관리자 계정이 아니에요.');
     } catch (e) {
       console.error(e);
       return fail(`${P.name} 로그인에 실패했어요. 잠시 후 다시 시도해 주세요.`);

@@ -22,7 +22,9 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: path.join(projectRoot, 'dist'),
       emptyOutDir: true,
-      assetsInlineLimit: 20000, // 로고 이미지를 JS 안에 넣어요(아티팩트 한 파일용)
+      // 아티팩트는 파일이 하나라서 그림과 3D 지도 코드까지 모두 JS 안에 넣어요
+      assetsInlineLimit: mode === 'artifact' ? 10_000_000 : 20000,
+      ...(mode === 'artifact' && { rolldownOptions: { output: { codeSplitting: false } } }),
     },
     server: {
       host: true, // 같은 와이파이의 휴대폰에서 접속 가능

@@ -19,7 +19,7 @@ backend/           서버
   api/             API 코드 (handler.js가 입구)
   server/          로컬 Express 서버 + SQLite
   db/              schema.sql · migrations/ · seed.sql
-  scripts/         make-seed.mjs (frontend/src/data → db/seed.sql)
+  scripts/         make-seed.mjs (처음 공지 → db/seed.sql)
 functions/         Cloudflare Pages Functions 입구 (Pages가 루트의 functions/를 찾기 때문에 여기 있어요)
 wrangler.jsonc     Cloudflare 설정
 ```
@@ -32,78 +32,69 @@ wrangler.jsonc     Cloudflare 설정
 
 | 주소 | 화면 |
 |---|---|
-| `/app` | 앱 홈 (메인 · 장소 목록 · 이용 방법) |
-| `/app/guide/:place` | 장소 안내 (이용 순서 · 준비물 체크리스트 · 정보 수정 요청) |
-| `/app/places` | 장소 선택 (즐겨찾기) |
-| `/app/learn/:place` | 절차 배우기 (평면도 위 단계별) |
-| `/app/play/:place` | 상황극 테스트 (난이도 · 돌발 상황 · 침착함 게이지) |
-| `/app/community` · `/app/community/:id` · `/app/community/write` | 커뮤니티 목록 · 글 보기 · 글쓰기 |
-| `/app/my` | 마이 (내 기록 · 오답 노트 · 내 글) |
-| `/app/my/settings` · `/app/my/dex` · `/app/my/faq` · `/app/my/inquiry` | 설정 · 도감과 배지 · 자주 묻는 질문 · 1:1 문의 |
+| `/app/start` | 처음 인사, 방문 만들기 |
+| `/app` | 방문 홈 |
+| `/app/visit/:id/pack` · `/steps` · `/go` | 챙기기 · 순서와 3D 지도 · 당일 따라가기 |
+| `/app/practice` · `/app/practice/:place` · `/app/practice/again` | 연습 홈 · 장소별 연습 · 다시 볼 것만 연습 |
+| `/app/records` · `/retry` · `/cards` | 기록 · 다시 볼 것 · 돌발 카드 |
+| `/app/settings` · `/news` · `/faq` · `/inquiry` | 설정 · 소식 · 자주 묻는 질문 · 문의 |
+| `/app/admin` | 관리자 로그인, 문의 답변, 공지. 관리자로 로그인한 기기의 설정에만 링크가 보여요 |
 
-## 사이트(백엔드) 연결
-- 연결 코드는 `frontend/src/api/records.js` 한 곳에 있습니다. 상황극을 끝내면 결과가 저장됩니다.
-- `npm run build`는 `VITE_API_URL=/api`로 빌드해서 `POST/GET /api/records`로 서버에 보냅니다. `npm run dev`·`npm run build:local`은 루트 `.env`에 `VITE_API_URL`이 없으면 브라우저 localStorage에 저장됩니다.
+## 저장과 서버
+- 방문·연습·기록은 브라우저 localStorage의 `peulpeul.v2`에만 있어요(`frontend/src/store.js`). 사용자 로그인은 없어요.
+- 서버(`/api`)는 소식, 문의, 주변 찾기, 관리자 기능에만 써요. 연결 코드는 `frontend/src/api/client.js` 한 곳에 있어요.
+- `npm run build`는 `VITE_API_URL=/api`로 빌드해요. `npm run dev`·`npm run build:local`은 루트 `.env`에 `VITE_API_URL`이 없으면 서버 없이 돌아가고, 문의와 관리자 화면은 쓸 수 없어요.
 - 개발 중 CORS 없이 붙이려면 `VITE_API_URL=/api`, `VITE_API_PROXY=http://localhost:8080`처럼 설정하세요.
-- 기존 웹사이트에 붙일 때는 `dist/`를 해당 서버의 정적 폴더에 올리고, 모든 경로를 `index.html`로 돌려주도록(SPA fallback) 설정하세요.
 
 ## 구조
+- `frontend/src/v2/` — 화면. `map/`은 3D 지도(three.js), `tasks/`는 손으로 해보기
+- `frontend/src/data/` — 장소·절차·대화·돌발 상황 데이터
 - `frontend/src/components/DeviceFrame.jsx` — 390×844 앱 화면을 기기 크기에 맞춰 확대/축소 (PC에선 폰 프레임)
-- `frontend/src/data/` — 장소 목록, 상황극 데이터, 평면도(`plans.json`, 시안에서 추출)
-- `frontend/src/screens/` — 화면별 컴포넌트
 
 ## Claude 아티팩트로 공개하기
 ```bash
 npm run build:artifact   # dist-artifact/artifact.html (JS·CSS를 한 파일에 넣은 버전)
 ```
 - 이 파일을 Claude 아티팩트로 올리면 claude.ai 링크로 열 수 있어요. 공개 범위는 아티팩트 페이지의 공유(Share) 메뉴에서 정해요.
-- 아티팩트 안에서는 주소 대신 메모리로 화면을 바꿔서, 새로고침하면 첫 화면(메인)으로 돌아가요.
+- 아티팩트 안에서는 주소 대신 메모리로 화면을 바꿔서, 새로고침하면 첫 화면으로 돌아가요.
 - 기록(오답 노트·내 기록)은 보는 사람 각자의 브라우저에 저장돼요.
 
 ## DB 저장 + 배포 (Cloudflare Pages + D1)
 
-상황극 문제, 기록, 오답은 DB에 저장돼요. 로그인 없이 브라우저마다 익명 ID(`X-User-Id`)를 만들어 내 기록만 보여줘요.
+> 2026-12-31 개편: 방문·체크·연습 기록은 사용자 브라우저에만 저장해요. 서버는 공지, 문의, 주변 장소 찾기, 관리자 기능만 맡아요.
 
 | 테이블 | 내용 |
 |---|---|
-| `questions` | 장소별 상황극 문제 (`frontend/src/data/gamePlaces.js`, `tasks.js`를 JSON으로) |
-| `records` | 상황극을 끝낼 때마다 쌓이는 점수 기록 |
-| `wrong_answers` | 기록별 오답 (오답 노트) |
-| `posts`, `comments` | 커뮤니티 글과 댓글 (예시 글: `frontend/src/data/community.js`) |
-| `post_helpful`, `poll_votes`, `post_reports` | 도움돼요, 투표, 신고 |
-| `surprises`, `badges` | 상황극 돌발 상황과 배지 내용 (`frontend/src/data/surprises.js`, `badges.js` → seed) |
-| `user_surprises`, `user_clears`, `user_badges` | 내 돌발 상황 도감, 장소·난이도별 최고 점수, 받은 배지 |
-| `user_resume` | 이어서 하기 (절차 배우기를 어디까지 봤는지, 사용자마다 가장 최근 하나) |
-| `user_plans` | 방문 계획 (장소별 내 상황, 방문 날짜, 내가 갈 곳). 로그인한 사용자만, 내 위치 좌표는 저장 안 함 |
-| `user_checks` | 준비물 체크 상태 (장소·상황마다). 로그인한 사용자만 |
-| `inquiries` | 1:1 문의와 장소 안내의 정보 수정 요청 (`kind`: inquiry / correction). 답변은 `status`=answered, `answer`에 적으면 앱 "내 문의"에 보여요 |
+| `notices` | 소식 (관리자가 쓴 공지) |
+| `inquiries` | 1:1 문의와 "안내가 달라요" (`kind`: inquiry / correction). 보낸 브라우저의 익명 ID로 답변을 보여줘요 |
+| `users`, `sessions`, `oauth_states` | 관리자 계정과 로그인 |
 
-API 코드는 `backend/api/handler.js` 하나예요. Cloudflare Pages Functions(`functions/api/[[path]].js`, D1)와 로컬 Express(`backend/server/index.js`, SQLite)가 같이 써요.
-`GET /api/questions/:place`, `GET·POST /api/records`, `GET /api/wrong`, 커뮤니티 `GET·POST /api/posts`, `GET /api/posts/:id`, `POST /api/posts/:id/(helpful|vote|comments|report)`, `POST /api/comments/:id/adopt` (backend/api/community.js), 문의 `GET·POST /api/inquiries`, 돌발 상황·배지 `GET /api/surprises`, `GET /api/badges`, `GET /api/progress`, `POST /api/progress/(surprise|run|badges)`, `GET·POST /api/progress/resume` (backend/api/game.js)
+예전 테이블(`records`, `posts`, `user_*` 등)은 D1에 남아 있지만 코드에서 쓰지 않아요. 정리는 새 앱을 배포하고 확인한 뒤 따로 해요 (DESIGN.md 8절).
+
+API 코드는 `backend/api/handler.js`가 입구예요. Cloudflare Pages Functions(`functions/api/[[path]].js`, D1)와 로컬 Express(`backend/server/index.js`, SQLite)가 같이 써요.
+`GET /api/notices`, `GET /api/nearby`, `GET·POST /api/inquiries`, `/api/auth/...`, `/api/admin/(summary|inquiries|notices)`
 
 ### 처음 한 번 배포하기
 ```bash
 npx wrangler login                      # 브라우저에서 Cloudflare 로그인
 npx wrangler d1 create cheotgeoleum-db  # 나온 database_id를 wrangler.jsonc에 넣기
 npm run db:migrate:remote               # 테이블 만들기
-npm run db:seed:remote                  # 문제 넣기
+npm run db:seed:remote                  # 처음 공지 넣기 (공지가 없을 때만)
 git push                                # GitHub 연결된 Pages가 자동 빌드·배포 → https://peulpeul.pages.dev
 ```
 
 ### 그다음부터
 - 화면을 고쳤을 때: `npm run deploy`
-- 문제(`frontend/src/data/*.js`)를 고쳤을 때: `npm run db:seed:remote`
+- 절차·대화·돌발 상황(`frontend/src/data/`)은 화면에 들어 있어서 화면만 다시 배포하면 돼요
 - DB 구조를 바꿀 때: `backend/db/migrations/`에 다음 번호 `.sql`을 추가하고 `npm run db:migrate:remote`
 
 ### 로컬에서 확인
 - Cloudflare와 똑같이: `npm run db:migrate:local && npm run db:seed:local && npm run cf:dev` → http://localhost:8787
 - Express로: `npm run build && npm start` → http://localhost:3000 (DB: `data/cheotgeoleum.db`)
 
-## 로그인 (선택 · 카카오 / 구글)
-- 기본은 로그인 없이 써요. **커뮤니티 글쓰기·댓글·신고**를 할 때, 또는 마이의 "로그인하고 기록 지키기"를 누를 때만 로그인 창이 떠요.
-- 이메일·전화번호·비밀번호는 받지 않아요. 로그인 후 **닉네임만** 정해요 (한글·영문·숫자·_ 2~12자, 중복 불가).
-- 로그인하면 그 기기에서 게스트로 쌓은 기록·오답·도감·배지·글이 계정으로 옮겨지고, 다른 기기에서도 이어 볼 수 있어요.
-- 코드: 서버 `backend/api/auth.js`, 화면 `frontend/src/api/auth.js` · `frontend/src/components/AuthSheets.jsx`. DB: `users`, `sessions`(쿠키 값의 해시만 저장), `oauth_states`.
+## 로그인 (관리자만 · 카카오 / 구글)
+- 일반 사용자는 로그인하지 않아요. 이미 있는 계정이고 `is_admin = 1`일 때만 로그인되고, 그 밖의 계정은 만들지 않아요.
+- 코드: 서버 `backend/api/auth.js`. 로그인한 뒤에는 `/app/admin`으로 돌아가요.
 
 ### 키 발급
 | | 어디서 | Redirect URI 등록 |
@@ -126,7 +117,6 @@ git push                                # GitHub 연결된 Pages가 자동 빌�
 - Cloudflare Pages: `npx wrangler pages secret put KAKAO_CLIENT_ID --project-name peulpeul` 처럼 넣고 다시 배포 (+ `npm run db:migrate:remote`)
 
 ## 관리자
-- 설정 › 🛠 관리자 (관리자 계정에만 보여요): 1:1 문의·정보 수정 요청 답변, 공지 쓰기·고치기·지우기, 신고 글 숨기기·복구·삭제
-- 서버(`backend/api/admin.js`)가 요청마다 관리자인지 확인해요. 앱에서 관리자를 신청하는 기능은 없어요.
-- 관리자 지정: 그 계정으로 한 번 로그인한 뒤
-  `npx wrangler d1 execute cheotgeoleum-db --remote --command "UPDATE users SET is_admin = 1 WHERE nickname = '닉네임'"`
+- 1:1 문의·"안내가 달라요" 답변, 공지 쓰기·고치기·지우기. 서버(`backend/api/admin.js`)가 요청마다 관리자인지 확인해요.
+- 관리자를 새로 추가할 때는 계정 번호(카카오 회원번호 또는 구글 sub)를 DB에 직접 넣어요. 로그인만 해서는 계정이 생기지 않아요.
+  `INSERT INTO users (id, provider, provider_id, nickname, is_admin, created_at, last_login_at) VALUES ('아무 고유 id', 'google', '계정 번호', '관리자', 1, datetime('now'), datetime('now'))`

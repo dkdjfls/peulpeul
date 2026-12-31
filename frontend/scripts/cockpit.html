@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- 운전석 그림(src/assets/3d/cockpit.webp)을 만드는 3D 장면. 앱에는 들어가지 않아요.
+     좌표는 화면 그대로예요: 350x470, 왼쪽 위가 (0,0), z는 앞으로 나온 정도. 프로젝트 루트를 정적 서버로 열어서 캡처해요. -->
+<meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W = 350, H = 470, FOV = 22;
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(3); r.setSize(W, H); document.body.append(r.domElement);
+r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.NoToneMapping;
+const scene = new T.Scene(); scene.background = new T.Color('#C6C8CC');
+const cam = new T.PerspectiveCamera(FOV, W / H, 10, 4000); cam.position.z = H / 2 / Math.tan(FOV * Math.PI / 360);
+// 점토 같은 표면
+const rnd = ((s) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 1013 | 0) >>> 0) / 2 ** 32)(7);
+const grain = (n) => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#808080'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < n; i++) { const v = 90 + rnd() * 80; x.fillStyle = `rgba(${v},${v},${v},.35)`; x.beginPath(); x.arc(rnd() * 256, rnd() * 256, 2 + rnd() * 7, 0, 7); x.fill(); } const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
+const bump = grain(2600);
+const M = {}; const mat = (c, o = {}) => (M[c + JSON.stringify(o)] ||= new T.MeshStandardMaterial({ color: c, roughness: 0.85, bumpMap: bump, bumpScale: 2.6, ...o }));
+const metal = { roughness: 0.32, metalness: 0.55, bumpScale: 0.3 };
+const put = (g, m, x, y, z = 0, on = scene) => { const o = new T.Mesh(g, m); if (on === scene) o.position.set(x - W / 2, H / 2 - y, z); else o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; on.add(o); return o; };
+const box = (x, y, w, h, d, c, z = 0, rad = 6, o, on) => put(new RoundedBoxGeometry(w, h, d, 5, Math.min(rad, w / 2.05, h / 2.05, d / 2.05)), mat(c, o), x, y, z, on);
+const ball = (x, y, z, rad, c, o, on) => put(new T.SphereGeometry(rad, 40, 30), mat(c, o), x, y, z, on);
+const rod = (x1, y1, z1, x2, y2, z2, rad, c, o) => { const a = new T.Vector3(x1 - W / 2, H / 2 - y1, z1), b = new T.Vector3(x2 - W / 2, H / 2 - y2, z2); const m = new T.Mesh(new T.CapsuleGeometry(rad, a.distanceTo(b), 10, 24), mat(c, o)); m.position.copy(a).lerp(b, 0.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), b.clone().sub(a).normalize()); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
+const disc = (x, y, z, rad, d, c, o) => { const m = put(new T.CylinderGeometry(rad, rad * 1.04, d, 48), mat(c, o), x, y, z); m.rotation.x = Math.PI / 2; return m; };
+const poly = (pts, c, z, d = 2) => { const s = new T.Shape(pts.map(([x, y]) => new T.Vector2(x - W / 2, H / 2 - y))); const m = new T.Mesh(new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 1, bevelThickness: 1, bevelSegments: 3 }), mat(c)); m.position.z = z; scene.add(m); return m; };
+const rr = (s, x, y, w, h, q) => { s.moveTo(x + q, y); s.lineTo(x + w - q, y); s.quadraticCurveTo(x + w, y, x + w, y + q); s.lineTo(x + w, y + h - q); s.quadraticCurveTo(x + w, y + h, x + w - q, y + h); s.lineTo(x + q, y + h); s.quadraticCurveTo(x, y + h, x, y + h - q); s.lineTo(x, y + q); s.quadraticCurveTo(x, y, x + q, y); };
+
+// 창밖: 하늘, 풀밭, 길
+{ const c = document.createElement('canvas'); c.width = 8; c.height = 128; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#9FC6C6'); g.addColorStop(1, '#D3E4DF'); x.fillStyle = g; x.fillRect(0, 0, 8, 128); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(new T.PlaneGeometry(420, 130), new T.MeshBasicMaterial({ map: t })); m.position.set(0, H / 2 - 88, -96); scene.add(m); }
+poly([[-30, 150], [380, 150], [380, 262], [-30, 262]], '#B4D0A4', -94);
+poly([[132, 150], [218, 150], [330, 262], [20, 262]], '#8A969D', -91);
+for (const [a, b] of [[161, 128], [189, 222]]) for (let i = 0; i < 5; i++) { const f = (t) => t ** 1.55; const u = f(i / 5 + 0.03), v = f(i / 5 + 0.13); const X = (t) => a + (b - a) * t, Y = (t) => 151 + 108 * t; const q = (t) => 0.7 + 2.4 * t; poly([[X(u) - q(u), Y(u)], [X(u) + q(u), Y(u)], [X(v) + q(v), Y(v)], [X(v) - q(v), Y(v)]], '#F7F6F1', -88, 1); }
+// 앞유리 틀
+{ const s = new T.Shape(); rr(s, -240, -20, 480, 300, 4); const h = new T.Path(); rr(h, -155, H / 2 - 226, 310, 170, 24); s.holes.push(h); const m = new T.Mesh(new T.ExtrudeGeometry(s, { depth: 26, bevelEnabled: true, bevelSize: 6, bevelThickness: 7, bevelSegments: 8, curveSegments: 24 }), mat('#CDCED1')); m.position.z = -62; m.castShadow = m.receiveShadow = true; scene.add(m); }
+// 계기판과 아래쪽
+box(175, 424, 420, 210, 40, '#A3A6AD', -66, 10); box(175, 296, 420, 104, 66, '#8B909A', -34, 20); box(175, 255, 420, 26, 74, '#A5A9B1', -30, 13);
+box(127, 250, 146, 40, 84, '#7D828D', -20, 17); box(150, 249, 62, 5, 8, '#4A3B2C', 21, 2);
+box(296, 300, 92, 74, 14, '#959AA3', 0, 12);
+// 거울
+rod(175, 52, -20, 175, 78, 0, 5, '#565B66'); box(175, 87, 86, 33, 20, '#4E535E', 6, 11); box(175, 87, 74, 22, 6, '#AFC3C9', 15, 7, { roughness: 0.25 });
+for (const [x, k] of [[43, 1], [307, -1]]) { rod(x - k * 26, 214, -16, x, 206, -6, 5, '#D79B25'); const f = box(x, 202, 47, 37, 20, '#EFB02F', 4, 9); f.rotation.y = k * 0.16; const g = box(x, 202, 34, 25, 6, '#C5D3D8', 14, 5, { roughness: 0.25 }); g.rotation.y = k * 0.16; }
+// 방향지시등과 와이퍼 막대, 핸들
+rod(33, 271, 26, 88, 287, 10, 5, '#EDEDEE'); ball(31, 270, 27, 8.5, '#F0B72F'); rod(170, 287, 10, 224, 271, 26, 5, '#EDEDEE'); ball(227, 270, 27, 8.5, '#EE9A87');
+{ const g = new T.Group(); g.position.set(129 - W / 2, H / 2 - 311, 46); g.rotation.x = -0.22; scene.add(g); const c = '#565B68';
+  put(new T.TorusGeometry(60, 8.5, 28, 96), mat(c), 0, 0, 0, g);
+  const bar = (x, y, w, h) => box(x, y, w, h, 9, '#8A8F9A', -4, 4, undefined, g); bar(-32, 0, 54, 11); bar(32, 0, 54, 11); bar(0, -32, 12, 54);
+  const hub = put(new T.CylinderGeometry(20, 22, 14, 48), mat('#6B707C'), 0, 0, 0, g); hub.rotation.x = Math.PI / 2; ball(0, 0, 4, 9, '#EFB02F', undefined, g); rod(129, 311, -10, 129, 311, 36, 13, '#747985'); }
+// 시동, 기어, 주차 브레이크
+disc(276, 289, 8, 18, 14, '#4A4F5A'); disc(276, 289, 17, 12.5, 14, '#F09C88');
+box(285, 410, 78, 118, 46, '#E3E4E6', -14, 16); box(285, 382, 58, 40, 14, '#CFD1D5', 8, 11); rod(285, 382, 10, 290, 340, 30, 4, '#C4C8CE', metal); ball(291, 332, 34, 14.5, '#474C57');
+box(287, 432, 30, 14, 12, '#CFD1D5', 10, 5); rod(287, 428, 18, 287, 402, 34, 7, '#F09C88'); 
+// 페달
+for (const [x, y, w, h] of [[125, 402, 40, 27], [187, 402, 20, 40]]) { rod(x, y - 34, -36, x, y, -8, 4, '#6E737E'); const p = box(x, y, w, h, 9, '#C9CED5', 0, 4, metal); p.rotation.x = -0.3; for (let i = -1; i <= 1; i++) { const q = box(x + (w > h ? i * 11 : 0), y + (w > h ? 0 : i * 10), w > h ? 4 : 13, w > h ? 18 : 4, 4, '#6B707C', 5, 1.5); q.rotation.x = -0.3; } }
+// 안전띠와 좌석
+box(92, 474, 92, 36, 50, '#F0B72F', -2, 17); box(30, 478, 70, 44, 40, '#E9AE27', -14, 17);
+{ const a = box(26, 414, 27, 176, 5, '#EE9A87', 18, 2.4); a.rotation.z = 0.42; const b = box(24, 412, 33, 25, 13, '#C9CED5', 24, 5, metal); b.rotation.z = 0.1; box(24, 412, 13, 5, 4, '#6B707C', 31, 1.5); }
+
+scene.add(new T.HemisphereLight('#FFFFFF', '#AEB4BF', 2.05));
+const sun = new T.DirectionalLight('#FFF4E4', 2.0); sun.position.set(-190, 420, 430); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 7; sun.shadow.normalBias = 0.6; sun.shadow.intensity = 0.62; Object.assign(sun.shadow.camera, { left: -330, right: 330, top: 380, bottom: -380, near: 10, far: 1300 }); scene.add(sun);
+r.render(scene, cam); document.title = 'ok';
+</script>
