@@ -12,7 +12,7 @@ import phone from '../assets/3d/phone.webp';
 const CROWD = [['airport', 0, 6, 168, 0], ['court', 212, 0, 150, 0], ['er', 96, 92, 190, 0], ['vote', 0, 232, 142, 0], ['license', 206, 262, 168, 0], ['funeral', 128, 322, 112, 0]];
 
 const Line = ({ n, tone, title, children, last }) => (
-  <li className="s-line" style={{ position: 'relative', display: 'flex', gap: 16, listStyle: 'none' }}>
+  <li style={{ position: 'relative', display: 'flex', gap: 16, paddingBottom: last ? 0 : 26, listStyle: 'none' }}>
     {!last && <span style={{ position: 'absolute', left: 19, top: 40, bottom: 0, width: 2, background: '#F6D9A0' }} />}
     <span style={{ width: 40, height: 40, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center', background: tone ? 'var(--amber)' : '#FFFFFF', color: tone ? 'var(--ink)' : '#A86800', boxShadow: 'var(--card-shadow)' }}><Icon n={n} size={18} /></span>
     <span><b style={{ fontSize: 16 }}>{title}</b><br /><span className="sub">{children}</span></span>
@@ -44,9 +44,9 @@ export default function Start() {
     return (
       <main className="screen v grad">
         <div className="scroll v-body" style={{ textAlign: 'center' }}>
-          <h1 className="s-hello">처음이라<br /><em>떨리는</em> 거예요</h1>
+          <h1 style={{ marginTop: 72 }}>처음이라<br /><em>떨리는</em> 거예요</h1>
           <p className="sub" style={{ marginTop: 10 }}>같이 미리 가 봐요</p>
-          <div aria-hidden="true" className="s-crowd">
+          <div aria-hidden="true" style={{ position: 'relative', height: 470, width: 374, margin: '26px -12px 0' }}>
             {CROWD.map(([id, left, top, width], i) => <img key={id} className="float pop-up" src={placeOf(id).img} alt="" style={{ position: 'absolute', left, top, width, animationDelay: `${i * 80}ms, ${520 + i * 380}ms` }} />)}
           </div>
         </div>
@@ -58,10 +58,10 @@ export default function Start() {
   return (
     <main className="screen v white">
       <div className="scroll v-body">
-        <img className="float pop-up s-phone" src={phone} alt="" />
+        <img className="float pop-up" src={phone} alt="" style={{ width: 128, margin: '64px auto 26px' }} />
         <h1 style={{ textAlign: 'center', fontSize: 21 }}>기록은 이 휴대폰에만 저장돼요</h1>
         <p className="sub" style={{ textAlign: 'center', marginTop: 6 }}>가입 없이 바로 쓸 수 있어요</p>
-        <ul className="s-list">
+        <ul style={{ margin: '36px 12px 0', padding: 0 }}>
           <Line n="check" tone title="지금부터">방문, 체크, 연습 기록이 저장돼요</Line>
           <Line n="save" title="휴대폰을 바꾸기 전">설정에서 기록을 파일로 보관해 주세요</Line>
           <Line n="x" title="앱을 지우면" last>기록이 모두 사라지고 되돌릴 수 없어요</Line>

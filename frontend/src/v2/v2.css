@@ -127,8 +127,8 @@ html.reduce-motion .step-in { animation: none; } @media (prefers-reduced-motion:
 /* 연습 */
 .v.grad2 { background: linear-gradient(180deg, #FBFCFD 0%, #E3E7ED 55%, #C5CCD6 100%); }
 .v .hint { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.45; color: #4F5763; } .hint svg { color: #C2740A; flex-shrink: 0; }
-.p-hero { position: relative; display: flex; align-items: center; min-height: 136px; } .p-hero img { position: absolute; right: -8px; top: -6px; width: 138px; } .v-body > .p-hero + .card2 { margin-top: -6px; }
-.p-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; } .v .p-grid button { display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 128px; } .p-grid img { width: 76px; height: 72px; object-fit: contain; } .p-grid b { font-size: 14px; margin-top: 6px; } .p-grid small { font-size: 12px; color: #59616D; margin-top: 1px; }
+.p-hero { position: relative; display: flex; align-items: center; min-height: 148px; } .p-hero img { position: absolute; right: -14px; top: -8px; width: 156px; } .v-body > .p-hero + .card2 { margin-top: -6px; }
+.p-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; } .v .p-grid button { display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 128px; } .p-grid img { width: 82px; height: 78px; object-fit: contain; } .p-grid b { font-size: 14px; margin-top: 6px; } .p-grid small { font-size: 12px; color: #59616D; margin-top: 1px; }
 .talk-top { padding: 6px 28px 0; text-align: center; } .talk-top h1 { font-size: 21px; margin-top: 4px !important; outline: none; }
 .talk-img { flex: 1; min-height: 90px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; } .talk-img img { height: min(100%, 330px); object-fit: contain; object-position: bottom; transform-origin: 50% 100%; }
 .talk-box { position: relative; flex-shrink: 0; padding: 20px 20px max(26px, env(safe-area-inset-bottom)); background: linear-gradient(180deg, #FFFFFF, #F1F3F6); border-radius: 26px 26px 0 0; box-shadow: 0 -8px 26px -12px rgba(43, 49, 59, .3); display: flex; flex-direction: column; gap: 10px; } .talk-box h2 { font-size: 17px; }
@@ -181,21 +181,3 @@ html.reduce-motion .step-in { animation: none; } @media (prefers-reduced-motion:
 .v .set-h { font-size: 16px; margin: 26px 0 10px; }
 .v .tgl, .v-sheet .tgl { display: flex; align-items: center; width: 100%; min-height: 52px; font-size: 15px; } .tgl small { display: block; font-size: 13px; color: var(--muted); } .tgl i { position: relative; width: 50px; height: 30px; border-radius: 999px; background: #C3CAD3; transition: background-color 180ms; } .tgl i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 5px rgba(43, 49, 59, .3); transition: translate 180ms var(--ease-out); } .tgl[aria-checked=true] i { background: var(--amber); } .tgl[aria-checked=true] i::after { translate: 20px; }
 .fold { border-bottom: 1px solid var(--line); } .v .fold > button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; } .fold > button span { flex: 1; } .fold b { font-size: 16px; } .fold > button small { display: block; font-size: 13px; color: var(--muted); } .fold > button svg { transition: rotate 180ms; } .fold > button[aria-expanded=true] svg { rotate: 180deg; } .fold-in { padding: 0 0 18px; font-size: 15px; line-height: 1.6; color: #4F5763; } .src { margin: 12px 0 0; padding: 0; list-style: none; } .src li { padding: 6px 0; font-size: 14px; } .device .src a, .device .mail, .v .mail { color: var(--pen); text-decoration: underline; text-underline-offset: 3px; margin-right: 10px; }
-
-/* 화면마다 그림 크기와 간격 */
-.s-hello { padding-top: 60px; } .s-crowd { position: relative; width: 374px; height: 440px; margin: 28px auto 0; zoom: .88; }
-.s-phone { width: 112px; margin: 56px auto 24px; } .s-list { margin: 34px 12px 0; padding: 0; } .s-line:not(:last-child) { padding-bottom: 26px; }
-.m-img { width: 132px; height: 132px; object-fit: contain; margin: 20px auto 22px; }
-.v .h-head { display: flex; align-items: center; width: 100%; min-height: 96px; padding: 4px 0 12px; } .h-head img { width: 76px; height: 76px; object-fit: contain; }
-.t-img { flex: 1 1 110px; min-height: 110px; max-height: 180px; width: 180px; object-fit: contain; margin: 14px auto 24px; }
-.act, .p-now { position: relative; padding: 18px; } .act b, .p-now b { font-size: 17px; } .v .act .sub { margin: 4px 0 16px; } .act + .track { margin-top: 14px; }
-.p-home { padding-top: 24px; } .p-bar { margin: 14px 0 16px; } .v .p-ask { font-size: 17px; margin: 26px 0 12px; }
-/* 낮은 화면(주소창이 보이는 휴대폰, DeviceFrame): 보통 글씨까지 한 화면에 보이게 */
-.short .v-top { height: 50px; } .short .v-nav { height: 66px; } .short .v-body { padding-bottom: 14px; } .short .v-foot { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
-.short .s-hello { padding-top: 26px; } .short .s-crowd { zoom: .8; margin-top: 18px; } .short .s-phone { width: 112px; margin: 40px auto 20px; } .short .s-list { margin-top: 26px; } .short .s-line:not(:last-child) { padding-bottom: 20px; }
-.short .m-img { width: 116px; height: 116px; margin: 12px auto 16px; }
-.short .v .h-head { min-height: 78px; padding: 0 0 8px; } .short .h-head img { width: 68px; height: 68px; } .short .t-img { margin: 6px auto 14px; }
-.short .act, .short .p-now { padding: 14px 16px; } .short .v .act .sub { margin: 2px 0 12px; } .short .act .cta, .short .p-now .cta { min-height: 48px; } .short .act + .track { margin-top: 10px; }
-.short .track { padding: 4px 16px; } .short .v .track button { min-height: 54px; }
-.short .p-home { padding-top: 12px; } .short .p-bar { margin: 10px 0 12px; } .short .v .p-ask { margin: 16px 0 8px; }
-.short .going .p-hero { min-height: 122px; } .short .going .p-hero img { width: 100px; top: -4px; } .short .going .p-grid { gap: 8px; } .short .v .going .p-grid button { min-height: 100px; } .short .going .p-grid img { width: 68px; height: 62px; }

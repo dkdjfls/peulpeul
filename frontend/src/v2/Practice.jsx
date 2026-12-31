@@ -52,16 +52,16 @@ export function PracticeHome({ first = null, onStarted }) {
   const label = (id) => { const p = practice[id]; const all = npcsOf(id).length; return p?.on ? `${all}번 중 ${p.step}번` : p?.done ? (p.clean ? '다 했어요' : '한 번 했어요') : `대화 ${all}번`; };
   return (
     <main className="screen v grad">
-      <div className={`scroll v-body p-home${now ? ' going' : ''}`}>
+      <div className="scroll v-body" style={{ paddingTop: 24 }}>
         <div className="p-hero"><div><p className="sub">{now ? '하던 연습 이어서' : '처음 가는 곳도'}</p><h1 style={{ fontSize: 21 }}>미리 말해 보면<br />덜 떨려요</h1></div><img className="float" src={mascot} alt="" /></div>
         {now && (
-          <div className="card2 p-now">
+          <div className="card2" style={{ padding: 18, position: 'relative' }}>
             <p className="sub">{now.name}</p><b style={{ fontSize: 17 }}>{s.step + 1}번째 대화, {npcs[Math.min(s.step, npcs.length - 1)].m}</b>
-            <div className="p-bar"><Dashes n={s.step} all={npcs.length} /></div>
+            <div style={{ margin: '14px 0 16px' }}><Dashes n={s.step} all={npcs.length} /></div>
             <button type="button" className="cta" onClick={() => nav(`/app/practice/${now.id}`)}>이어서 하기</button>
           </div>
         )}
-        <h2 className="p-ask">어디를 연습할까요?</h2>
+        <h2 style={{ fontSize: 17, margin: '26px 0 12px' }}>어디를 연습할까요?</h2>
         <div className="p-grid">{PLACES.map((p) => <button key={p.id} type="button" onClick={() => (practice[p.id]?.on ? nav(`/app/practice/${p.id}`) : setPick(p.id))}><img src={p.img} alt="" /><b>{p.name}</b><small>{label(p.id)}</small></button>)}</div>
       </div>
       <Nav />
