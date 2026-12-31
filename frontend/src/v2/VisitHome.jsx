@@ -87,7 +87,7 @@ function Today({ v, onInfo }) {
     <>
       <Head v={v} onInfo={onInfo} title="오늘이에요, 같이 가요" img={0} />
       {v.place === 'er' && <Call119 />}
-      <img className="float pop-up" src={p.img} alt="" style={{ width: 210, height: 210, objectFit: 'contain', margin: '16px auto 30px' }} />
+      <img className="float pop-up" src={p.big} alt="" style={{ width: 210, height: 210, objectFit: 'contain', margin: '16px auto 30px' }} />
       <div className="card2" style={{ padding: 18 }}>
         <b style={{ fontSize: 17 }}>{p.name} {stepCount(v)}단계</b><p className="sub" style={{ margin: '4px 0 16px' }}>한 단계씩, 할 말까지 보여 드려요</p>
         <button type="button" className="cta" onClick={() => nav(`/app/visit/${v.id}/go`)}>{v.go.step > 1 ? `${v.go.step}단계부터 이어 가기` : '따라가기 시작'}</button>

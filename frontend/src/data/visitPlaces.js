@@ -5,14 +5,21 @@ import er from '../assets/3d/er.webp';
 import court from '../assets/3d/court.webp';
 import vote from '../assets/3d/vote.webp';
 import license from '../assets/3d/license.webp';
+import airportBig from '../assets/3d/big/airport.webp';
+import courtBig from '../assets/3d/big/court.webp';
+import erBig from '../assets/3d/big/er.webp';
+import voteBig from '../assets/3d/big/vote.webp';
+import licenseBig from '../assets/3d/big/license.webp';
+import funeralBig from '../assets/3d/big/funeral.webp';
 
+// big: 오늘 방문 화면에 크게 보이는 고화질 그림
 export const PLACES = [
-  { id: 'funeral', name: '장례식장', img: funeral },
-  { id: 'airport', name: '공항', img: airport },
-  { id: 'er', name: '응급실', img: er },
-  { id: 'court', name: '법원', img: court },
-  { id: 'vote', name: '투표소', img: vote },
-  { id: 'license', name: '운전면허시험장', img: license },
+  { id: 'funeral', name: '장례식장', img: funeral, big: funeralBig },
+  { id: 'airport', name: '공항', img: airport, big: airportBig },
+  { id: 'er', name: '응급실', img: er, big: erBig },
+  { id: 'court', name: '법원', img: court, big: courtBig },
+  { id: 'vote', name: '투표소', img: vote, big: voteBig },
+  { id: 'license', name: '운전면허시험장', img: license, big: licenseBig },
 ];
 export const placeOf = (id) => PLACES.find((p) => p.id === id);
 
