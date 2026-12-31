@@ -3,7 +3,7 @@
   //  - 화면: npm run build → dist/
   //  - API: functions/api/[[path]].js → backend/api/handler.js
   //  - DB: D1 바인딩 "DB"
-  //  - 로그인 키(KAKAO_*, GOOGLE_*)는 비밀값: npx wrangler pages secret put 이름 --project-name peulpeul
+  //  - 키(주변 찾기 KAKAO_CLIENT_ID, 관리자 로그인 GOOGLE_*)는 비밀값: npx wrangler pages secret put 이름 --project-name peulpeul
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "peulpeul",
   "pages_build_output_dir": "./dist",

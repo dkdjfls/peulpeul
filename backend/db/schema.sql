@@ -16,8 +16,8 @@ CREATE TABLE IF NOT EXISTS inquiries (
 
 CREATE TABLE IF NOT EXISTS users (
   id            TEXT PRIMARY KEY,          -- 데이터에는 'u:' + id 로 저장돼요
-  provider      TEXT NOT NULL,             -- kakao | google | dev(로컬 테스트)
-  provider_id   TEXT NOT NULL,             -- 카카오 회원번호 / 구글 sub
+  provider      TEXT NOT NULL,             -- google
+  provider_id   TEXT NOT NULL,             -- 구글 sub
   nickname      TEXT,                      -- 처음 로그인 직후엔 비어 있어요
   created_at    TEXT NOT NULL,
   last_login_at TEXT NOT NULL,

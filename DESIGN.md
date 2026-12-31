@@ -196,7 +196,7 @@
 | `/api/admin/posts`, `/api/auth/nickname*`, `posts`, `comments`, `plans`, `checks`, `records`, `wrong`, `surprises`, `badges`, `progress`, `resume`, `questions` | 삭제 → 404 |
 
 **관리자 로그인**
-- 카카오·구글 로그인 방식은 지금 것을 써요. 이미 있는 계정이고 `is_admin = 1`일 때만 로그인돼요.
+- 관리자 로그인은 구글만 써요(카카오 로그인은 2026-12-31 삭제). 이미 있는 계정이고 `is_admin = 1`일 때만 로그인돼요.
 - 아니면 계정도 세션도 만들지 않고 `/app/admin?login_error=...`로 보내요. 🟡 "관리자 계정이 아니에요."
 - 오류: 로그인 안 함 401, 관리자가 아님 403 (지금과 같음)
 

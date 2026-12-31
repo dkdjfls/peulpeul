@@ -92,22 +92,20 @@ git push                                # GitHub 연결된 Pages가 자동 빌�
 - Cloudflare와 똑같이: `npm run db:migrate:local && npm run db:seed:local && npm run cf:dev` → http://localhost:8787
 - Express로: `npm run build && npm start` → http://localhost:3000 (DB: `data/cheotgeoleum.db`)
 
-## 로그인 (관리자만 · 카카오 / 구글)
+## 로그인 (관리자만 · 구글)
 - 일반 사용자는 로그인하지 않아요. 이미 있는 계정이고 `is_admin = 1`일 때만 로그인되고, 그 밖의 계정은 만들지 않아요.
 - 코드: 서버 `backend/api/auth.js`. 로그인한 뒤에는 `/app/admin`으로 돌아가요.
 
 ### 키 발급
 | | 어디서 | Redirect URI 등록 |
 |---|---|---|
-| 카카오 | developers.kakao.com › 내 애플리케이션 › 앱 키(REST API 키) · 카카오 로그인 활성화 | `<주소>/api/auth/kakao/callback` |
 | 구글 | console.cloud.google.com › API 및 서비스 › 사용자 인증 정보 › OAuth 클라이언트 ID(웹) | `<주소>/api/auth/google/callback` |
 
 `<주소>`는 로컬이면 `http://localhost:3000`, 배포하면 `https://peulpeul.pages.dev`.
 
 - Express: 프로젝트 루트에 `.env` 파일을 만들고 (GitHub에는 올라가지 않아요) 아래처럼 적은 뒤 `npm start`
   ```
-  KAKAO_CLIENT_ID=카카오 REST API 키          # 같은 키로 "내 주변 장소 찾기"도 해요 (카카오맵 사용 설정 ON 필요)
-  KAKAO_CLIENT_SECRET=                         # 카카오 보안 > Client Secret 을 "사용함"으로 했다면
+  KAKAO_CLIENT_ID=카카오 REST API 키          # "내 주변 장소 찾기"에 써요 (카카오맵 사용 설정 ON 필요)
   # KAKAO_LOCAL_KEY=                           # (선택) 주변 찾기에 다른 REST API 키를 쓸 때
   GOOGLE_CLIENT_ID=
   GOOGLE_CLIENT_SECRET=
@@ -118,5 +116,5 @@ git push                                # GitHub 연결된 Pages가 자동 빌�
 
 ## 관리자
 - 1:1 문의·"안내가 달라요" 답변, 공지 쓰기·고치기·지우기. 서버(`backend/api/admin.js`)가 요청마다 관리자인지 확인해요.
-- 관리자를 새로 추가할 때는 계정 번호(카카오 회원번호 또는 구글 sub)를 DB에 직접 넣어요. 로그인만 해서는 계정이 생기지 않아요.
+- 관리자를 새로 추가할 때는 계정 번호(구글 sub)를 DB에 직접 넣어요. 로그인만 해서는 계정이 생기지 않아요.
   `INSERT INTO users (id, provider, provider_id, nickname, is_admin, created_at, last_login_at) VALUES ('아무 고유 id', 'google', '계정 번호', '관리자', 1, datetime('now'), datetime('now'))`

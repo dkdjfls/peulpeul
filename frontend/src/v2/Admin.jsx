@@ -84,8 +84,8 @@ export default function Admin() {
       {!s.ready && <p className="sub">확인하고 있어요.</p>}{s.err && <p className="note" role="alert">{s.err}</p>}
       {denied && !s.user && <p className="note" role="alert" style={{ marginBottom: 14 }}>{denied.slice(0, 80)} <button type="button" className="mail" style={{ minHeight: 44 }} onClick={() => setSp({}, { replace: true })}>닫기</button></p>}
       {s.ready && !s.err && !s.user && <><p className="sub" style={{ marginBottom: 18 }}>관리자 계정으로 로그인해 주세요. 앱을 쓰는 데는 로그인이 필요 없어요.</p>
-        {s.providers.google && <button type="button" className="cta" onClick={() => login('google')}>구글로 로그인</button>}{s.providers.kakao && <button type="button" className="cta light" style={{ marginTop: 10 }} onClick={() => login('kakao')}>카카오로 로그인</button>}
-        {!s.providers.google && !s.providers.kakao && <p className="note">로그인 설정이 아직 없어요. 서버 환경변수를 확인해 주세요.</p>}</>}
+        {s.providers.google && <button type="button" className="cta" onClick={() => login('google')}>구글로 로그인</button>}
+        {!s.providers.google && <p className="note">로그인 설정이 아직 없어요. 서버 환경변수를 확인해 주세요.</p>}</>}
       {s.user && !s.user.isAdmin && <p className="note">이 계정은 관리자가 아니에요.</p>}
       {s.user?.isAdmin && <Panel />}
       {s.user && <button type="button" className="link" style={{ marginTop: 16 }} onClick={logout}>로그아웃</button>}

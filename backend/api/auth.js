@@ -1,15 +1,13 @@
-// 관리자 로그인: 카카오 · 구글 계정 연동. 일반 사용자는 로그인하지 않아요 (PRD.md N14·N15).
+// 관리자 로그인: 구글 계정 연동. 일반 사용자는 로그인하지 않아요 (PRD.md N14·N15).
 // 이미 있는 계정이고 users.is_admin = 1 일 때만 로그인돼요. 아니면 계정도 세션도 만들지 않아요.
 //
-//   GET  /api/auth/providers            쓸 수 있는 로그인 { kakao, google }
+//   GET  /api/auth/providers            쓸 수 있는 로그인 { google }
 //   GET  /api/auth/:provider/start?return=   로그인 페이지로 이동
 //   GET  /api/auth/:provider/callback   로그인 후 돌아오는 곳 (세션 쿠키 발급)
 //   GET  /api/auth/me                   { user: { id, nickname, provider, isAdmin } | null }  관리자가 아니면 null
 //   POST /api/auth/logout
 //
 // 필요한 환경변수 (Cloudflare: wrangler secret / Express: .env)
-//   KAKAO_CLIENT_ID      카카오 REST API 키
-//   KAKAO_CLIENT_SECRET  (선택) 카카오 Client Secret을 켰다면
 //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 //   PUBLIC_URL           (선택) 배포 주소. 없으면 요청 주소를 써요
 
@@ -36,23 +34,6 @@ const redirect = (to, headers = {}) => new Response(null, { status: 302, headers
 const safeReturn = (r) => (typeof r === 'string' && /^\/app(\/[\w\-/?=&%.#]*)?$/.test(r) ? r : ADMIN_PAGE);
 
 export const PROVIDERS = {
-  kakao: {
-    name: '카카오',
-    enabled: (env) => !!env.KAKAO_CLIENT_ID,
-    authorize: (env, redirectUri, state) =>
-      `https://kauth.kakao.com/oauth/authorize?${new URLSearchParams({ client_id: env.KAKAO_CLIENT_ID, redirect_uri: redirectUri, response_type: 'code', state })}`,
-    async profile(env, redirectUri, code) {
-      const form = { grant_type: 'authorization_code', client_id: env.KAKAO_CLIENT_ID, redirect_uri: redirectUri, code };
-      if (env.KAKAO_CLIENT_SECRET) form.client_secret = env.KAKAO_CLIENT_SECRET;
-      const tok = await fetch('https://kauth.kakao.com/oauth/token', {
-        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8' }, body: new URLSearchParams(form),
-      }).then((r) => r.json());
-      if (!tok.access_token) throw new Error('카카오 토큰 발급 실패');
-      const me = await fetch('https://kapi.kakao.com/v2/user/me', { headers: { Authorization: `Bearer ${tok.access_token}` } }).then((r) => r.json());
-      if (!me.id) throw new Error('카카오 사용자 정보 실패');
-      return String(me.id);
-    },
-  },
   google: {
     name: '구글',
     enabled: (env) => !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
