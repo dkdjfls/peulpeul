@@ -6,7 +6,7 @@ import MakeVisit from './MakeVisit.jsx';
 import WrongSheet from './sheets/WrongSheet.jsx';
 import InfoSheet from './sheets/InfoSheet.jsx';
 import { addRetry, updateVisit, useBlocked, useData } from '../store.js';
-import { dateText, openVisits, packOf, stateOf, stepCount, whenText } from '../visits.js';
+import { dateText, openVisits, packOf, stateOf, stepCount, todoText, whenText } from '../visits.js';
 import { placeOf } from '../data/visitPlaces.js';
 import { stepsOf } from '../data/steps.js';
 
@@ -118,22 +118,18 @@ function After({ v, onInfo }) {
   );
 }
 
+// 방문이 여러 개일 때 (시안 02-05). 가까운 날부터, 카드마다 지금 할 일을 알려 줘요
 function List({ list }) {
   const nav = useNavigate();
-  const sub = (v) => {
-    const { left } = packOf(v);
-    if (stateOf(v) === 'after') return '잘 다녀오셨어요?';
-    if (left.length) return `${left[0].label}${left.length > 1 ? ` 외 ${left.length - 1}가지를` : ' 하나만'} 챙겨요`;
-    return v.stepsSeen ? '미리 연습해 볼까요?' : '순서부터 천천히 볼까요?';
-  };
+  const past = list.some((v) => stateOf(v) === 'after');
   return (
     <>
       <p className="sub">가까운 날부터 보여 드려요</p>
-      <h1 style={{ margin: '4px 0 18px', fontSize: 21 }}>방문이 {list.length}개 있어요</h1>
+      <h1 style={{ margin: '4px 0 18px', fontSize: 20 }}>{past ? '방문이' : '다가오는 방문이'} {list.length}개 있어요</h1>
       {list.map((v) => (
-        <button key={v.id} type="button" className="card2" style={{ display: 'flex', alignItems: 'center', width: '100%', minHeight: 112, padding: '14px 18px', marginBottom: 12 }} onClick={() => nav(`/app/visit/${v.id}`)}>
-          <span style={{ flex: 1 }}><b style={{ fontSize: 17 }}>{!v.date ? '날짜 미정' : stateOf(v) === 'after' ? dateText(v.date) : whenText(v.date)}, {placeOf(v.place).name}</b><span className="sub" style={{ display: 'block', marginTop: 5 }}>{sub(v)}</span></span>
-          <img src={placeOf(v.place).img} alt="" style={{ width: 82, height: 82, objectFit: 'contain' }} />
+        <button key={v.id} type="button" className="card2 vcard" onClick={() => nav(`/app/visit/${v.id}`)}>
+          <span><b>{!v.date ? '날짜 미정' : stateOf(v) === 'after' ? dateText(v.date) : whenText(v.date)}, {placeOf(v.place).name}</b><span className="sub">{todoText(v)}</span></span>
+          <img src={placeOf(v.place).img} alt="" />
         </button>
       ))}
     </>
