@@ -71,7 +71,7 @@ export const Go = withVisit(({ v }) => {
         <div className="scroll v-body" style={{ alignItems: 'center', textAlign: 'center', paddingTop: 76 }}>
           <h1 ref={title} tabIndex={-1} style={{ outline: 'none' }}>{live ? '잘 다녀오셨어요' : '끝까지 미리 봤어요'}</h1>
           <p className="sub" style={{ marginTop: 6 }}>{live ? '이제 아는 곳이에요' : v.date && !view ? `${dateText(v.date)}에 다시 한 단계씩 보여 드릴게요` : '그날 다시 한 단계씩 보여 드릴게요'}</p>
-          <img className="float pop-up" src={p.img} alt="" style={{ width: 210, height: 210, objectFit: 'contain', margin: 'auto' }} />
+          <img className="float pop-up" src={p.big} alt="" style={{ width: 210, height: 210, objectFit: 'contain', margin: 'auto' }} />
         </div>
         <div className="v-foot">
           {live && hard.length > 0 && <button type="button" className="cta light" style={{ marginBottom: 10 }} onClick={() => setLost(true)}>막힌 곳 다시 볼 것에 넣기</button>}

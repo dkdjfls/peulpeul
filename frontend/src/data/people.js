@@ -9,12 +9,12 @@ import phone from '../assets/3d/phone.webp';
 import idcard from '../assets/3d/idcard.webp';
 import basket from '../assets/3d/basket.webp';
 import suitcase from '../assets/3d/suitcase.webp';
-import funeral from '../assets/3d/funeral.webp';
-import airport from '../assets/3d/airport.webp';
-import er from '../assets/3d/er.webp';
-import court from '../assets/3d/court.webp';
-import vote from '../assets/3d/vote.webp';
-import license from '../assets/3d/license.webp';
+import funeral from '../assets/3d/big/funeral.webp';
+import airport from '../assets/3d/big/airport.webp';
+import er from '../assets/3d/big/er.webp';
+import court from '../assets/3d/big/court.webp';
+import vote from '../assets/3d/big/vote.webp';
+import license from '../assets/3d/big/license.webp';
 import { GAME_PLACES } from './gamePlaces.js';
 
 // [그림, "힌트 보며"에서 보여줄 말]
